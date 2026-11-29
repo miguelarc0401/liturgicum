@@ -10879,7 +10879,73 @@ function barrasDelSistema() {
   if (!E.barrasAtentas) {
     E.barrasAtentas = true;
     noche.addEventListener('change', barrasDelSistema);
+    new MutationObserver(barraDeArriba).observe(document.body,
+      { attributes: true, attributeFilter: ['class'] });
+    vigilaElHuecoDeArriba();
   }
+  barraDeArriba();
+}
+
+/* Con la cabecera y la barra escondidas se va también la de arriba de
+ * Android —la hora, la señal, el wifi, la batería—, y vuelve con ellas: la
+ * pantalla entera para el texto (2026-11-29). Sigue a la clase y no al
+ * toque, porque `pantalla-limpia` se quita en varios sitios —al cambiar de
+ * hora, al salir a una vista que no se lee, al girar de pie— y la barra
+ * tiene que volver con todos. Y al arrancar se pone como diga la clase: lo
+ * escondido es de la ventana y no de la página, así que sobrevive a una
+ * recarga —la del estreno de una versión nueva— que vuelve con los marcos.
+ *
+ * Sólo la de arriba. La de abajo es la de volver atrás, y con los tres
+ * botones de Android esconderla sería dejar a quien lee sin puerta.
+ *
+ * Si Android la saca por su cuenta —al tirar de arriba para ver los avisos—,
+ * el siguiente par de toques la pone otra vez al paso de los marcos: el
+ * primero los devuelve, y el segundo lo esconde todo. */
+function barraDeArriba() {
+  const limpia = document.body.classList.contains('pantalla-limpia');
+  if (limpia === E.barraEscondida) return;
+  E.barraEscondida = limpia;
+  window.Capacitor.nativePromise('SystemBars', limpia ? 'hide' : 'show',
+    { bar: 'StatusBar' }).catch(() => {});
+}
+
+/* El alto de la cabecera lleva dentro el de la barra de Android
+ * (`safe-area-inset-top`), que cambia al esconderla y al volver sin que la
+ * ventana cambie de tamaño: el WebView sólo se lo cuenta a env(), y la
+ * cabecera se quedaría con lo medido. Un testigo invisible con ese alto lo
+ * cuenta aquí.
+ *
+ * Con los marcos escondidos no se mide: la cabecera no guarda sitio, y lo
+ * medido antes de esconderlos es justo lo que hará falta al volver, de modo
+ * que el texto no salta. Se mide al volver y si ha cambiado —se ha girado el
+ * teléfono con la barra escondida, y el giro midió sin ella—, reponiendo el
+ * renglón que se estaba leyendo. */
+function vigilaElHuecoDeArriba() {
+  if (!window.ResizeObserver) return;
+  const t = document.createElement('div');
+  t.setAttribute('aria-hidden', 'true');
+  t.style.cssText = 'position:fixed;top:0;left:0;width:1px;'
+    + 'height:env(safe-area-inset-top,0px);visibility:hidden;'
+    + 'pointer-events:none';
+  document.body.appendChild(t);
+  let antes = null;
+  new ResizeObserver(() => {
+    const h = t.offsetHeight;
+    if (h === antes) return;
+    const primera = antes === null;
+    antes = h;
+    const b = document.body.classList;
+    if (primera || !b.contains('cab-fija') || b.contains('pantalla-limpia')) {
+      return;
+    }
+    const ancla = anclaDeLectura();
+    const alto = _altoCab;
+    mideCabecera();
+    if (_altoCab === alto) return;
+    if (ancla) reponeAncla(ancla);
+    _ultimoY = Math.max(0, window.scrollY);
+    _saltoHasta = Date.now() + 400;
+  }).observe(t);
 }
 
 arranca();

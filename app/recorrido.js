@@ -115,9 +115,12 @@ const CAPITULOS = [
         haz: 'Baja un poco por el texto.', gesto: 'sube',
         listo: () => window.scrollY > 160 },
       { libre: true, tactil: true, t: 'La pantalla entera',
-        x: 'Un toque en el texto esconde la cabecera y la barra, y te quedas '
-          + 'sólo con lo que rezas. Con el teléfono de lado es cuando más se '
-          + 'agradece.',
+        x: 'Un toque en el texto esconde la cabecera y la barra'
+          // en el APK se va también la de Android (app.js, barraDeArriba)
+          + (typeof enElApk === 'function' && enElApk()
+            ? ' —y también la hora y la batería del teléfono, arriba—' : '')
+          + ', y te quedas sólo con lo que rezas. Con el teléfono de lado es '
+          + 'cuando más se agradece.',
         haz: 'Toca una vez el texto.', gesto: 'toque',
         listo: () => rcLimpia() },
       { libre: true, tactil: true, si: () => rcLimpia(), t: 'Y vuelven',
