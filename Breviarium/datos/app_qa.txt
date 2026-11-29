@@ -156,7 +156,8 @@ Cómo se resolvió cada fecha
     7242  con santo
       16  del calendario del leccionario
     2720  del volcado
-      27  sin textos del tiempo
+      49  semana de Adviento contada por la fecha
+       9  sin textos del tiempo
 
 Días del leccionario cuyas coordenadas se aprendieron del volcado: 387
 

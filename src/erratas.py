@@ -5,7 +5,8 @@ ha de seguir corregido cada vez que se rehacen los datos.
 Los textos de app/datos/ no se escriben a mano: los rehace cada libro desde
 sus fuentes —las lecturas, src/15_app_data.py y 21_lect1977_app.py; las
 horas, Breviarium/src/4_app.py; la misa, Missale/src/6_app.py; el
-devocionario, Enchiridion/src/5_app.py—, y una errata corregida en el JSON
+devocionario, Enchiridion/src/5_app.py, y el Oficio Parvo,
+Enchiridion/src/parvo.py—, y una errata corregida en el JSON
 publicado volvería a salir en la siguiente pasada. Así que lo corregido se
 apunta aparte, en data/fe_de_erratas/ —un fichero por errata—, y cada una
 de esas fases llama a `aplica()` justo antes de escribir su fichero.
@@ -54,6 +55,7 @@ NOMBRES = {
     'ordinario.json': 'Ordinario de la misa',
     'prefacios.json': 'Prefacios',
     'devocionario.json': 'Devocionario',
+    'parvo.json': 'Oficio Parvo de la Virgen',
     'calendario.json': 'Calendario',
     'indice.json': 'Índice',
 }
@@ -411,12 +413,25 @@ class Hallazgo:
         self.fuerte = False
 
 
+_SIN_MARCA = str.maketrans({'{': None, '}': None, '[': None, ']': None,
+                            '‹': None, '›': None, '+': '✠'})
+
+
+def _como_se_ve(t):
+    """Lo de alrededor, como lo enseña la página: el Oficio Parvo trae en
+    los datos su marca —«{V.}», «[A]», «‹…›», la cruz en «+»— y la página la
+    pinta sin signos y con «✠». Se pasa igual a los dos lados, así que lo que
+    ya casaba sigue casando. Igual que comoSeVe() de app/erratas.js."""
+    return t.translate(_SIN_MARCA)
+
+
 def _casa_delante(dato, pagina):
     """Lo que hay delante en los datos casa con lo que la página enseña
     delante. Si la cadena empieza ahí, delante puede ir cualquier cosa (otra
     tirada, el número del versículo); si la cadena trae algo y la página no
     enseña nada, es otro sitio."""
-    dato = dato.rsplit('\n', 1)[-1]
+    dato = _como_se_ve(dato.rsplit('\n', 1)[-1])
+    pagina = _como_se_ve(pagina)
     if not dato:
         return True
     if not pagina:
@@ -426,7 +441,8 @@ def _casa_delante(dato, pagina):
 
 
 def _casa_detras(dato, pagina):
-    dato = dato.split('\n', 1)[0]
+    dato = _como_se_ve(dato.split('\n', 1)[0])
+    pagina = _como_se_ve(pagina)
     if not dato:
         return True
     if not pagina:

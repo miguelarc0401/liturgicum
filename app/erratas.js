@@ -734,15 +734,18 @@
     return { 'horas.json': E.horas, 'horas_dias.json': E.horasDias,
       'misa.json': E.misa, 'misal_latino.json': E.latino,
       'prefacios.json': E.prefacios, 'ordinario.json': E.ordinario,
-      'devocionario.json': E.devoTodo, 'indice.json': E.indice,
+      'devocionario.json': E.devoTodo, 'parvo.json': E.parvoDatos,
+      'indice.json': E.indice,
       'calendario.json': E.cal }[f] || lect(E.lecturas) || lect(E.lecturasEs);
   }
 
   function cargados() {
     const xs = [];
+    // el Oficio Parvo va en su fichero (parvo.js lo carga aparte): sin él
+    // aquí, lo que se selecciona en el Parvo no se encontraba nunca
     for (const f of ['horas.json', 'horas_dias.json', 'misa.json',
       'misal_latino.json', 'prefacios.json', 'ordinario.json',
-      'devocionario.json', 'indice.json', 'calendario.json']) {
+      'devocionario.json', 'parvo.json', 'indice.json', 'calendario.json']) {
       const o = cargado(f);
       if (o) xs.push([f, o]);
     }
@@ -798,8 +801,15 @@
     return i;
   }
 
+  /** Lo de alrededor, como lo enseña la página: el Oficio Parvo trae en los
+   *  datos su marca —«{V.}», «[A]», «‹…›», la cruz en «+»— y la página la
+   *  pinta sin signos y con «✠». Se pasa igual a los dos lados, así que lo
+   *  que ya casaba sigue casando. Igual que _como_se_ve() de erratas.py. */
+  const comoSeVe = (t) => t.replace(/[{}[\]‹›]/g, '').replace(/\+/g, '✠');
+
   function casaDelante(dato, pagina) {
-    dato = dato.slice(dato.lastIndexOf('\n') + 1);
+    dato = comoSeVe(dato.slice(dato.lastIndexOf('\n') + 1));
+    pagina = comoSeVe(pagina);
     if (!dato) return true;
     if (!pagina) return false;
     const n = Math.min(dato.length, pagina.length);
@@ -809,6 +819,8 @@
   function casaDetras(dato, pagina) {
     const i = dato.indexOf('\n');
     if (i >= 0) dato = dato.slice(0, i);
+    dato = comoSeVe(dato);
+    pagina = comoSeVe(pagina);
     if (!dato) return true;
     if (!pagina) return false;
     const n = Math.min(dato.length, pagina.length);
@@ -841,6 +853,7 @@
     'lecturas_lect1977.json': 'Lecturas, Misal de 1977', 'misa.json': 'Misa',
     'misal_latino.json': 'Misal latino', 'ordinario.json': 'Ordinario de la misa',
     'prefacios.json': 'Prefacios', 'devocionario.json': 'Devocionario',
+    'parvo.json': 'Oficio Parvo de la Virgen',
     'calendario.json': 'Calendario', 'indice.json': 'Índice' };
 
   function donde(h) {

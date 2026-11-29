@@ -58,6 +58,12 @@ EPUB = os.path.join(RAIZ, 'Enchiridion',
 SALIDA = os.path.join(RAIZ, 'app', 'datos', 'parvo.json')
 QA = os.path.join(RAIZ, 'Enchiridion', 'datos', 'parvo_qa.txt')
 
+# la fe de erratas de la app (src/erratas.py): lo corregido desde la app en
+# el Oficio Parvo se vuelve a poner cada vez que se rehace desde el epub,
+# que publicar.ps1 lo rehace en cada publicación
+sys.path.append(os.path.join(RAIZ, 'src'))
+import erratas  # noqa: E402
+
 NS = '{http://www.w3.org/1999/xhtml}'
 MODOS = ['solo', 'dos', 'grupo']
 TIEMPOS = ['ord', 'adv', 'nat', 'sept', 'pasc']
@@ -423,6 +429,7 @@ def main():
         ('antifonas', biblioteca_antifonas(horas, U)),
         ('h', horas),
     ])
+    erratas.aplica('parvo.json', datos)
     with open(SALIDA, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(datos, fh, ensure_ascii=False, separators=(',', ':'))
     tam = os.path.getsize(SALIDA)

@@ -90,6 +90,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8778", "--directory", "app"],
       "port": 8778
+    },
+    {
+      "name": "leccionario-8781",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8781", "--directory", "app"],
+      "port": 8781
     }
   ]
 }

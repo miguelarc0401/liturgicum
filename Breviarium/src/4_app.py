@@ -1265,6 +1265,14 @@ def himnos_de_completas(tiempo):
     return pools
 
 
+def semana_de_adviento(d):
+    """La semana de Adviento de una fecha: la I empieza el domingo que cae
+    del 27 de noviembre al 3 de diciembre."""
+    ini = dt.date(d.year, 11, 27)
+    ini += dt.timedelta(days=(6 - ini.weekday()) % 7)
+    return (d - ini).days // 7 + 1
+
+
 def refresca_version():
     """Vuelve a firmar `app/datos/`, con la fórmula de `15_app_data.py`."""
     ruta = os.path.join(APP, 'version.js')
@@ -2190,6 +2198,7 @@ def main():
         slug = temporal[0]
 
         cab = fuente.get(fecha)
+        del_volcado = False
         # (lo mismo que al aprender: el domingo que la fuente hizo Corpus y en
         # México es del tiempo ordinario no toma de ella sus coordenadas)
         if (cab and cab.get('tiempo') == 'Ordinario' and cab.get('semana') is None
@@ -2210,6 +2219,7 @@ def main():
                     or (((sem - 1) % 4) + 1 if sem else None)
                     or salterio_aprendido.get(slug))
             titulo_clave = clave(cab.get('titulo') or '')
+            del_volcado = True
             cuentas['del volcado'] += 1
         elif slug in aprendido:
             ti, sem, titulo_clave = aprendido[slug]
@@ -2227,6 +2237,22 @@ def main():
             titulo_clave = clave((coord_slug.get(slug) or (None, None, ''))[2]
                                  or '')
             cuentas['del calendario del leccionario'] += 1
+
+        # Del 17 al 23 de diciembre el leccionario nombra el día por su
+        # fecha («21 de diciembre»), y lo aprendido es la semana que esa
+        # fecha tuvo más veces en el volcado; pero el 21 cae unos años en la
+        # semana III y otros en la IV. El sábado 21 de 2024 iba a
+        # «Adviento/4/6», casilla que no existe —el sábado de la IV sería el
+        # 24, que por la tarde ya es Navidad—, y sus vísperas salían sin
+        # himno, salmos, preces ni oración; el lunes 20 de 2027 iba con los
+        # salmos de la III. En Adviento la semana es la de la fecha, y se
+        # cuenta; lo que dice el volcado no se toca.
+        if ti == 'Adviento' and sem is not None and not del_volcado:
+            sem_fecha = semana_de_adviento(d)
+            if sem_fecha != sem:
+                cuentas['semana de Adviento contada por la fecha'] += 1
+                sem = sem_fecha
+                salt = ((sem - 1) % 4) + 1
 
         clave_dia = (f'{ti}/{sem}/{ds}' if sem is not None
                      else f'{ti}/@/{titulo_clave}')

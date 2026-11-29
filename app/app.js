@@ -6748,6 +6748,13 @@ function opcionesSeccion(d, op, hora, cl) {
         c: { r: o.c.r, l: compone(ants, despieza(o.c.l).salmos),
           f: alts[0].c.f } }));
     }
+    // La fiesta en domingo que no tiene salterio debajo —el Bautismo del
+    // Señor, que cierra la Navidad— dice los salmos del domingo, y la
+    // fuente los pone en una sola hora (Sexta): se reparten como los suyos.
+    if (ants.length && d.d === 0) {
+      const suya = salmodiaIntermediaPropia(d, op, hora, alts[0].c);
+      if (suya) return suya;
+    }
   }
   // «En las solemnidades, los salmos se toman de la salmodia complementaria,
   // a no ser que caigan en domingo, pues en este caso se toman de la semana
@@ -6935,8 +6942,11 @@ function despieza(lineas) {
   for (const ln of lineas) {
     if (esAntifona(ln)) {
       salmo = null;
-      // «Ant 1.», «Ant 2.»… abren; «Ant.» a secas repite la de antes
-      if (/^\s*Ant\.?\s*\d/.test(ln[0][1])) ants.push(negro(ln));
+      // «Ant 1.», «Ant 2.»… abren; «Ant.» a secas repite la de antes, salvo
+      // si va antes del primer salmo: ahí abre, y la fuente se dejó el
+      // número (la Sexta de san Felipe de Jesús)
+      if (/^\s*Ant\.?\s*\d/.test(ln[0][1])
+          || (!ants.length && !salmos.length)) ants.push(negro(ln));
     } else if (esTituloSalmo(ln)) {
       salmos.push(salmo = [ln]);
     } else if (salmo) {
@@ -7017,28 +7027,103 @@ function antifonasPropias(d, op, hora, dia) {
   ];
 }
 
+const numeroDeSalmo = (s) => +((s[0][0][1].match(/\d+/) || [])[0]);
+// los graduales, con los que la complementaria pone en lugar de otros
+const sonGraduales = (salmos) => salmos.length > 0
+  && salmos.every((s) => numeroDeSalmo(s) >= 119 && numeroDeSalmo(s) <= 131);
+
+/** De dónde salen los salmos del día de la Hora intermedia, según de dónde
+ *  venga la salmodia de esta hora (`dia`, la que da `delDia`):
+ *   · del salterio: los que la fase 4 midió para ese día (`intermedia.dia`);
+ *   · por fecha, el 24 de diciembre: la antífona es de la fecha y los
+ *     salmos, del salterio de hoy (`salmosDelDia`), así que también ésos;
+ *   · del propio del tiempo —los domingos de Adviento, Cuaresma y Pascua, la
+ *     Semana Santa, la octava de Pascua, la Natividad, la Sagrada Familia—:
+ *     la fuente reza las tres horas y pone los del día en una sola, la que
+ *     le parece (el domingo I de Adviento, en Tercia; el III, en Nona). Son
+ *     los que no son graduales. Si las tres traen graduales, como en la
+ *     octava de Navidad, no hay del día que ofrecer.
+ *  Devuelve también las vísperas del día, que deciden la complementaria. */
+function salmosIntermediaDelDia(d, hora, dia) {
+  const L = E.horas, I = L.intermedia;
+  const base = d.p ? d.t + '/' + d.p + '/' + d.d : null;
+  const medida = () => {
+    const c = I.dia[base];
+    return typeof c === 'string' ? L.salterio[base + '/' + c] : c;
+  };
+  if (base && dia === L.salterio[base + '/' + hora]) return { dia: medida() };
+  if (base && vaPorFecha(d, hora, 'salmodia')
+      && pieza(L.tiempo, d.kf + '/', hora, 'salmodia')) {
+    return { dia: medida() };
+  }
+  const pre = d.k + '/';
+  if (dia !== pieza(L.tiempo, pre, hora, 'salmodia')) return null;
+  const suya = INTERMEDIAS.map((h) => pieza(L.tiempo, pre, h, 'salmodia'))
+    .find((p) => p && !sonGraduales(despieza(p.l).salmos));
+  return suya ? { dia: suya, visperas: pieza(L.tiempo, pre, 'visperas', 'salmodia') }
+    : null;
+}
+
+/* «En lugar del salmo 121 se dice el 128»: cuando las vísperas del día
+ * dicen uno de los graduales, la complementaria lo cambia por otro. La
+ * fuente lo hace donde reza la complementaria —el Común de la Virgen, la
+ * Inmaculada, Guadalupe (121 → 128 en Tercia, 126 → 130 en Nona), san
+ * Pedro y san Pablo (125 → 128 en Nona), la Nona de la Sagrada Familia—, y
+ * aquí se hace igual donde la complementaria se rehace. Sólo los cambios
+ * que la fuente atestigua; el texto del salmo nuevo, de donde ella lo trae.
+ * Las vísperas del salterio no cuentan: la fuente no cambia nada por ellas
+ * (el lunes III dice el 122 y el 123, y la Sexta los repite). */
+const SUSTITUTOS_GRADUALES = { tercia: { 121: 128 }, nona: { 125: 128, 126: 130 } };
+let _salmosGraduales = null;
+
+function salmoGradual(n) {
+  if (!_salmosGraduales) {
+    _salmosGraduales = {};
+    const L = E.horas;
+    for (const tabla of [L.comunes, L.santoral, L.tiempo]) {
+      for (const [k, c] of Object.entries(tabla || {})) {
+        if (!/\/(tercia|sexta|nona)\/salmodia$/.test(k)) continue;
+        for (const s of despieza(c.l).salmos) {
+          const m = numeroDeSalmo(s);
+          if (m >= 119 && m <= 131 && !_salmosGraduales[m]) _salmosGraduales[m] = s;
+        }
+      }
+    }
+  }
+  return _salmosGraduales[n] || null;
+}
+
+function complementariaDe(hora, visperas) {
+  const salmos = despieza(E.horas.intermedia.comp[hora].l).salmos;
+  const cambia = SUSTITUTOS_GRADUALES[hora];
+  if (!cambia || !visperas) return salmos;
+  const dichos = new Set(despieza(visperas.l).salmos.map(numeroDeSalmo));
+  return salmos.map((s) => {
+    const n = numeroDeSalmo(s);
+    return (cambia[n] && dichos.has(n) && salmoGradual(cambia[n])) || s;
+  });
+}
+
 function salmodiaIntermedia(d, hora, dia) {
   const L = E.horas, I = L.intermedia;
-  if (!I || !d.p || !INTERMEDIAS.includes(hora)) return null;
-  const base = d.t + '/' + d.p + '/' + d.d;
-  // sólo la del salterio: la propia de una fiesta no se toca
-  if (dia !== L.salterio[base + '/' + hora]) return null;
-  let delDiaC = I.dia[base];
-  if (typeof delDiaC === 'string') delDiaC = L.salterio[base + '/' + delDiaC];
+  if (!I || !dia || !INTERMEDIAS.includes(hora)) return null;
+  const de = salmosIntermediaDelDia(d, hora, dia);
+  const delDiaC = de && de.dia;
   const compC = I.comp[hora];
   if (!delDiaC || !compC) return null;
   const aqui = despieza(dia.l);
   if (!aqui.ants.length || !aqui.salmos.length) return null;
-  const nums = aqui.salmos.map((s) => +((s[0][0][1].match(/\d+/) || [])[0]));
-  const esComp = nums.join() === I.salmos[hora].join();
+  const esComp = sonGraduales(aqui.salmos);
   // una antífona para toda la salmodia: la de esta hora, con cualquier salmo
   const unica = aqui.ants.length === 1 && aqui.salmos.length > 1;
   const rehecha = (c) => unica ? compone(aqui.ants, despieza(c.l).salmos) : c.l;
+  const comp = () => unica ? compone(aqui.ants, complementariaDe(hora, de.visperas))
+    : compC.l;
   return [
     { id: 'sal-dia', rot: 'Del día', tit: 'Salmodia del día',
       c: { r: 'SALMODIA', l: esComp ? rehecha(delDiaC) : dia.l } },
     { id: 'sal-comp', rot: 'Complementaria', tit: 'Salmodia complementaria',
-      c: { r: 'SALMODIA COMPLEMENTARIA', l: esComp ? dia.l : rehecha(compC) } }
+      c: { r: 'SALMODIA COMPLEMENTARIA', l: esComp ? dia.l : comp() } }
   ];
 }
 
@@ -7463,6 +7548,53 @@ function conTeDeum(secs, iso, d, op) {
     : secs.slice(0, tras + 1).concat([s], secs.slice(tras + 1));
 }
 
+/* El Padre nuestro. Las preces de Laudes y de Vísperas acaban en la
+ * invitación a rezarlo —«…por eso nos atrevemos a decir:»—, y el libro
+ * imprime detrás «Padre nuestro.»; a la app no llegaba —la fase 3b lo quita
+ * del libro impreso a propósito—, así que la invitación se quedaba en sus
+ * dos puntos y se pasaba a la oración. Se repone al armar la hora, en el renglón de la
+ * invitación, para todas las preces de las dos horas: lo que se pinta y lo
+ * que lee la voz salen de aquí. Las pocas que no acaban en dos puntos se
+ * tratan igual («…enseñó a los apóstoles. Padre nuestro.»), y si lo último
+ * es una rúbrica —el miércoles de la V semana de Pascua la fuente perdió la
+ * invitación—, va en su renglón debajo. Donde ya está puesto, porque se
+ * añadió a mano por la fe de erratas, no se repite: se deja como queda
+ * aquí, con su mayúscula. Los datos no se tocan: se hace una copia. */
+const PADRE_NUESTRO = 'Padre nuestro.';
+const RX_PN_PUESTO = /(:)\s*padre\s+nuestro\.?\s*$/i;
+const RX_PN_SOLO = /^\s*padre\s+nuestro\.?\s*$/i;
+
+function conPadreNuestro(c) {
+  const l = c.l.slice();
+  const lleno = (tr) => tr[1].trim();
+  let i = l.length - 1;
+  while (i >= 0 && !l[i].some(lleno)) i--;
+  if (i < 0) return c;
+  const ln = l[i].slice();
+  let j = ln.length - 1;
+  while (j >= 0 && !lleno(ln[j])) j--;
+  if (ln[j][0]) {
+    // una rúbrica no lleva el Padre nuestro pegado: va en su renglón
+    l.splice(i + 1, 0, [], [[0, PADRE_NUESTRO]]);
+  } else if (RX_PN_SOLO.test(ln[j][1])) {
+    ln[j] = [0, PADRE_NUESTRO];
+    l[i] = ln;
+  } else {
+    const antes = ln[j][1].replace(RX_PN_PUESTO, '$1').replace(/\s+$/, '');
+    ln.splice(j, 1, [0, antes + ' ' + PADRE_NUESTRO]);
+    l[i] = ln;
+  }
+  return Object.assign({}, c, { l: l });
+}
+
+function padreNuestroEnPreces(secciones) {
+  for (const s of secciones) {
+    if (s.cl !== 'preces') continue;
+    s.alts = s.alts.map((a) =>
+      Object.assign({}, a, { c: conPadreNuestro(a.c) }));
+  }
+}
+
 /** Las secciones de una hora, con sus opciones. La cascada es la del libro
  *  —lo propio del santo; si no lo tiene, lo de su común; si no, lo del
  *  tiempo; la salmodia, del salterio; lo que no cambia, del ordinario—,
@@ -7522,6 +7654,9 @@ function armaHora(iso, hora, idCel) {
     secciones = secciones.filter((s) => s.cl !== 'invocacion');
   }
   if (op.modo === 'conmemoracion') conmemora(secciones, op, hora, d);
+  if (hora === 'laudes' || hora === 'visperas') {
+    padreNuestroEnPreces(secciones);
+  }
   for (const [resp, lect] of Object.entries(LIGADAS)) {
     const l = secciones.find((x) => x.cl === lect);
     const r = secciones.find((x) => x.cl === resp);
