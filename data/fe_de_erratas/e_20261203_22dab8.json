@@ -1,0 +1,23 @@
+{
+ "id": "e_20261203_22dab8",
+ "fecha": "2026-12-04",
+ "creada": "2026-12-04T04:25:49",
+ "cambio": "Benedictio. Benedícat → Benedícat",
+ "cambios": [
+  {
+   "antes": "Benedictio. Benedícat et custódiat nos",
+   "despues": "Benedícat et custódiat nos",
+   "sitios": [
+    {
+     "f": "parvo.json",
+     "r": [
+      "u",
+      491,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "desde": "teléfono"
+}
