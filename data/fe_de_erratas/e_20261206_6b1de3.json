@@ -1,0 +1,27 @@
+{
+ "id": "e_20261206_6b1de3",
+ "fecha": "2026-12-07",
+ "creada": "2026-12-07T04:12:02",
+ "cambio": "dela → de la",
+ "cambios": [
+  {
+   "antes": "fariseos y doctores dela ley, venidos de todas",
+   "despues": "fariseos y doctores de la ley, venidos de todas",
+   "sitios": [
+    {
+     "f": "lecturas_es.json",
+     "r": [
+      "bloques",
+      "VII|7007TAVL02.html|0",
+      2,
+      "g",
+      0,
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "desde": "teléfono"
+}
