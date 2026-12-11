@@ -1,14 +1,10 @@
 3063CTOD30.html: cita sin seccion, deducida por la formula como lectura_1: Lectura del libro de Sirácida 35, 12-14. 16-18
 5003TA0109.html: sin evangelio (San Eulogio de Córdoba, presbítero y mártir)
-5019TA0203_1.html: sin evangelio (San Blas, obispo y mártir)
 5026TA0214.html: cita sin seccion, deducida por la formula como lectura_1: Lectura del libro de los Hechos de los apóstoles 13, 46-49
 5115TA0802_2.html: cita sin seccion, deducida por la formula como lectura_1: Lectura de la primera carta del apóstol san Pablo a los Cori
 5115TA0802_2.html: cita sin seccion, deducida por la formula como evangelio: Lectura del santo evangelio según san Mateo 19, 27-29
-5133TA0822.html: sin evangelio (Santa María Virgen, Reina)
 5145TA0913.html: cita sin seccion, deducida por la formula como lectura_1: Lectura de la carta del apóstol san Pablo a los Efesios 4, 1
-5170TA1014.html: sin evangelio (San Calixto I, papa y mártir)
 5185TA1104.html: sin evangelio (San Carlos Borromeo, obispo)
-5192TA1116.html: sin evangelio (Santa Margarita de Escocia)
 5205TA1207.html: sin evangelio (San Ambrosio, obispo y doctor de la Iglesia)
 7081JUSAMC.html: cita sin seccion, deducida por la formula como lectura_1: Lectura del libro de Isaías 61, 1-3a. 6a. 8b-9
 7124Textos_comunes.html: sin evangelio (TEXTOS COMUNES PARA EL CANTO DEL SALMO RESPONSORIA)

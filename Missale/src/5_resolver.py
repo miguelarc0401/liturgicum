@@ -1799,6 +1799,18 @@ def informe(d, formularios, unidades, latino, por_unidad, sueltos_u,
     for x in difieren[:20]:
         inf.di('    %s/%d  %-28s %-12s %-18s %s'
                % (x[0], x[1], x[2][:28], x[3], x[4][:18], x[5]))
+    inf.di()
+    inf.titulo('Las aclamaciones sin cita que el día da con otro versículo')
+    inf.di('  Su latín sale del versículo que la web imprime (la tabla del')
+    inf.di('  Ordo en 15_app_data.py), y su castellano de lo que el misalito')
+    inf.di('  imprimió ese día. Éstas no tienen la misma llave, y hay que')
+    inf.di('  ver si es otra redacción del mismo versículo o otro:')
+    inf.di()
+    inf.di('  casos: %d' % len(DISTINTAS_DE_LA_WEB))
+    for clave, o, web, es in DISTINTAS_DE_LA_WEB:
+        inf.di('    %s  %s' % (clave, o))
+        inf.di('      web: %s' % (web or '—'))
+        inf.di('      día: %s' % es)
 
     # --- lo que no cuadró -------------------------------------------------
     inf.titulo('Las celebraciones de una misma unidad que no dicen lo mismo')
@@ -1953,16 +1965,59 @@ TIPOS_LECTURA = ('primera lectura', 'segunda lectura', 'tercera lectura',
                  'lectura del Nuevo Testamento')
 
 
-def lecturas_por_clave(imaster):
-    """clave del leccionario → sus lecturas en orden, con su cita."""
+def es_aclamacion_sin_cita(e):
+    """La fila del índice que es una aclamación que no es Escritura."""
+    return (e['tipo'] == 'aleluya' and not e.get('cita_normalizada')
+            and e.get('ok') != 'si'
+            and e.get('motivo') == 'sin cita biblica')
+
+
+NO_ES_VERSICULO = re.compile(r'^(vers[ií]culos? alternativ|aclamaciones y vers'
+                             r'|monitor\b|sacerdote\b)', re.I)
+
+
+def versiculos_sin_cita():
+    """(leccionario, archivo, cel_n, orden) → la llave sintética del versículo
+    que la web imprime, la misma que la fase 4 da a los del misalito."""
+    with open(os.path.join(DATA, 'readings.json'), encoding='utf-8') as f:
+        readings = json.load(f)
+    out = {}
+    for c in readings:
+        for x in c['readings']:
+            if x['type'] != 'aleluya':
+                continue
+            # sin los renglones que no son el versículo, como en 15_app_data
+            lineas = [ln for ln in x.get('texto_es') or []
+                      if ln.strip() and not NO_ES_VERSICULO.match(ln.strip())]
+            out[(c['lectionary'], c['source_file'], c.get('cel_n', 0),
+                 x['slot'])] = (misal.cita_sin_cita(lineas or
+                                                    [x.get('raw_cita') or ''])
+                                or '')
+    return out
+
+
+def lecturas_por_clave(imaster, versos=None):
+    """clave del leccionario → sus lecturas en orden, con su cita.
+
+    Y las aclamaciones sin cita, con la cita vacía y su versículo en
+    `sin_cita`: el latín las enseña (15_app_data.py, de la tabla del Ordo) y
+    la app empareja el castellano con el latín **por su sitio en el bloque**,
+    así que o están en los dos o no están en ninguno. Sin ellas, el miércoles
+    de la primera semana de Adviento pasaba del salmo al Evangelio."""
+    versos = versos if versos is not None else {}
     por = defaultdict(list)
     for e in imaster:
-        if not e.get('cita_normalizada'):
+        sin = es_aclamacion_sin_cita(e)
+        if not e.get('cita_normalizada') and not sin:
             continue
         k = '%s|%s|%d' % (e['leccionario'], e['archivo'], e['cel_n'])
-        por[k].append({'o': e.get('orden'), 'tipo': e['tipo'],
-                       'cita': e['cita_normalizada'],
-                       'variante': e.get('variante') or ''})
+        x = {'o': e.get('orden'), 'tipo': e['tipo'],
+             'cita': e['cita_normalizada'] or '',
+             'variante': e.get('variante') or ''}
+        if sin:
+            x['sin_cita'] = versos.get((e['leccionario'], e['archivo'],
+                                        e['cel_n'], e['orden'])) or ''
+        por[k].append(x)
     for k in por:
         por[k].sort(key=lambda x: (x['o'] or 0))
     return por
@@ -2019,20 +2074,106 @@ def pericopas_por_dia(dias, cal, porclave_lect, bloques, anio_de):
     cand = defaultdict(Counter)
     for fecha, forms in sorted(dias.items()):
         anio = anio_de(fecha) or ('A', 'I')
+        del_calendario = {c[0] for c in
+                          (cal['fechas'].get(fecha, {}).get('c') or [])}
         for f in forms:
             k = clave_del_ciclo(bloques.get(f.get('cel')) or [], *anio)
+            aclamacion_sin_cita(f, k, del_calendario, anio, porclave_lect,
+                                bloques, cand)
             if not k:
                 continue
             por_ranura = defaultdict(list)
             for x in porclave_lect.get(k) or []:
                 por_ranura[RANURA_DE_TIPO.get(x['tipo'])].append(x)
             for ranura, cita in (f.get('lecturas') or {}).items():
-                if not cita:
+                # la impresión sin cita es de `aclamacion_sin_cita`, y aquí
+                # sólo cuentan las filas que tienen cita: la Asunción trae en
+                # un bloque la aclamación de la Vigilia, con cita, y la del
+                # día, sin ella, y la de la Vigilia sigue siendo la única
+                if not cita or misal.es_sin_cita(cita):
                     continue
-                xs = por_ranura.get(ranura) or []
+                xs = [x for x in por_ranura.get(ranura) or []
+                      if x.get('sin_cita') is None]
                 if len(xs) == 1:
                     cand[(k, xs[0]['tipo'], xs[0]['o'])][cita] += 1
     return cand
+
+
+def aclamacion_sin_cita(f, k, del_calendario, anio, porclave_lect, bloques,
+                        cand):
+    """La tercera ruta para la aclamación sin cita, que mira más lejos.
+
+    No sólo el formulario al que la fase 4 atribuyó el día, sino **todas las
+    celebraciones del día**: el 23 de diciembre se atribuye al común de
+    pastores —es san Juan de Kety— y el misalito imprime, sin embargo, las
+    lecturas de la feria, con su «Rey de las naciones». A cambio, cada una ha
+    de pasar la guarda de `imprime_este_formulario`: que el Evangelio impreso
+    sea el suyo.
+
+    Pentecostés, que el leccionario da en un solo bloque con la Vigilia,
+    tiene dos aclamaciones, las dos «Ven, Espíritu Santo»: no hay que saber
+    cuál de las dos imprimió el misalito, porque son la misma. Si fueran
+    distintas no se apunta ninguna.
+    """
+    cita = (f.get('lecturas') or {}).get('aclamacion')
+    if not cita or not misal.es_sin_cita(cita):
+        return
+    ks = {k} | {clave_del_ciclo(bloques.get(c) or [], *anio)
+                for c in del_calendario}
+    ks.discard(None)
+    for kk in ks:
+        todas = porclave_lect.get(kk) or []
+        xs = [x for x in todas
+              if RANURA_DE_TIPO.get(x['tipo']) == 'aclamacion'
+              and x.get('sin_cita') is not None]
+        if not xs or len({x['sin_cita'] for x in xs}) != 1:
+            continue
+        if not imprime_este_formulario(f, todas):
+            continue
+        for x in xs:
+            cand[(kk, x['tipo'], x['o'])][cita] += 1
+
+
+def versiculos_por_dia(porclave_lect, cand, pericopas):
+    """El versículo de la web → las impresiones del misalito que el día le dio.
+
+    Es la cuarta ruta, sólo de la aclamación sin cita: el mismo versículo
+    sirve a muchos formularios —el «A ti, oh Dios» de los apóstoles a todas
+    sus fiestas, «La semilla es la palabra de Dios» a medio año— y el día lo
+    encuentra impreso en unos y no en otros. Lo que el día halló para uno vale
+    para los demás que la web da con el mismo versículo, porque el latín sale
+    de ese versículo y no del día.
+    """
+    tabla = defaultdict(Counter)
+    for k, xs in porclave_lect.items():
+        for x in xs:
+            if not x.get('sin_cita'):
+                continue
+            for cita, n in (cand.get((k, x['tipo'], x['o'])) or {}).items():
+                if misal.es_sin_cita(cita) and cita in pericopas:
+                    tabla[x['sin_cita']][cita] += n
+    return tabla
+
+
+def imprime_este_formulario(f, lecturas):
+    """Si el día imprimió las lecturas de este formulario y no las de otro.
+
+    Es la guarda de la aclamación sin cita, que no tiene cita con que
+    comprobar que el día no coló la de otra celebración. La comprueba el
+    Evangelio que el día imprimió —o la primera lectura, si no lo trae—: en
+    una memoria el misalito imprime casi siempre la feria, y sin esto el 13
+    de abril daba a san Martín I el «Ha resucitado Cristo» de la feria de
+    Pascua, y el 22 de noviembre a santa Cecilia el «No endurezcan su
+    corazón» del domingo, donde el leccionario canta el «A ti, oh Dios» de
+    los mártires y el «Ésta es la virgen prudente».
+    """
+    impresas = f.get('lecturas') or {}
+    for ran in ('evangelio', 'primera'):
+        c = impresas.get(ran)
+        if c and not misal.es_sin_cita(c):
+            return any(x['cita'] and misma_pericopa(x['cita'], c)
+                       for x in lecturas)
+    return False
 
 
 # El misalito rotula sus lecturas por su sitio en la misa y el leccionario por
@@ -2069,7 +2210,8 @@ def mismos_versiculos(a, b):
     return bool(va and vb and va == vb)
 
 
-def empareja_lectura(clave, x, pericopas, idx_cita, idx_vers, cand, cuenta):
+def empareja_lectura(clave, x, pericopas, idx_cita, idx_vers, cand, cuenta,
+                     tabla=None):
     """La perícopa castellana de una lectura del formulario, y por qué ruta.
 
     Tres rutas, en este orden, y cada una se apunta en el informe:
@@ -2085,6 +2227,8 @@ def empareja_lectura(clave, x, pericopas, idx_cita, idx_vers, cand, cuenta):
     Las dos últimas son de esta fase y no estaban: la primera versión dejaba
     sin castellano un tercio de las lecturas que el misalito sí había impreso.
     """
+    if x.get('sin_cita') is not None:
+        return empareja_sin_cita(clave, x, pericopas, cand, cuenta, tabla)
     v = idx_cita.get(squeeze(x['cita']))
     if v:
         cuenta['  por la cita'] += 1
@@ -2136,6 +2280,39 @@ def empareja_lectura(clave, x, pericopas, idx_cita, idx_vers, cand, cuenta):
             return v, 'día', otros
     cuenta['  sin castellano'] += 1
     return None, None, False
+
+
+def empareja_sin_cita(clave, x, pericopas, cand, cuenta, tabla=None):
+    """La aclamación sin cita, que sólo tiene la tercera ruta: el día.
+
+    No hay cita que coteje, así que sólo se aceptan las impresiones que la
+    fase 4 guardó también sin cita —una con cita es otra aclamación, o el
+    misalito que se equivocó de renglón— y deciden los días. Si la que gana
+    no es el versículo que la web imprime para ese formulario, se cuenta: el
+    latín sale del de la web, y una aclamación castellana distinta de su latín
+    hay que verla.
+    """
+    c = cand.get((clave, x['tipo'], x['o'])) or {}
+    buenas = {cita: n for cita, n in c.items()
+              if misal.es_sin_cita(cita) and cita in pericopas}
+    via = 'día'
+    if not buenas and x['sin_cita'] and tabla:
+        buenas = dict(tabla.get(x['sin_cita']) or {})
+        via = 'versículo'
+    if not buenas:
+        cuenta['  aclamaciones sin cita y sin castellano'] += 1
+        return None, None, False
+    v = max(buenas, key=lambda cita: (cita == x['sin_cita'], buenas[cita],
+                                      len(pericopas[cita]['testigos']),
+                                      cita))
+    cuenta['  aclamaciones sin cita, por el %s' % via] += 1
+    if v != x['sin_cita']:
+        cuenta['    y no es la llave del versículo de la web'] += 1
+        DISTINTAS_DE_LA_WEB.append((clave, x['o'], x['sin_cita'], v))
+    return v, via, False
+
+
+DISTINTAS_DE_LA_WEB = []
 
 
 def dias_por_clave(dias, cal, bloques, anio_de):
@@ -2373,7 +2550,8 @@ def coteja_citas(dias, cal, porclave_lect, bloques, anio_de, avisos):
             deldia |= {squeeze(x['cita']) for x in porclave_lect.get(k, [])}
         for i, f in enumerate(forms):
             cel = f.get('cel')
-            citas = {r: c for r, c in (f.get('lecturas') or {}).items() if c}
+            citas = {r: c for r, c in (f.get('lecturas') or {}).items()
+                     if c and not misal.es_sin_cita(c)}
             if not citas:
                 cuenta['el misalito no imprime lecturas'] += 1
                 continue
@@ -2438,14 +2616,18 @@ def main():
     fsant, fmisas, fvot, ftiempo = [], [], [], []
 
     porclave, cels = celebraciones_del_indice(indice)
-    porclave_lect = lecturas_por_clave(d['imaster'])
+    porclave_lect = lecturas_por_clave(d['imaster'], versiculos_sin_cita())
     # las tres rutas con que se busca la perícopa castellana, cada una con su
     # índice: la cita aplastada, la cita leída y el calendario
     idx_peri = indice_de_pericopas(d['pericopas'])
     idx_vers = pericopas_por_versiculos(d['pericopas'])
     cand_dia = pericopas_por_dia(dias, cal, porclave_lect,
                                  bloques_de_cel(indice), anio_liturgico(cal))
-    # y el desempate de la impresión, que no es una cuarta ruta: hallada la
+    # la cuarta, sólo de la aclamación sin cita: su versículo, hallado por el
+    # día en otro formulario
+    por_versiculo = versiculos_por_dia(porclave_lect, cand_dia,
+                                       d['pericopas'])
+    # y el desempate de la impresión, que no es una ruta más: hallada la
     # perícopa por cualquiera de las tres, dice cuál de sus impresiones es la
     # de este formulario
     dias_clave = dias_por_clave(dias, cal, bloques_de_cel(indice),
@@ -2579,7 +2761,7 @@ def main():
         for x in porclave_lect.get(clave, []):
             cita_es, via, otros = empareja_lectura(
                 clave, x, d['pericopas'], idx_peri, idx_vers, cand_dia,
-                cuenta_rutas)
+                cuenta_rutas, por_versiculo)
             vi = (variante_del_dia(d['pericopas'][cita_es],
                                    dias_clave.get(clave) or set(), sitio,
                                    cuenta_rutas) if cita_es else 0)

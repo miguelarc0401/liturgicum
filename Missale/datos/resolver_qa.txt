@@ -1253,17 +1253,17 @@ Las lecturas: por qué ruta se halla la castellana
     3. el día y la ranura: el calendario dice que el misalito
        imprimió esa lectura ahí, y la cita confirma el pasaje.
 
-      por la cita                                4428
-      por los versículos                          576
-      por el día y la ranura                       79
+      por la cita                                4451
+      por los versículos                          581
+      por el día y la ranura                       80
         y la cita lo confirma por versículos       65
-        y la cita lo confirma por libro y capítulo     14
-        y abarca otros versículos, y se dice       79
-      sin castellano                             1359
-      la impresión que el día respalda           2871
-        y no era la canónica, y se cambia         829
-      la que el día respalda pierde estrofas, y no se toca      5
-      el día no respalda ninguna impresión       1746
+        y la cita lo confirma por libro y capítulo     15
+        y abarca otros versículos, y se dice       80
+      sin castellano                             1380
+      la impresión que el día respalda           2938
+        y no era la canónica, y se cambia         859
+      la que el día respalda pierde estrofas, y no se toca      6
+      el día no respalda ninguna impresión       1785
 
   **Y hallada la perícopa, cuál de sus impresiones.** La cita no
   identifica el salmo: «Sal 104, 2-3. 4-5. 6-7» son tres salmos
@@ -1324,22 +1324,22 @@ Las lecturas: el cotejo de citas
   día y se comparan las citas que uno imprime con las que el otro
   manda:
 
-    la cita no está en ninguna celebración de ese día     10943
-    la cita es la de otra celebración del mismo día —la feria, casi siempre   8802
-    la cita es la que el leccionario da a esa celebración   8447
+    la cita no está en ninguna celebración de ese día     10879
+    la cita es la de otra celebración del mismo día —la feria, casi siempre   8827
+    la cita es la que el leccionario da a esa celebración   8486
     el misalito no imprime lecturas                         598
 
-  lecturas que los formularios mandan   : 6442
-  con texto castellano, por las tres rutas: 5083  (79 %)
-  sin texto castellano                  : 1359
+  lecturas que los formularios mandan   : 6590
+  con texto castellano, por las tres rutas: 5193  (79 %)
+  sin texto castellano                  : 1397
 
     tipo                                  con    sin
-    evangelio                            1268    309
-    salmo responsorial                   1158    209
-    aleluya                              1062    171
-    primera lectura                       980    221
-    segunda lectura                       313     96
-    lectura del Nuevo Testamento          153    202
+    evangelio                            1276    320
+    salmo responsorial                   1161    210
+    aleluya                              1157    189
+    primera lectura                       983    224
+    segunda lectura                       314     99
+    lectura del Nuevo Testamento          153    204
     lectura del Antiguo Testamento        105    151
     tercera lectura                        10      0
     quinta lectura                         10      0
@@ -1348,14 +1348,14 @@ Las lecturas: el cotejo de citas
     sexta lectura                           5      0
     epistola                                4      0
 
-  Las citas que no están en ninguna celebración de su día son 10943,
+  Las citas que no están en ninguna celebración de su día son 10879,
   y no se reparten al azar:
 
     salmo           3858
-    aclamacion      3172
-    primera         2136
-    evangelio       1241
-    segunda          484
+    aclamacion      3128
+    primera         2129
+    evangelio       1234
+    segunda          478
     sexta             12
     tercera           11
     septima            8
@@ -1367,7 +1367,7 @@ Las lecturas: el cotejo de citas
   es de formulario sino de versículos: el leccionario mexicano
   elige otros del mismo salmo, y el verso del aleluya lo cambia
   más todavía. Lo que de verdad dice que el editor rezó otra cosa
-  son la primera lectura y el evangelio, y son 3377 de las 10943.
+  son la primera lectura y el evangelio, y son 3363 de las 10879.
 
   Las veinte primeras, para que se vea:
     2016-01-01/0  md_01-01                     aclamacion   Hb 1,1-2R/.Aleluya —
@@ -1390,6 +1390,218 @@ Las lecturas: el cotejo de citas
     2016-01-03/0  md_01-03                     segunda      Ef 3,2-3.5-6       —
     2016-01-04/0  vot_misa-al-comienzo-del-ano aclamacion   Mt 4,23            —
     2016-01-04/0  vot_misa-al-comienzo-del-ano evangelio    Mt 4,12-17.23-25   —
+
+
+Las aclamaciones sin cita que el día da con otro versículo
+----------------------------------------------------------
+
+  Su latín sale del versículo que la web imprime (la tabla del
+  Ordo en 15_app_data.py), y su castellano de lo que el misalito
+  imprimió ese día. Éstas no tienen la misma llave, y hay que
+  ver si es otra redacción del mismo versículo o otro:
+
+  casos: 67
+    III|3025CPAD03.html|0  4
+      web: sin cita: ha resucitado cristo que creo … del genero humano
+      día: sin cita: resucito cristo que creo todas … todos los hombres
+    II|2005TNSMDV.html|0  4
+      web: sin cita: manana quedara borrada la maldad … salvador del mundo
+      día: sin cita: manana sera destruida la maldad … salvador del mundo
+    II|2044BTOD11.html|0  4
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    IV|4015ITOX03.html|0  3
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    IV|4093ITOX16.html|0  3
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    IV|4098ITOM17.html|0  3
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    IV|4219PTOX03.html|0  3
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    IV|4297PTOX16.html|0  3
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    IV|4302PTOM17.html|0  3
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    I|1008TNSMDD.html|0  4
+      web: sin cita: nos ha amanecido un dia … a la tierra
+      día: sin cita: un dia sagrado ha brillado … sobre la tierra
+    I|1048ATOD15.html|0  4
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    VIII|8016IL.html|0  16
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    VII|7002TAVM01.html|0  3
+      web: sin cita: mirad el senor llega con … de sus siervos
+      día: sin cita: ya viene el senor nuestro … de sus hijos
+    VII|7003TAVX01.html|0  3
+      web: sin cita: mirad que llega el senor … a su encuentro
+      día: sin cita: ya viene el senor para … a su encuentro
+    VII|7005TAVV01.html|0  3
+      web: sin cita: mirad el senor llega con … de sus siervos
+      día: sin cita: ya viene el senor nuestro … de sus hijos
+    VII|7007TAVL02.html|0  3
+      web: sin cita: mirad el rey viene el … de nuestra cautividad
+      día: sin cita: ya viene el rey el … de nuestra esclavitud
+    VII|7008TAVM02.html|0  3
+      web: sin cita: el dia del senor esta … viene a salvarnos
+      día: sin cita: ya esta cerca el dia … senor a salvarnos
+    VII|7009TAVX02.html|0  3
+      web: sin cita: mirad que llega el senor … a su encuentro
+      día: sin cita: ya viene el senor para … a su encuentro
+    VII|7011TAVV02.html|0  3
+      web: sin cita: el senor llega salid a … de la paz
+      día: sin cita: ya viene el senor salgamos … de la paz
+    VII|7014TAVM03.html|0  3
+      web: sin cita: ven senor y no tardes … de tu pueblo
+      día: sin cita: ven senor no te tardes … de tu pueblo
+    VII|7017TAVV03.html|0  3
+      web: sin cita: ven senor visitanos con tu … de todo corazon
+      día: sin cita: ven senor y concedenos tu … con alegria perfecta
+    VII|7018TFPD17.html|0  3
+      web: sin cita: sabiduria del altisimo que lo … de la prudencia
+      día: sin cita: sabiduria del altisimo que dispones … de la vida
+    VII|7019TFPD18.html|0  2
+      web: sin cita: pastor de la casa de … de tu brazo
+      día: sin cita: senor nuestro que guiaste a … con tu poder
+    VII|7020TFPD19.html|0  3
+      web: sin cita: renuevo del tronco de jese … no tardes mas
+      día: sin cita: retono de jese que brotaste … no te tardes
+    VII|7021TFPD20.html|0  3
+      web: sin cita: llave de david que abres … viven en tinieblas
+      día: sin cita: llave de david que abres … tinieblas del mal
+    VII|7022TFPD21.html|0  4
+      web: sin cita: emmanuel rey y legislador nuestro … senor dios nuestro
+      día: sin cita: emmanuel rey y legislador nuestro … senor a salvarnos
+    VII|7023TFPD22.html|0  3
+      web: sin cita: rey de las naciones y … de la tierra
+      día: sin cita: rey de las naciones y … modelaste del barro
+    VII|7024TFPD23.html|0  3
+      web: sin cita: rey de las naciones y … de la tierra
+      día: sin cita: rey de las naciones y … modelaste del barro
+    VII|7025TFPD24.html|0  3
+      web: sin cita: sol que naces de lo … sombra de muerte
+      día: sin cita: sol refulgente de justicia y … de la muerte
+    VII|7027TON630.html|0  3
+      web: sin cita: nos ha amanecido un dia … a la tierra
+      día: sin cita: un dia sagrado ha brillado … sobre la tierra
+    VII|7032TF05EN.html|0  3
+      web: sin cita: nos ha amanecido un dia … a la tierra
+      día: sin cita: un dia sagrado ha brillado … sobre la tierra
+    VII|7073TCUM05.html|0  3
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    VII|7078TLSESA.html|0  3
+      web: sin cita: salve rey nuestro solamente tu … de nuestros errores
+      día: sin cita: senor jesus rey nuestro solo … de nuestras faltas
+    VII|7079TMSESA.html|0  3
+      web: sin cita: salve rey nuestro obediente al … a la matanza
+      día: sin cita: senor jesus rey nuestro para … cordero al sacrificio
+    VII|7080TXSESA.html|0  3
+      web: sin cita: salve rey nuestro solamente tu … a la matanza
+      día: sin cita: senor jesus rey nuestro para … cordero al sacrificio
+    VII|7093TPAS02.html|0  3
+      web: sin cita: ha resucitado cristo que creo … del genero humano
+      día: sin cita: ha resucitado cristo el senor … por su misericordia
+    VI|6009PLLA.html|0  20
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    VI|6041DSVI.html|0  33
+      web: sin cita: dichosa eres santa virgen maria … cristo nuestro senor
+      día: sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios
+    VI|6041DSVI.html|0  44
+      web: sin cita: dichosa eres santa virgen maria … cristo nuestro senor
+      día: sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios
+    VI|6041DSVI.html|0  48
+      web: sin cita: dichosa eres santa virgen maria … cristo nuestro senor
+      día: sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios
+    VI|6041DSVI.html|0  56
+      web: sin cita: feliz la virgen maria que … cruz del senor
+      día: sin cita: dichosa la virgen maria que … cruz del senor
+    VI|6042DSMV.html|0  4
+      web: sin cita: dichosa eres santa virgen maria … cristo nuestro senor
+      día: sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios
+    VI|6046DTSA.html|0  3
+      web: sin cita: a ti oh dios te … de los apostoles
+      día: sin cita: senor dios eterno alegres te … de los apostoles
+    VI|6047DSPP.html|0  3
+      web: sin cita: a ti oh dios te … de los apostoles
+      día: sin cita: senor dios eterno alegres te … de los apostoles
+    VI|6050DUSA.html|0  3
+      web: sin cita: a ti oh dios te … de los apostoles
+      día: sin cita: senor dios eterno alegres te … de los apostoles
+    V|5030TA0223.html|0  3
+      web: sin cita: a ti oh dios te … de los martires
+      día: sin cita: senor dios eterno alegres te … martires te aclama
+    V|5044TA0413.html|0  3
+      web: sin cita: a ti oh dios te … de los martires
+      día: sin cita: senor dios eterno alegres te … martires te aclama
+    V|5058TA0503.html|0  6
+      web: sin cita: a ti oh dios te … de los apostoles
+      día: sin cita: yo soy el camino la … tambien al padre
+    V|5105TA0721.html|0  3
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    V|5106TA0722.html|0  4
+      web: sin cita: que has visto de camino … sudarios y mortaja
+      día: sin cita: que has visto de camino … la tumba abandonada
+    V|5125TA0813.html|0  3
+      web: sin cita: a ti oh dios te … de los martires
+      día: sin cita: senor dios eterno alegres te … martires te aclama
+    V|5127TA0815.html|0  9
+      web: sin cita: maria ha sido llevada al … de los angeles
+      día: sin cita: maria fue llevada al cielo … angeles se alegran
+    V|5143TA0908.html|0  4
+      web: sin cita: dichosa eres santa virgen maria … cristo nuestro senor
+      día: sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios
+    V|5145TA0913.html|0  3
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
+    V|5147A0915.html|0  3
+      web: sin cita: feliz la virgen maria que … cruz del senor
+      día: sin cita: dichosa la virgen maria que … cruz del senor
+    V|5152TA0921.html|0  3
+      web: sin cita: a ti oh dios te … de los apostoles
+      día: sin cita: senor dios eterno alegres te … de los apostoles
+    V|5156TA0928_2.html|0  3
+      web: sin cita: a ti oh dios te … de los martires
+      día: sin cita: senor dios eterno alegres te … martires te aclama
+    V|5181TA1028.html|0  3
+      web: sin cita: a ti oh dios te … de los apostoles
+      día: sin cita: senor dios eterno alegres te … de los apostoles
+    V|5195TA1118.html|0  3
+      web: sin cita: a ti oh dios te … de los apostoles
+      día: sin cita: senor dios eterno alegres te … de los apostoles
+    V|5215TA1227.html|0  3
+      web: sin cita: a ti oh dios te … de los apostoles
+      día: sin cita: senor dios eterno alegres te … de los apostoles
+    V|5216TA1228.html|0  3
+      web: sin cita: a ti oh dios te … de los martires
+      día: sin cita: senor dios eterno alegres te … martires te aclama
+    V|5224COMSVI.html|0  33
+      web: sin cita: dichosa eres santa virgen maria … cristo nuestro senor
+      día: sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios
+    V|5224COMSVI.html|0  44
+      web: sin cita: dichosa eres santa virgen maria … cristo nuestro senor
+      día: sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios
+    V|5224COMSVI.html|0  48
+      web: sin cita: dichosa eres santa virgen maria … cristo nuestro senor
+      día: sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios
+    V|5224COMSVI.html|0  56
+      web: sin cita: feliz la virgen maria que … cruz del senor
+      día: sin cita: dichosa la virgen maria que … cruz del senor
+    V|5225COMMAR.html|0  41
+      web: sin cita: a ti oh dios te … de los martires
+      día: sin cita: senor dios eterno alegres te … martires te aclama
+    V|5227COMDOC.html|0  28
+      web: sin cita: la semilla es la palabra … vive para siempre
+      día: sin cita: la semilla es la palabra … vivira para siempre
 
 Las celebraciones de una misma unidad que no dicen lo mismo
 -----------------------------------------------------------

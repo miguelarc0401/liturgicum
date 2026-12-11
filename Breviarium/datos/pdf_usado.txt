@@ -347,7 +347,7 @@ con la traducción de la fuente; lo demás, con la del PDF.
         hallado en la fuente: lectura breve de Laudes, preces de Laudes, responsorio breve de Laudes, lectura breve de Vísperas, preces de Vísperas, responsorio breve de Vísperas
         común: —  →  santos varones
 11/12  San Dámaso I, papa (memoria libre)
-        del PDF: segunda lectura, oración, responsorio, reseña
+        del libro de México: segunda lectura, oración, responsorio, reseña
         común: Del Común de pastores.  →  pastores
 21/12  San Pedro Canisio, presbítero y doctor de la Iglesia (memoria libre)
         del PDF: segunda lectura, oración, responsorio, reseña

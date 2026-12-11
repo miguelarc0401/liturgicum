@@ -137,5 +137,39 @@
       "visperas/cantico_evangelico": {"ant": "Los cuerpos de los santos fueron sepultados en paz, y su fama vive por generaciones."},
       "oracion": "Sostén, Señor, a tu Iglesia con la protección de los santos apóstoles Pedro y Pablo, para que, así como por ellos fue iniciada en el conocimiento del Evangelio, así también reciba, por su intercesión, la fuerza necesaria para su pleno desarrollo hasta el fin de los tiempos. Por nuestro Señor Jesucristo, tu Hijo."
     }
+  },
+  "st_1211_184": {
+    "titulo": "San Dámaso I, papa",
+    "pagina": "1026",
+    "comun": "Del Común de pastores: para un santo papa, p. 1183.",
+    "piezas": {
+      "oficio/resena": {"r": null, "l": [[], [[0, "Nació en España, hacia el año 305. Formó parte del clero romano, y el año 366 fue ordenado obispo de la Iglesia romana, cuando corrían tiempos muy difíciles; reunió diversos sínodos para combatir los cismas y herejías; promovió ampliamente el culto de los mártires, cuyos sepulcros adornó con sus versos. Murió el año 384."]]]},
+      "oficio/lectura2": {"r": "SEGUNDA LECTURA", "l": [
+        [],
+        [[0, "Del Tratado de san Agustín, obispo, contra Fausto"]],
+        [[0, "(Libro 20, 21: CSEL 25, 562-563)"]],
+        [],
+        [[1, "DAMOS A LOS MÁRTIRES UN CULTO DE AMOR Y DE COMUNIÓN"]],
+        [],
+        [[0, "El pueblo cristiano celebra con religiosa solemnidad las fiestas de los mártires, para inducir a su imitación, para asociarse a sus méritos y para obtener la ayuda de sus oraciones, pero de tal modo que nunca dedicamos altares a ningún mártir, aunque se trate del lugar de sus sepulcros."]],
+        [],
+        [[0, "¿Qué obispo, al celebrar en el altar bajo el cual se hallan los cuerpos santos, ha dicho alguna vez: «Te ofrecemos a ti, Pedro, o a ti, Pablo, o a ti, Cipriano»? Porque a quien se ofrece en realidad es a Dios, que ha coronado a los mártires, pero se ofrece junto a los sepulcros de los que él ha coronado, para que la misma proximidad de estos lugares suscite en nosotros un mayor afecto y un aumento de caridad hacia aquellos a los que podemos imitar y hacia aquel de quien nos viene la fuerza para imitarlos."]],
+        [],
+        [[0, "Damos, pues, a los mártires un culto de amor y de comunión, semejante al que tributamos en esta vida a los santos hombres de Dios, ya que en éstos observamos también una disposición que los hace capaces de semejantes sufrimientos por causa del Evangelio; pero a aquellos los honramos con tanta mayor devoción, cuanto más segura vemos esta disposición, a causa de la lucha que ya han superado, y también porque, llenos de confianza, proclamamos su alabanza por la victoria de que disfrutan ya en una vida más feliz que la presente, que es todavía una vida de lucha y esfuerzo."]],
+        [],
+        [[0, "Pero el culto llamado de latría, como sea que es exclusivo de la divinidad, no lo tributamos a los mártires ni enseñamos que haya de tributárselo, sino sólo a Dios. A este culto de latría pertenece la oblación del sacrificio —por eso se llaman idólatras los que lo ofrecen a los ídolos—, y así nunca lo ofrecemos ni mandamos que sea ofrecido a ningún mártir ni a ninguna alma santa ni a ningún ángel; y, si alguno cae en este error, es acusado por la sana doctrina, ya para su enmienda, ya para su preservación."]],
+        [],
+        [[0, "Los mismos santos, reconociéndose simples hombres, no admiten que se les tribute un culto que ellos saben que es debido a solo Dios. Así lo vemos en el caso de Pablo y Bernabé, cuando los licaonios, impresionados por los milagros que habían hecho, quisieron sacrificarles víctimas, como a dioses; ellos, rasgándose las vestiduras, los persuadieron de que no eran dioses y les prohibieron que hiciesen tal cosa."]],
+        [],
+        [[0, "Pero una cosa es lo que enseñamos, otra lo que tenemos que soportar; una cosa lo que mandamos corregir, otra lo que nos vemos forzados a tolerar hasta que logremos corregirlo."]]
+      ]},
+      "oficio/responsorio2": {"r": "RESPONSORIO Sal 115, 15; 33, 21; cf. Jdt 10, 3", "l": [
+        [],
+        [[1, "R. "], [0, "Vale mucho a los ojos del Señor la vida de sus fieles. "], [1, "*"], [0, " Él cuida de todos sus huesos, y ni uno solo se quebrará."]],
+        [[1, "V. "], [0, "El Señor los revistió con vestiduras de alegría."]],
+        [[1, "R. "], [0, "Él cuida de todos sus huesos, y ni uno solo se quebrará."]]
+      ]},
+      "oracion": "Concédenos, Señor, que, siguiendo el ejemplo del papa san Dámaso, que tanto se distinguió en promover el culto de los mártires, también nosotros veneremos el glorioso testimonio de quienes entregaron su vida por la fe y estemos dispuestos a imitarlos. Por nuestro Señor Jesucristo, tu Hijo."
+    }
   }
 }

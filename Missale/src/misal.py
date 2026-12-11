@@ -670,6 +670,47 @@ def clave(texto):
     return re.sub(r'\s+', ' ', t).strip()
 
 
+# --------------------------------------------------------------------------
+# la aclamación que no es Escritura
+# --------------------------------------------------------------------------
+# La perícopa se guarda por su cita, y hay aclamaciones antes del Evangelio
+# que no la tienen porque no son de la Biblia: las de las ferias de Adviento,
+# las antífonas «O», el «Un día sagrado ha brillado» de Navidad, el «Ven,
+# Espíritu Santo» de Pentecostés, el «Señor, Dios eterno, alegres te
+# cantamos» de los apóstoles y los mártires. El misalito las imprime sin cita
+# y la fase 4 las tiraba, así que la app pasaba del salmo al Evangelio.
+#
+# Se les da una cita **sintética**, hecha con sus propias palabras, y con eso
+# entran en el mismo molde que las demás: se agrupan sus impresiones, se
+# decide la canónica por testigos y la fase 5 las alcanza por el día. La
+# llave son las cinco primeras palabras y las tres últimas del versículo,
+# sin la respuesta del pueblo: basta para separar el «coro de los apóstoles»
+# del «ejército de los mártires», que empiezan igual, y aguanta lo que varía
+# de una impresión a otra —una coma, un guion de fin de renglón, el «R.» del
+# final—.
+SIN_CITA = 'sin cita: '
+RESPUESTAS_ACLAMACION = re.compile(
+    r'\b(?:ri?|rl)\b|\baleluya\b|honor y gloria a ti senor jesus'
+    r'|gloria y alabanza a ti cristo|gloria a ti senor jesus')
+
+
+def cita_sin_cita(lineas):
+    """La cita sintética de una aclamación impresa sin cita, o None."""
+    p = RESPUESTAS_ACLAMACION.sub(' ', clave(' '.join(lineas))).split()
+    if len(p) < 4:
+        return None
+    # La que trae la cita en el texto («Cfr. Jn 6, 63. 68», «Is 61, 1») sí
+    # es Escritura: el campo de la cita se quedó vacío, pero no es de éstas,
+    # y una llave sintética la apartaría de su perícopa.
+    if any(c.isdigit() for w in p[:4] for c in w):
+        return None
+    return SIN_CITA + ' '.join(p[:5]) + ' … ' + ' '.join(p[-3:])
+
+
+def es_sin_cita(cita):
+    return bool(cita) and cita.startswith(SIN_CITA)
+
+
 def tripletas(texto):
     """Las tripletas de palabras de un texto, para reconocer dos impresiones
     del mismo pasaje aunque difieran en una palabra. Es lo que la fase 4

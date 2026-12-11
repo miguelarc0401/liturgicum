@@ -34,12 +34,13 @@ Uso:  python src/15_app_data.py [--fuente clementina|nova|ambas]
 """
 
 import argparse
+import csv
 import importlib.util
 import json
 import os
 import re
 import unicodedata
-from collections import OrderedDict
+from collections import OrderedDict, defaultdict
 
 import erratas
 import firma
@@ -165,6 +166,131 @@ def lectura_de(r8, e, formulas, siglas, corpus, libros_es=None):
     return out
 
 
+# --------------------------------------------------------------------------
+# las aclamaciones que no son Escritura
+# --------------------------------------------------------------------------
+# El leccionario latino se compone de la Vulgata **por la cita**, y hay
+# aclamaciones antes del Evangelio que no tienen cita porque no son de la
+# Biblia: las de las ferias de Adviento («Ecce veniet Dominus»), las
+# antifonas «O» del 17 al 24 de diciembre, el «Dies sanctificatus» de
+# Navidad, el «Veni, Sancte Spiritus» de Pentecostes, el «Te Deum» de los
+# apostoles y de los martires, la Asuncion, los Dolores... La fase 3 las deja
+# en el indice con «sin cita biblica», y hasta el 2026-12-02 se caian de la
+# app: del salmo se pasaba al Evangelio. Son 102 ranuras de los leccionarios
+# I a VIII, entre ellas la misa del dia de Navidad, Pentecostes y la
+# Semana Santa, y las 102 tienen su latin en la tabla.
+#
+# El texto latino es el del *Ordo lectionum Missae* de 1981, que las trae
+# enteras, en `data/aleluyas_latin_fijo.csv` con su numero. La llave es el
+# versiculo castellano de la web, que es lo unico que la pagina da. (Las que
+# si son Escritura y la web dejo sin cita -«La Palabra se hizo carne», «Mis
+# ovejas escuchan mi voz»- no van aqui: llevan su cita en
+# `citation_overrides.csv` y salen de la Vulgata como las demas.)
+#
+# Tienen que ir en los dos latines y en el castellano, en la misma ranura: la
+# app empareja el castellano con el latin por su sitio en el bloque, y una
+# ranura de mas en un lado descuadra todas las de detras.
+ALELUYAS_FIJOS = "aleluyas_latin_fijo.csv"
+# lo que la web pone en el mismo parrafo del versiculo y no es versiculo
+NO_ES_VERSICULO = re.compile(r"^(vers[ií]culos? alternativ|aclamaciones y vers"
+                             r"|monitor\b|sacerdote\b)", re.I)
+
+
+def aleluyas_sin_cita(avisos):
+    """{clave del bloque: [(orden, fila del indice, [latin del Ordo])]}."""
+    tabla = {}
+    ruta = os.path.join(DATA, ALELUYAS_FIJOS)
+    if os.path.exists(ruta):
+        with open(ruta, encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                tabla[norm(row["es_sitio"])] = row["latin"].strip()
+    readings = json.load(open(os.path.join(DATA, "readings.json"),
+                              encoding="utf-8"))
+    versiculo = {}
+    for c in readings:
+        for x in c["readings"]:
+            if x["type"] == "aleluya":
+                versiculo[(c["lectionary"], c["source_file"], c.get("cel_n", 0),
+                           x["slot"])] = (x.get("texto_es") or [], x["raw_cita"])
+    out = defaultdict(list)
+    sin_latin = []
+    for e in json.load(open(os.path.join(DATA, "index_master.json"),
+                            encoding="utf-8")):
+        if (e["leccionario"] not in LECCIONARIOS or e["tipo"] != "aleluya"
+                or e["ok"] == "si" or e.get("motivo") != "sin cita biblica"):
+            continue
+        texto, cruda = versiculo.get((e["leccionario"], e["archivo"],
+                                      e["cel_n"], e["orden"]), ([], ""))
+        lineas = [ln.strip() for ln in texto
+                  if ln.strip() and not NO_ES_VERSICULO.match(ln.strip())]
+        if not lineas and not re.match(r"aleluya", cruda, re.I):
+            lineas = [cruda]       # la web puso el versiculo en el rotulo
+        entero = tabla.get(norm(" ".join(lineas)))
+        if entero:
+            latin = [entero]
+        else:
+            # El miercoles santo la web da dos versiculos, el del lunes y el
+            # del martes, que es lo que dice el Ordo («ut supra, nn.
+            # 257-258»): cada renglon es un versiculo y va con el suyo.
+            latin = [tabla[norm(ln)] for ln in lineas if norm(ln) in tabla]
+        if not latin or (not entero and len(latin) < len(lineas)):
+            sin_latin.append("%s %s [%s]" % (e["archivo"], e["orden"],
+                                             " / ".join(lineas)[:60]))
+        clave = "%s|%s|%d" % (e["leccionario"], e["archivo"], e["cel_n"])
+        out[clave].append((e["orden"], e, latin))
+    if sin_latin:
+        avisos.append("%d aclamaciones sin cita y sin latin en %s (la app "
+                      "las enseña vacias): %s" % (len(sin_latin),
+                                                  ALELUYAS_FIJOS,
+                                                  "; ".join(sin_latin[:4])))
+    return out
+
+
+def vocabulario(corpus):
+    """Las formas que trae un corpus, en minuscula: lo que el atestigua."""
+    voc = set()
+    for libro in corpus.values():
+        for cap in libro.values():
+            for t in cap.values():
+                voc.update(w.lower() for w in re.findall(r"[^\W\d_]+", t))
+    return voc
+
+
+def a_la_clementina(texto, voc):
+    """El latin del Ordo con la grafia de la Clementina, palabra por palabra.
+
+    El Ordo escribe `eius`, `iustitiae`, `caelum`, y la Clementina `ejus`,
+    `justitiæ`, `cælum`. Una aclamacion con la grafia del Ordo en medio de
+    una pagina de la Clementina se nota. Pero ni la ligadura ni la jota son
+    una regla: `Israel` no es diptongo (la Clementina escribe `Israël`) y
+    `oboediens` es alli `obediens`. Asi que se cambia **solo** lo que el
+    corpus de la Clementina trae escrito de esa otra manera, y lo demas se
+    queda como lo escribe el Ordo.
+    """
+    def jota(w):
+        w = re.sub(r"^([Ii])(?=[aeiouæœ])",
+                   lambda x: "J" if x.group(1) == "I" else "j", w)
+        return re.sub(r"(?<=[aeiouæœ])i(?=[aeiouæœ])", "j", w)
+
+    def una(m):
+        w = m.group(0)
+        lig = (w.replace("ae", "æ").replace("Ae", "Æ")
+               .replace("oe", "œ").replace("Oe", "Œ"))
+        dier = w.replace("ae", "aë").replace("oe", "oë")
+        for otra in (jota(lig), lig, jota(dier), dier, jota(w)):
+            if otra != w and otra.lower() in voc:
+                return otra
+        return w
+    return re.sub(r"[^\W\d_]+", una, texto)
+
+
+def aclamacion_fija(r8, e, latin, voc=None):
+    """La aclamacion sin cita, con la misma forma que las demas."""
+    versos = [a_la_clementina(t, voc) if voc else t for t in latin]
+    return {"t": r8.titulo_lectura(e), "c": "", "k": "aleluya",
+            "g": [[["", r8.ac(t)]] for t in versos]}
+
+
 def construye_anexos(r8, fuente, siglas, corpus, avisos):
     """Los apendices, con la misma forma que un formulario cualquiera.
 
@@ -247,7 +373,20 @@ def construye_lecturas(fuente, avisos):
     for e in sorted(entradas, key=lambda x: x["orden"]):
         clave = "%s|%s|%d" % (e["leccionario"], e["archivo"], e.get("cel_n", 0))
         por_bloque.setdefault(clave, []).append(
-            lectura_de(r8, e, formulas, siglas, corpus, libros_es))
+            (e["orden"], lectura_de(r8, e, formulas, siglas, corpus,
+                                    libros_es)))
+    # las aclamaciones que no son Escritura, cada una en su ranura
+    voc = vocabulario(corpus) if fuente == "clementina" else None
+    fijas = 0
+    for clave, piezas in aleluyas_sin_cita(avisos if fuente == "clementina"
+                                           else []).items():
+        for orden, e, latin in piezas:
+            por_bloque.setdefault(clave, []).append(
+                (orden, aclamacion_fija(r8, e, latin, voc)))
+            fijas += 1
+    for clave in por_bloque:
+        por_bloque[clave] = [lec for _, lec in
+                             sorted(por_bloque[clave], key=lambda t: t[0])]
     faltan = sorted({e["libro_vulgata"] for e in entradas
                      if e["libro_vulgata"] not in formulas})
     if faltan:
@@ -258,7 +397,7 @@ def construye_lecturas(fuente, avisos):
     return ({"fuente": fuente, "titulo": cfg["titulo"],
              "cabecera": re.sub(r"\*|\n$", "", cfg["cabecera"]).strip(),
              "cierre": cierre, "bloques": por_bloque},
-            len(entradas), seccion)
+            len(entradas) + fijas, seccion)
 
 
 # --------------------------------------------------------------------------

@@ -7,7 +7,7 @@ nombrado, y no ha entrado en los ficheros.
 
 formularios leídos            : 7572
 celebraciones con propios     : 575
-perícopas distintas por cita  : 3559
+perícopas distintas por cita  : 3695
 prefacios propios cosechados  : 28
 textos propios atribuidos     : 2555
    por lo que nombra la fuente: 855
@@ -30,10 +30,10 @@ cosa que el plan pedía de esta fase.
 grado            celebr lecturas   su día otro día    nunca   sin una
 Solemnidad            7       31       25        1        5         0
 Fiesta               24       64       52        3        9         0
-Memoria              69      148       14       65       69        15
-Memoria libre        98      204        5       98      101        23
+Memoria              69      150       14       66       70        15
+Memoria libre        98      208        5      100      103        22
 Conmemoración         1        7        1        1        5         0
-TOTAL               199      454       97      168      189        38
+TOTAL               199      460       97      171      192        37
 
 «su día»   : la perícopa está impresa en un día del santo;
 «otro día» : no, pero sí en otro día del corpus, y de ahí la
@@ -41,7 +41,7 @@ TOTAL               199      454       97      168      189        38
 «nunca»    : no está en los cien misalitos, de ninguna manera;
 «sin una»  : celebraciones de las que no se imprimió ni una.
 
-Las 38 celebraciones de las que no hay ni una lectura propia:
+Las 37 celebraciones de las que no hay ni una lectura propia:
    01-07  Memoria libre  San Raimundo de Peñafort, presbítero           2 Co 5,14-20, Lc 12,35-40
    01-13  Memoria libre  San Hilario, obispo y doctor de la Iglesia     1 Jn 2,18-25, Mt 5,13-19
    01-17  Memoria        San Antonio, abad                              Ef 6,10-13.18, Mt 19,16-26
@@ -65,7 +65,7 @@ Las 38 celebraciones de las que no hay ni una lectura propia:
    07-13  Memoria libre  San Enrique                                    Mi 6,6-8, Mt 7,21-27
    07-21  Memoria libre  San Lorenzo de Brindis, presbítero y doctor de 2 Co 4,1-2.5-7, Mc 4,1-10.13-20
    07-26  Memoria        Santos Joaquín y Ana, padres de la Santísima V Eclo 44,1.10-15, Mt 13,16-17
-   07-30  Memoria libre  San Pedro Crisólogo, obispo y doctor de la Igl Lc 6,43-45
+   07-30  Memoria libre  San Pedro Crisólogo, obispo y doctor de la Igl Ef 3,8-12, Lc 6,43-45
    08-01  Memoria        San Alfonso María de Ligorio, obispo y doctor  Rm 8,1-4, Mt 5,13-19
    08-04  Memoria        San Juan María Vianney, presbítero             Ez 3,16-21, Mt 9,35—10,1
    08-07  Memoria libre  San Cayetano, presbítero                       Eclo 2,7-13, Lc 12,32-34
@@ -77,7 +77,6 @@ Las 38 celebraciones de las que no hay ni una lectura propia:
    09-30  Memoria        San Jerónimo, presbítero y doctor de la Iglesi 2 Tm 3,14-17, Mt 13,47-52
    10-19  Memoria libre  San Pablo de la Cruz, presbítero               1 Co 1,18-25, Mt 16,24-27
    11-15  Memoria libre  San Alberto Magno, obispo y doctor de la Igles Eclo 15,1-6, Mt 13,47-52
-   11-16  Memoria libre  Santa Margarita de Escocia                     Is 58,6-11
    12-21  Memoria libre  San Pedro Canisio, presbítero y doctor de la I 2 Tm 4,1-5, Mt 5,13-19
    12-29  Memoria libre  Santo Tomás Becket, obispo y mártir            2 Tm 2,8-13.3,10-12, Mt 16,24-27
 
@@ -159,7 +158,7 @@ partió o que remite a otro día):
    salmo         151
    segunda        46
    secuencia     103
-   aclamacion    711
+   aclamacion      1
    evangelio     128
 
 Nombres de libro que no se supieron leer: 186 formas, 348 casos.
@@ -506,8 +505,8 @@ independiente del calendario: si el lector de citas leyera mal,
 saldría aquí.
 
    citas distintas en el corpus                   : 3488
-   que el índice tiene igual                      : 1693
-   que el índice no tiene con esos versículos     : 1697
+   que el índice tiene igual                      : 1696
+   que el índice no tiene con esos versículos     : 1694
    que el índice no tiene ni por el capítulo      : 98
 
 La fila del medio no es un fallo y conviene no confundirla con

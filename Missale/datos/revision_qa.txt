@@ -1,13 +1,9 @@
-Revisión de las oraciones de la misa del 2026-10-22 al 2027-10-21
+Revisión de las oraciones de la misa del 2026-12-02 al 2027-12-01
 ============================================================
 
 Nombran a un santo que la celebración no nombra: 0
 
 Misas de santos sin colecta en castellano: 14
-  ('2026-11-09', 'Dedicación de la basílica de Letrán', 'V|5186TA1109.html|0')
-  ('2026-11-23', 'San Clemente I, papa y mártir', 'V|5198TA1123.html|0')
-  ('2026-11-23', 'San Clemente I, papa y mártir', 'V|5225COMMAR.html|0')
-  ('2026-11-23', 'San Clemente I, papa y mártir', 'V|5226COMPAS.html|0')
   ('2027-05-03', 'La Santa Cruz', 'V|5229COMSAN.html|0')
   ('2027-07-30', 'San Pedro Crisólogo, obispo y doctor de la Ig', 'V|5111TA0730.html|0')
   ('2027-07-30', 'San Pedro Crisólogo, obispo y doctor de la Ig', 'V|5226COMPAS.html|0')
@@ -18,3 +14,7 @@ Misas de santos sin colecta en castellano: 14
   ('2027-09-23', 'Santos Cristóbal, Antonio y Juan, niños márti', 'V|5225COMMAR.html|0')
   ('2027-09-28', 'Santos Lorenzo Ruiz y compañeros, mártires', 'V|5156TA0928_2.html|0')
   ('2027-09-28', 'Santos Lorenzo Ruiz y compañeros, mártires', 'V|5225COMMAR.html|0')
+  ('2027-11-09', 'Dedicación de la basílica de Letrán', 'V|5186TA1109.html|0')
+  ('2027-11-23', 'San Clemente I, papa y mártir', 'V|5198TA1123.html|0')
+  ('2027-11-23', 'San Clemente I, papa y mártir', 'V|5225COMMAR.html|0')
+  ('2027-11-23', 'San Clemente I, papa y mártir', 'V|5226COMPAS.html|0')

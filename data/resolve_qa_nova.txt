@@ -1,12 +1,12 @@
 fuente                          : nova
-lecturas con referencia biblica : 6929
-resueltas del todo              : 6929 (100.0%)
+lecturas con referencia biblica : 6986
+resueltas del todo              : 6986 (100.0%)
 con algun versiculo ausente     : 0
-sin referencia (aleluyas libres): 126
-versiculos latinos extraidos    : 43307
+sin referencia (aleluyas libres): 111
+versiculos latinos extraidos    : 43705
 citas resueltas por override    : 1
 
-versiculos que la edicion NO TRAE porque faltan en el texto critico (23):
+versiculos que la edicion NO TRAE porque faltan en el texto critico (25):
    Actus Apostolorum 8,37
    Ad Romanos 16,24
    Ecclesiasticus 35,3
@@ -19,7 +19,7 @@ versiculos que la edicion NO TRAE porque faltan en el texto critico (23):
    Marcus 9,46
    Matthaeus 23,14
 
-salmos renumerados con desplazamiento de versiculo (19):
+salmos renumerados con desplazamiento de versiculo (20):
    Ps 113,10 -> 115,2 (y los vv. 9-26 son el Sal 115, renumerados 1-18. El lecciona)
    Ps 113,11 -> 115,3 (y los vv. 9-26 son el Sal 115, renumerados 1-18. El lecciona)
    Ps 113,12 -> 115,4 (y los vv. 9-26 son el Sal 115, renumerados 1-18. El lecciona)
@@ -32,6 +32,7 @@ salmos renumerados con desplazamiento de versiculo (19):
    Ps 113,23 -> 115,15 (y los vv. 9-26 son el Sal 115, renumerados 1-18. El lecciona)
    Ps 113,24 -> 115,16 (y los vv. 9-26 son el Sal 115, renumerados 1-18. El lecciona)
    Ps 113,9 -> 115,1 (y los vv. 9-26 son el Sal 115, renumerados 1-18. El lecciona)
+   Ps 147,6 -> 147,17 (si lo citara con los del griego (1-9) haria falta este +11)
    Ps 9,22 -> 10,1 (y los vv. 22-39 son el Sal 10, renumerados 1-18)
    Ps 9,23 -> 10,2 (y los vv. 22-39 son el Sal 10, renumerados 1-18)
    Ps 9,24 -> 10,3 (y los vv. 22-39 son el Sal 10, renumerados 1-18)
@@ -41,9 +42,9 @@ salmos renumerados con desplazamiento de versiculo (19):
    Ps 9,35 -> 10,14 (y los vv. 22-39 son el Sal 10, renumerados 1-18)
 
 sufijos a/b/c encontrados (se toma el versiculo entero):
-   -a    1124
-   -b    1079
-   -ab   411
+   -a    1143
+   -b    1084
+   -ab   412
    -c    180
    -bc   156
    -cd   83
@@ -55,18 +56,18 @@ sufijos a/b/c encontrados (se toma el versiculo entero):
    -bcde 14
 
 libros mas usados:
-   Psalmi                   1554 lecturas
-   Ioannes                  831 lecturas
-   Matthaeus                806 lecturas
-   Lucas                    653 lecturas
-   Marcus                   331 lecturas
-   Isaias                   227 lecturas
-   Actus Apostolorum        226 lecturas
-   I Ad Corinthios          165 lecturas
-   Ad Romanos               163 lecturas
-   Ad Ephesios              138 lecturas
-   Apocalypsis              122 lecturas
-   Genesis                  118 lecturas
+   Psalmi                   1560 lecturas
+   Ioannes                  844 lecturas
+   Matthaeus                816 lecturas
+   Lucas                    657 lecturas
+   Marcus                   338 lecturas
+   Isaias                   228 lecturas
+   Actus Apostolorum        227 lecturas
+   I Ad Corinthios          166 lecturas
+   Ad Romanos               165 lecturas
+   Ad Ephesios              140 lecturas
+   Apocalypsis              123 lecturas
+   Genesis                  119 lecturas
    II Ad Corinthios         109 lecturas
-   Ad Hebraeos              103 lecturas
+   Ad Hebraeos              106 lecturas
    I Ioannis                92 lecturas

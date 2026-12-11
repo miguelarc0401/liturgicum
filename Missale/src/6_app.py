@@ -432,7 +432,8 @@ def una_lectura(l, peri, cuenta, raro):
         item['g'] = [[['', cuerpo]]] if cuerpo else []
     # Texto de más para el buscador: la cita como la escribe el misalito, que
     # no siempre es la del índice, y el sumario.
-    if l['es'] and l['es'] != l['cita']:
+    # (La llave sintética de la aclamación sin cita no es cita de nadie.)
+    if l['es'] and l['es'] != l['cita'] and not misal.es_sin_cita(l['es']):
         extra.append(l['es'])
     if v.get('sumario') and not item.get('s'):
         extra.append(v['sumario'])

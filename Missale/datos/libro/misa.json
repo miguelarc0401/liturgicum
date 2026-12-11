@@ -677,7 +677,7 @@
      "es": "Col 3,15.16",
      "o": 4,
      "otros_vers": false,
-     "t": 4,
+     "t": 6,
      "tipo": "aleluya",
      "vi": 1,
      "via_es": "versículos"
@@ -1068,6 +1068,7 @@
      "otros_vers": false,
      "t": 2,
      "tipo": "salmo responsorial",
+     "vi": 1,
      "via_es": "versículos"
     },
     {
@@ -1087,6 +1088,15 @@
      "t": null,
      "tipo": "segunda lectura",
      "via_es": null
+    },
+    {
+     "cita": "Mc 9,7",
+     "es": "Mc 9,7",
+     "o": 5,
+     "otros_vers": false,
+     "t": 9,
+     "tipo": "aleluya",
+     "via_es": "cita"
     },
     {
      "cita": "Lc 9,28b-36",
@@ -1935,6 +1945,15 @@
      "t": 3,
      "tipo": "evangelio",
      "via_es": "cita"
+    },
+    {
+     "cita": "Lc 23,1-49",
+     "es": "Lc 23,1-49",
+     "o": 7,
+     "otros_vers": false,
+     "t": 2,
+     "tipo": "evangelio",
+     "via_es": "cita"
     }
    ],
    "piezas": {
@@ -2485,11 +2504,30 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: resucito cristo que creo todas … todos los hombres",
+     "o": 4,
+     "otros_vers": false,
+     "t": 1,
+     "tipo": "aleluya",
+     "vi": 2,
+     "via_es": "día"
+    },
+    {
      "cita": "Jn 21,1-19",
      "es": "Jn 21,1-19",
      "o": 5,
      "otros_vers": false,
      "t": 3,
+     "tipo": "evangelio",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Jn 21,1-14",
+     "es": "Jn 21,1-14",
+     "o": 6,
+     "otros_vers": false,
+     "t": 10,
      "tipo": "evangelio",
      "via_es": "cita"
     }
@@ -2933,9 +2971,19 @@
      "via_es": "cita"
     },
     {
+     "cita": "Hb 9,24-28.10,19-23",
+     "es": "Hb 9,24-28.10.19-23",
+     "o": 4,
+     "otros_vers": false,
+     "t": 2,
+     "tipo": "segunda lectura",
+     "vi": 1,
+     "via_es": "cita"
+    },
+    {
      "cita": "Mt 28,19.20",
      "es": "Mt 28,19.20",
-     "o": 4,
+     "o": 5,
      "otros_vers": false,
      "t": 6,
      "tipo": "aleluya",
@@ -2945,7 +2993,7 @@
     {
      "cita": "Lc 24,46-53",
      "es": "Lc 24,46-53",
-     "o": 5,
+     "o": 6,
      "otros_vers": false,
      "t": 3,
      "tipo": "evangelio",
@@ -3180,6 +3228,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 7,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Jn 7,37-39",
      "es": "Jn 7,37-39",
      "o": 8,
@@ -3215,6 +3272,15 @@
      "t": 2,
      "tipo": "segunda lectura",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 12,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Jn 20,19-23",
@@ -7511,7 +7577,7 @@
      "otros_vers": false,
      "t": 1,
      "tipo": "salmo responsorial",
-     "vi": 16,
+     "vi": 15,
      "via_es": "cita"
     },
     {
@@ -7860,6 +7926,16 @@
      "tipo": "segunda lectura",
      "vi": 1,
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: manana sera destruida la maldad … salvador del mundo",
+     "o": 4,
+     "otros_vers": false,
+     "t": 5,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
     },
     {
      "cita": "Mt 1,1-25",
@@ -8387,6 +8463,16 @@
      "otros_vers": false,
      "t": 1,
      "tipo": "segunda lectura",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Mc 9,7",
+     "es": "Mc 9,7",
+     "o": 4,
+     "otros_vers": false,
+     "t": 1,
+     "tipo": "aleluya",
+     "vi": 4,
      "via_es": "cita"
     },
     {
@@ -9202,9 +9288,18 @@
      "via_es": "cita"
     },
     {
+     "cita": "Jn 12,12-16",
+     "es": null,
+     "o": 2,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "evangelio",
+     "via_es": null
+    },
+    {
      "cita": "Is 50,4-7",
      "es": "Is 50,4-7",
-     "o": 2,
+     "o": 3,
      "otros_vers": false,
      "t": 9,
      "tipo": "primera lectura",
@@ -9213,7 +9308,7 @@
     {
      "cita": "Sal 21,8-9.17-18a.19-20.23-24",
      "es": "Sal 21,8-9.17-18a.19-20.23-24",
-     "o": 3,
+     "o": 4,
      "otros_vers": false,
      "t": 9,
      "tipo": "salmo responsorial",
@@ -9222,7 +9317,7 @@
     {
      "cita": "Flp 2,6-11",
      "es": "Flp 2,6-11",
-     "o": 4,
+     "o": 5,
      "otros_vers": false,
      "t": 12,
      "tipo": "segunda lectura",
@@ -9231,7 +9326,7 @@
     {
      "cita": "Flp 2,8-9",
      "es": "Flp 2,8-9",
-     "o": 5,
+     "o": 6,
      "otros_vers": false,
      "t": 6,
      "tipo": "aleluya",
@@ -9241,11 +9336,20 @@
     {
      "cita": "Mc 14,1—15,47",
      "es": "Mc 14,1—15.47",
-     "o": 6,
+     "o": 7,
      "otros_vers": false,
      "t": 1,
      "tipo": "evangelio",
      "via_es": "cita"
+    },
+    {
+     "cita": "Mc 15,1-39",
+     "es": null,
+     "o": 8,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "evangelio",
+     "via_es": null
     }
    ],
    "piezas": {
@@ -9341,7 +9445,7 @@
      "otros_vers": false,
      "t": 1,
      "tipo": "salmo responsorial",
-     "vi": 8,
+     "vi": 7,
      "via_es": "versículos"
     },
     {
@@ -10529,6 +10633,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 7,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Jn 7,37-39",
      "es": "Jn 7,37-39",
      "o": 8,
@@ -10564,6 +10677,15 @@
      "tipo": "segunda lectura",
      "vi": 1,
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 12,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Jn 20,19-23",
@@ -12067,6 +12189,16 @@
      "t": 2,
      "tipo": "segunda lectura",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 4,
+     "otros_vers": false,
+     "t": 14,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
     },
     {
      "cita": "Mc 4,26-34",
@@ -14407,6 +14539,15 @@
      "t": 7,
      "tipo": "evangelio",
      "via_es": "cita"
+    },
+    {
+     "cita": "Mc 12,41-44",
+     "es": null,
+     "o": 6,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "evangelio",
+     "via_es": null
     }
    ],
    "piezas": {
@@ -15639,7 +15780,7 @@
      "es": "2 Tm 1,10",
      "o": 3,
      "otros_vers": false,
-     "t": 46,
+     "t": 49,
      "tipo": "aleluya",
      "via_es": "cita"
     },
@@ -15970,7 +16111,7 @@
      "es": "2 Tm 1,10",
      "o": 3,
      "otros_vers": false,
-     "t": 46,
+     "t": 49,
      "tipo": "aleluya",
      "via_es": "cita"
     },
@@ -16087,6 +16228,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "Mt 11,25",
+     "es": "Mt 11,25",
+     "o": 4,
+     "otros_vers": false,
+     "t": 72,
+     "tipo": "aleluya",
+     "via_es": "cita"
+    },
+    {
      "cita": "Mc 3,31-35",
      "es": "Mc 3,31-35",
      "o": 5,
@@ -16188,6 +16338,15 @@
      "t": 10,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 3,
+     "otros_vers": false,
+     "t": 28,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Mc 4,1-20",
@@ -20145,7 +20304,7 @@
      "es": "2 Tm 1,10",
      "o": 3,
      "otros_vers": false,
-     "t": 46,
+     "t": 49,
      "tipo": "aleluya",
      "via_es": "cita"
     },
@@ -21936,9 +22095,18 @@
      "via_es": "cita"
     },
     {
+     "cita": "Gn 16,6b-12.15-16",
+     "es": null,
+     "o": 2,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "primera lectura",
+     "via_es": null
+    },
+    {
      "cita": "Sal 105,1-2.3-4a.4b-5",
      "es": "Sal 105,1-2.3-4a.4b-5",
-     "o": 2,
+     "o": 3,
      "otros_vers": false,
      "t": 7,
      "tipo": "salmo responsorial",
@@ -21947,7 +22115,7 @@
     {
      "cita": "Jn 14,23",
      "es": "Jn 14,23",
-     "o": 3,
+     "o": 4,
      "otros_vers": false,
      "t": 29,
      "tipo": "aleluya",
@@ -21957,7 +22125,7 @@
     {
      "cita": "Mt 7,21-29",
      "es": "Mt 7,21-29",
-     "o": 4,
+     "o": 5,
      "otros_vers": false,
      "t": 2,
      "tipo": "evangelio",
@@ -24241,6 +24409,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 3,
+     "otros_vers": false,
+     "t": 28,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Mt 13,1-9",
      "es": "Mt 13,1-9",
      "o": 4,
@@ -24729,6 +24906,16 @@
      "t": 3,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 3,
+     "otros_vers": false,
+     "t": 14,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
     },
     {
      "cita": "Mt 13,36-43",
@@ -25232,6 +25419,15 @@
      "tipo": "evangelio",
      "vi": 1,
      "via_es": "cita"
+    },
+    {
+     "cita": "Mt 15,1-2.10-14",
+     "es": "Mt 15,1-2.10-14",
+     "o": 5,
+     "otros_vers": false,
+     "t": 1,
+     "tipo": "evangelio",
+     "via_es": "cita"
     }
    ],
    "piezas": {
@@ -25330,6 +25526,16 @@
      "otros_vers": false,
      "t": 6,
      "tipo": "evangelio",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Mt 15,1-2.10-14",
+     "es": "Mt 15,1-2.10-14",
+     "o": 5,
+     "otros_vers": false,
+     "t": 2,
+     "tipo": "evangelio",
+     "vi": 4,
      "via_es": "cita"
     }
    ],
@@ -28607,7 +28813,7 @@
      "es": "Jn 17,17",
      "o": 3,
      "otros_vers": false,
-     "t": 35,
+     "t": 37,
      "tipo": "aleluya",
      "via_es": "versículos"
     },
@@ -29894,7 +30100,7 @@
      "es": "2 Tm 1,10",
      "o": 3,
      "otros_vers": false,
-     "t": 46,
+     "t": 49,
      "tipo": "aleluya",
      "via_es": "cita"
     },
@@ -36329,7 +36535,7 @@
      "es": "2 Tm 1,10",
      "o": 3,
      "otros_vers": false,
-     "t": 46,
+     "t": 49,
      "tipo": "aleluya",
      "via_es": "cita"
     },
@@ -36658,7 +36864,7 @@
      "es": "2 Tm 1,10",
      "o": 3,
      "otros_vers": false,
-     "t": 46,
+     "t": 49,
      "tipo": "aleluya",
      "via_es": "cita"
     },
@@ -36877,6 +37083,15 @@
      "t": null,
      "tipo": "salmo responsorial",
      "via_es": null
+    },
+    {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 3,
+     "otros_vers": false,
+     "t": 28,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Mc 4,1-20",
@@ -37883,6 +38098,16 @@
      "cita": "Jn 10,27",
      "es": "Jn 10,27",
      "o": 3,
+     "otros_vers": false,
+     "t": 76,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "cita"
+    },
+    {
+     "cita": "Jn 10,27",
+     "es": "Jn 10,27",
+     "o": 4,
      "otros_vers": false,
      "t": 76,
      "tipo": "aleluya",
@@ -44930,6 +45155,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 3,
+     "otros_vers": false,
+     "t": 28,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Mt 13,1-9",
      "es": "Mt 13,1-9",
      "o": 4,
@@ -45421,6 +45655,15 @@
      "tipo": "salmo responsorial",
      "vi": 1,
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 3,
+     "otros_vers": false,
+     "t": 28,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Mt 13,36-43",
@@ -46037,6 +46280,15 @@
      "o": 4,
      "otros_vers": false,
      "t": 6,
+     "tipo": "evangelio",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Mt 15,1-2.10-14",
+     "es": "Mt 15,1-2.10-14",
+     "o": 5,
+     "otros_vers": false,
+     "t": 1,
      "tipo": "evangelio",
      "via_es": "cita"
     }
@@ -47630,7 +47882,7 @@
      "otros_vers": false,
      "t": 2,
      "tipo": "salmo responsorial",
-     "vi": 9,
+     "vi": 10,
      "via_es": "cita"
     },
     {
@@ -52739,7 +52991,7 @@
      "es": "Mt 24,42.44",
      "o": 3,
      "otros_vers": false,
-     "t": 21,
+     "t": 24,
      "tipo": "aleluya",
      "via_es": "versículos"
     },
@@ -56820,6 +57072,16 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: un dia sagrado ha brillado … sobre la tierra",
+     "o": 4,
+     "otros_vers": false,
+     "t": 15,
+     "tipo": "aleluya",
+     "vi": 2,
+     "via_es": "día"
+    },
+    {
      "cita": "Jn 1,1-18",
      "es": "Jn 1,1-18",
      "o": 5,
@@ -56828,6 +57090,15 @@
      "tipo": "evangelio",
      "vi": 2,
      "via_es": "cita"
+    },
+    {
+     "cita": "Jn 1,1-5.9-14",
+     "es": null,
+     "o": 6,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "evangelio",
+     "via_es": null
     }
    ],
    "piezas": {
@@ -56925,7 +57196,7 @@
      "es": "Col 3,15.16",
      "o": 4,
      "otros_vers": false,
-     "t": 4,
+     "t": 6,
      "tipo": "aleluya",
      "vi": 1,
      "via_es": "versículos"
@@ -57161,6 +57432,15 @@
      "t": 1,
      "tipo": "evangelio",
      "via_es": "cita"
+    },
+    {
+     "cita": "Jn 1,1-5.9-14",
+     "es": null,
+     "o": 6,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "evangelio",
+     "via_es": null
     }
    ],
    "piezas": {
@@ -57473,9 +57753,18 @@
      "via_es": "cita"
     },
     {
+     "cita": "Rm 5,12.17-19",
+     "es": null,
+     "o": 4,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "segunda lectura",
+     "via_es": null
+    },
+    {
      "cita": "Mt 4,4b",
      "es": "Mt 4,4b",
-     "o": 4,
+     "o": 5,
      "otros_vers": false,
      "t": 1,
      "tipo": "aleluya",
@@ -57484,7 +57773,7 @@
     {
      "cita": "Mt 4,1-11",
      "es": "Mt 4,1-11",
-     "o": 5,
+     "o": 6,
      "otros_vers": false,
      "t": 2,
      "tipo": "evangelio",
@@ -57584,6 +57873,15 @@
      "otros_vers": false,
      "t": 1,
      "tipo": "segunda lectura",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Mc 9,7",
+     "es": "Mc 9,7",
+     "o": 4,
+     "otros_vers": false,
+     "t": 9,
+     "tipo": "aleluya",
      "via_es": "cita"
     },
     {
@@ -57820,9 +58118,9 @@
      "es": "Jn 8,12",
      "o": 4,
      "otros_vers": false,
-     "t": 4,
+     "t": 9,
      "tipo": "aleluya",
-     "vi": 5,
+     "vi": 3,
      "via_es": "versículos"
     },
     {
@@ -58390,7 +58688,7 @@
      "es": "Sal 103,1-2a.5-6.10y12.13-14.24y35c",
      "o": 3,
      "otros_vers": false,
-     "t": 1,
+     "t": 2,
      "tipo": "salmo responsorial",
      "vi": 4,
      "via_es": "versículos"
@@ -59676,6 +59974,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 7,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Jn 7,37-39",
      "es": "Jn 7,37-39",
      "o": 8,
@@ -59710,6 +60017,15 @@
      "t": 2,
      "tipo": "segunda lectura",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 12,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Jn 20,19-23",
@@ -61634,6 +61950,16 @@
      "t": 3,
      "tipo": "segunda lectura",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 4,
+     "otros_vers": false,
+     "t": 14,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
     },
     {
      "cita": "Mt 13,1-23",
@@ -63952,9 +64278,18 @@
      "via_es": "cita"
     },
     {
+     "cita": "Rm 5,12.17-19",
+     "es": null,
+     "o": 4,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "segunda lectura",
+     "via_es": null
+    },
+    {
      "cita": "Mt 4,4b",
      "es": "Mt 4,4b",
-     "o": 4,
+     "o": 5,
      "otros_vers": false,
      "t": 1,
      "tipo": "aleluya",
@@ -63963,7 +64298,7 @@
     {
      "cita": "Mt 4,1-11",
      "es": "Mt 4,1-11",
-     "o": 5,
+     "o": 6,
      "otros_vers": false,
      "t": 2,
      "tipo": "evangelio",
@@ -64654,9 +64989,18 @@
      "via_es": "cita"
     },
     {
+     "cita": "1 Co 15,1-4",
+     "es": null,
+     "o": 5,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "segunda lectura",
+     "via_es": null
+    },
+    {
      "cita": "Jn 3,16",
      "es": "Jn 3,16",
-     "o": 5,
+     "o": 6,
      "otros_vers": false,
      "t": 26,
      "tipo": "aleluya",
@@ -64665,7 +65009,7 @@
     {
      "cita": "Mt 16,13-18",
      "es": null,
-     "o": 6,
+     "o": 7,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -64674,7 +65018,7 @@
     {
      "cita": "Jn 12,44-50",
      "es": "Jn 12,44-50",
-     "o": 7,
+     "o": 8,
      "otros_vers": false,
      "t": 4,
      "tipo": "evangelio",
@@ -65526,7 +65870,7 @@
      "es": "2 Tm 1,10",
      "o": 42,
      "otros_vers": false,
-     "t": 46,
+     "t": 49,
      "tipo": "aleluya",
      "via_es": "cita"
     },
@@ -66091,7 +66435,7 @@
      "es": "2 Tm 1,10",
      "o": 17,
      "otros_vers": false,
-     "t": 46,
+     "t": 49,
      "tipo": "aleluya",
      "via_es": "cita"
     },
@@ -66686,6 +67030,24 @@
      "t": null,
      "tipo": "aleluya",
      "via_es": null
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 21,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 22,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
     }
    ],
    "piezas": {
@@ -67123,7 +67485,7 @@
      "es": "2 Tm 1,10",
      "o": 42,
      "otros_vers": false,
-     "t": 46,
+     "t": 49,
      "tipo": "aleluya",
      "via_es": "cita"
     },
@@ -67442,6 +67804,24 @@
      "t": 2,
      "tipo": "aleluya",
      "via_es": "versículos"
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 28,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 29,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Mt 5,1-12a",
@@ -67989,7 +68369,7 @@
      "es": "2 Tm 1,10",
      "o": 42,
      "otros_vers": false,
-     "t": 46,
+     "t": 49,
      "tipo": "aleluya",
      "via_es": "cita"
     },
@@ -69413,6 +69793,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 16,
+     "otros_vers": false,
+     "t": 28,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Mt 5,14-19",
      "es": null,
      "o": 17,
@@ -70338,16 +70727,16 @@
      "via_es": "cita"
     },
     {
-     "cita": "Mt 11,25-30",
-     "es": "Mt 11,25-30",
+     "cita": "Mt 8,5-13",
+     "es": null,
      "o": 55,
      "otros_vers": false,
-     "t": 3,
+     "t": null,
      "tipo": "evangelio",
-     "via_es": "cita"
+     "via_es": null
     },
     {
-     "cita": "Mt 15,29-31",
+     "cita": "Mt 8,14-17",
      "es": null,
      "o": 56,
      "otros_vers": false,
@@ -70356,25 +70745,25 @@
      "via_es": null
     },
     {
-     "cita": "Mt 25,31-40",
-     "es": null,
+     "cita": "Mt 11,25-30",
+     "es": "Mt 11,25-30",
      "o": 57,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "evangelio",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Mt 15,29-31",
+     "es": null,
+     "o": 58,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
      "via_es": null
     },
     {
-     "cita": "Mc 2,1-12",
-     "es": "Mc 2,1-12",
-     "o": 58,
-     "otros_vers": false,
-     "t": 8,
-     "tipo": "evangelio",
-     "via_es": "cita"
-    },
-    {
-     "cita": "Mc 4,35-40",
+     "cita": "Mt 25,31-40",
      "es": null,
      "o": 59,
      "otros_vers": false,
@@ -70383,9 +70772,27 @@
      "via_es": null
     },
     {
+     "cita": "Mc 2,1-12",
+     "es": "Mc 2,1-12",
+     "o": 60,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "evangelio",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Mc 4,35-40",
+     "es": null,
+     "o": 61,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "evangelio",
+     "via_es": null
+    },
+    {
      "cita": "Mc 10,46-52",
      "es": "Mc 10,46-52",
-     "o": 60,
+     "o": 62,
      "otros_vers": false,
      "t": 2,
      "tipo": "evangelio",
@@ -70394,7 +70801,7 @@
     {
      "cita": "Mc 16,15-20",
      "es": "Mc 16,15-20",
-     "o": 61,
+     "o": 63,
      "otros_vers": false,
      "t": 6,
      "tipo": "evangelio",
@@ -70403,7 +70810,7 @@
     {
      "cita": "Lc 7,19-2",
      "es": null,
-     "o": 62,
+     "o": 64,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -70412,7 +70819,7 @@
     {
      "cita": "Lc 10,5-6.8-9",
      "es": null,
-     "o": 63,
+     "o": 65,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -70421,7 +70828,7 @@
     {
      "cita": "Lc 10,25-37",
      "es": "Lc 10,25-37",
-     "o": 64,
+     "o": 66,
      "otros_vers": false,
      "t": 10,
      "tipo": "evangelio",
@@ -70430,7 +70837,7 @@
     {
      "cita": "Lc 11,5-13",
      "es": "Lc 11,5-13",
-     "o": 65,
+     "o": 67,
      "otros_vers": false,
      "t": 5,
      "tipo": "evangelio",
@@ -70439,7 +70846,7 @@
     {
      "cita": "Lc 12,35-44",
      "es": null,
-     "o": 66,
+     "o": 68,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -70448,7 +70855,7 @@
     {
      "cita": "Lc 18,9-14",
      "es": "Lc 18,9-14",
-     "o": 67,
+     "o": 69,
      "otros_vers": false,
      "t": 7,
      "tipo": "evangelio",
@@ -70457,7 +70864,7 @@
     {
      "cita": "Jn 6,35-40",
      "es": "Jn 6,35-40",
-     "o": 68,
+     "o": 70,
      "otros_vers": false,
      "t": 6,
      "tipo": "evangelio",
@@ -70466,7 +70873,7 @@
     {
      "cita": "Jn 6,53-58",
      "es": null,
-     "o": 69,
+     "o": 71,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -70475,7 +70882,7 @@
     {
      "cita": "Jn 9,1-7",
      "es": null,
-     "o": 70,
+     "o": 72,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -70484,7 +70891,7 @@
     {
      "cita": "Jn 10,11-18",
      "es": "Jn 10,11-18",
-     "o": 71,
+     "o": 73,
      "otros_vers": false,
      "t": 3,
      "tipo": "evangelio",
@@ -70584,9 +70991,18 @@
      "via_es": null
     },
     {
+     "cita": "Ap 22,17.20-21",
+     "es": null,
+     "o": 6,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "lectura del Nuevo Testamento",
+     "via_es": null
+    },
+    {
      "cita": "Sal 22,1-3.4.5.6",
      "es": "Sal 22,1-3a.3b-4.5.6",
-     "o": 6,
+     "o": 7,
      "otros_vers": false,
      "t": 21,
      "tipo": "salmo responsorial",
@@ -70595,7 +71011,7 @@
     {
      "cita": "Sal 33,2-3.4-5.6-7.10-11",
      "es": null,
-     "o": 7,
+     "o": 8,
      "otros_vers": false,
      "t": null,
      "tipo": "salmo responsorial",
@@ -70604,7 +71020,7 @@
     {
      "cita": "Sal 41,2.3.5bcd.42,3.4.5",
      "es": null,
-     "o": 8,
+     "o": 9,
      "otros_vers": false,
      "t": null,
      "tipo": "salmo responsorial",
@@ -70613,7 +71029,7 @@
     {
      "cita": "Sal 115,12-13.15.16bc.17-18",
      "es": "Sal 115,12-13.15.16bc.17-18",
-     "o": 9,
+     "o": 10,
      "otros_vers": false,
      "t": 2,
      "tipo": "salmo responsorial",
@@ -70622,7 +71038,7 @@
     {
      "cita": "Sal 144,10.14.15-16.17-18",
      "es": null,
-     "o": 10,
+     "o": 11,
      "otros_vers": false,
      "t": null,
      "tipo": "salmo responsorial",
@@ -70631,7 +71047,7 @@
     {
      "cita": "Jn 6,51",
      "es": "Jn 6,51",
-     "o": 11,
+     "o": 12,
      "otros_vers": false,
      "t": 20,
      "tipo": "aleluya",
@@ -70640,7 +71056,7 @@
     {
      "cita": "Jn 6,54",
      "es": null,
-     "o": 12,
+     "o": 13,
      "otros_vers": false,
      "t": null,
      "tipo": "aleluya",
@@ -70649,7 +71065,7 @@
     {
      "cita": "Jn 10,9",
      "es": null,
-     "o": 13,
+     "o": 14,
      "otros_vers": false,
      "t": null,
      "tipo": "aleluya",
@@ -70658,7 +71074,7 @@
     {
      "cita": "Jn 11,25.14,6",
      "es": null,
-     "o": 14,
+     "o": 15,
      "otros_vers": false,
      "t": null,
      "tipo": "aleluya",
@@ -70667,7 +71083,7 @@
     {
      "cita": "Jn 6,41-51",
      "es": "Jn 6,41-51",
-     "o": 15,
+     "o": 16,
      "otros_vers": false,
      "t": 3,
      "tipo": "evangelio",
@@ -70676,7 +71092,7 @@
     {
      "cita": "Jn 6,51-58",
      "es": "Jn 6,51-58",
-     "o": 16,
+     "o": 17,
      "otros_vers": false,
      "t": 4,
      "tipo": "evangelio",
@@ -71354,6 +71770,15 @@
      "t": 7,
      "tipo": "aleluya",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 19,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
     },
     {
      "cita": "Mt 7,7-11",
@@ -72932,9 +73357,18 @@
      "via_es": null
     },
     {
+     "cita": "Hch 10,34-36.42-43",
+     "es": null,
+     "o": 11,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "lectura del Nuevo Testamento",
+     "via_es": null
+    },
+    {
      "cita": "Ap 14,13",
      "es": "Ap 14,13",
-     "o": 11,
+     "o": 12,
      "otros_vers": false,
      "t": 3,
      "tipo": "lectura del Nuevo Testamento",
@@ -72943,7 +73377,7 @@
     {
      "cita": "Ap 20,11—21,1",
      "es": null,
-     "o": 12,
+     "o": 13,
      "otros_vers": false,
      "t": null,
      "tipo": "lectura del Nuevo Testamento",
@@ -72952,7 +73386,7 @@
     {
      "cita": "Ap 21,1-5a.6b-7",
      "es": null,
-     "o": 13,
+     "o": 14,
      "otros_vers": false,
      "t": null,
      "tipo": "lectura del Nuevo Testamento",
@@ -72961,7 +73395,7 @@
     {
      "cita": "Sal 22,1-3.4.5.6",
      "es": "Sal 22,1-3a.3b-4.5.6",
-     "o": 14,
+     "o": 15,
      "otros_vers": false,
      "t": 21,
      "tipo": "salmo responsorial",
@@ -72970,7 +73404,7 @@
     {
      "cita": "Sal 24,6-7bc.17-18.20-21",
      "es": null,
-     "o": 15,
+     "o": 16,
      "otros_vers": false,
      "t": null,
      "tipo": "salmo responsorial",
@@ -72979,7 +73413,7 @@
     {
      "cita": "Sal 26,1.4.7.8b.9a.13-14",
      "es": "Sal 26,1.4.7y8by9a.13-14",
-     "o": 16,
+     "o": 17,
      "otros_vers": false,
      "t": 4,
      "tipo": "salmo responsorial",
@@ -72988,7 +73422,7 @@
     {
      "cita": "Sal 41,2.3.5bcd.42,3.4.5",
      "es": null,
-     "o": 17,
+     "o": 18,
      "otros_vers": false,
      "t": null,
      "tipo": "salmo responsorial",
@@ -72997,7 +73431,7 @@
     {
      "cita": "Sal 62,2.3-4.5-6.8-9",
      "es": "Sal 62,2.3-4.5-6.8-9",
-     "o": 18,
+     "o": 19,
      "otros_vers": false,
      "t": 4,
      "tipo": "salmo responsorial",
@@ -73006,7 +73440,7 @@
     {
      "cita": "Sal 102,8.10.13-14.15-16.17-18",
      "es": "Sal 102,8y10.13-14.15-16.17-18",
-     "o": 19,
+     "o": 20,
      "otros_vers": false,
      "t": 8,
      "tipo": "salmo responsorial",
@@ -73015,7 +73449,7 @@
     {
      "cita": "Sal 114,5-6.115,10-11.15-16ac",
      "es": null,
-     "o": 20,
+     "o": 21,
      "otros_vers": false,
      "t": null,
      "tipo": "salmo responsorial",
@@ -73024,7 +73458,7 @@
     {
      "cita": "Sal 121,1-2.4-5.6-7.8-9",
      "es": "Sal 121,1-2.4-5.6-7.8-9",
-     "o": 21,
+     "o": 22,
      "otros_vers": false,
      "t": 1,
      "tipo": "salmo responsorial",
@@ -73033,7 +73467,7 @@
     {
      "cita": "Sal 129,1-2.3-4.5-6.7.8",
      "es": "Sal 129,1-2.3-4.5-6.7.8",
-     "o": 22,
+     "o": 23,
      "otros_vers": false,
      "t": 8,
      "tipo": "salmo responsorial",
@@ -73042,7 +73476,7 @@
     {
      "cita": "Sal 142,1-2.5-6.7ab.8ab.10",
      "es": null,
-     "o": 23,
+     "o": 24,
      "otros_vers": false,
      "t": null,
      "tipo": "salmo responsorial",
@@ -73051,7 +73485,7 @@
     {
      "cita": "Rm 5,5-11",
      "es": "Rm 5,5-11",
-     "o": 24,
+     "o": 25,
      "otros_vers": false,
      "t": 3,
      "tipo": "segunda lectura",
@@ -73060,7 +73494,7 @@
     {
      "cita": "Rm 5,17-21",
      "es": null,
-     "o": 25,
+     "o": 26,
      "otros_vers": false,
      "t": null,
      "tipo": "segunda lectura",
@@ -73069,7 +73503,7 @@
     {
      "cita": "Rm 6,3-9",
      "es": null,
-     "o": 26,
+     "o": 27,
      "otros_vers": false,
      "t": null,
      "tipo": "segunda lectura",
@@ -73078,7 +73512,7 @@
     {
      "cita": "Rm 6,3-4.8-9",
      "es": null,
-     "o": 27,
+     "o": 28,
      "otros_vers": false,
      "t": null,
      "tipo": "segunda lectura",
@@ -73087,7 +73521,7 @@
     {
      "cita": "Rm 8,14-23",
      "es": null,
-     "o": 28,
+     "o": 29,
      "otros_vers": false,
      "t": null,
      "tipo": "segunda lectura",
@@ -73096,7 +73530,7 @@
     {
      "cita": "Rm 8,31b-35.37-39",
      "es": "Rm 8,31-35.37-39",
-     "o": 29,
+     "o": 30,
      "otros_vers": false,
      "t": 1,
      "tipo": "segunda lectura",
@@ -73105,7 +73539,7 @@
     {
      "cita": "Rm 14,7-9.10c-12",
      "es": "Rm 14,7-12",
-     "o": 30,
+     "o": 31,
      "otros_vers": false,
      "t": 1,
      "tipo": "segunda lectura",
@@ -73114,7 +73548,7 @@
     {
      "cita": "1 Co 15,20-24a.25-28",
      "es": "1 Co 15,20-24.25-28",
-     "o": 31,
+     "o": 32,
      "otros_vers": false,
      "t": 7,
      "tipo": "segunda lectura",
@@ -73123,7 +73557,7 @@
     {
      "cita": "1 Co 15,20-23",
      "es": null,
-     "o": 32,
+     "o": 33,
      "otros_vers": false,
      "t": null,
      "tipo": "segunda lectura",
@@ -73132,7 +73566,7 @@
     {
      "cita": "1 Co 15,51-57",
      "es": null,
-     "o": 33,
+     "o": 34,
      "otros_vers": false,
      "t": null,
      "tipo": "segunda lectura",
@@ -73141,7 +73575,7 @@
     {
      "cita": "2 Co 4,14—5,1",
      "es": null,
-     "o": 34,
+     "o": 35,
      "otros_vers": false,
      "t": null,
      "tipo": "segunda lectura",
@@ -73150,7 +73584,7 @@
     {
      "cita": "2 Co 5,1.6-10",
      "es": "2 Co 5,1.6-10",
-     "o": 35,
+     "o": 36,
      "otros_vers": false,
      "t": 3,
      "tipo": "segunda lectura",
@@ -73159,7 +73593,7 @@
     {
      "cita": "Flp 3,20-21",
      "es": null,
-     "o": 36,
+     "o": 37,
      "otros_vers": false,
      "t": null,
      "tipo": "segunda lectura",
@@ -73168,7 +73602,7 @@
     {
      "cita": "1 Ts 4,13-14.17b-18",
      "es": "1 Ts 4,13-14.17-18",
-     "o": 37,
+     "o": 38,
      "otros_vers": false,
      "t": 7,
      "tipo": "segunda lectura",
@@ -73177,7 +73611,7 @@
     {
      "cita": "2 Tm 2,8-13",
      "es": "2 Tm 2,8-13",
-     "o": 38,
+     "o": 39,
      "otros_vers": false,
      "t": 3,
      "tipo": "segunda lectura",
@@ -73186,7 +73620,7 @@
     {
      "cita": "1 Jn 3,1-2",
      "es": null,
-     "o": 39,
+     "o": 40,
      "otros_vers": false,
      "t": null,
      "tipo": "segunda lectura",
@@ -73195,7 +73629,7 @@
     {
      "cita": "1 Jn 3,14-16",
      "es": null,
-     "o": 40,
+     "o": 41,
      "otros_vers": false,
      "t": null,
      "tipo": "segunda lectura",
@@ -73204,7 +73638,7 @@
     {
      "cita": "Mt 11,25",
      "es": "Mt 11,25",
-     "o": 41,
+     "o": 42,
      "otros_vers": false,
      "t": 72,
      "tipo": "aleluya",
@@ -73213,7 +73647,7 @@
     {
      "cita": "Mt 25,34",
      "es": "Mt 25,34",
-     "o": 42,
+     "o": 43,
      "otros_vers": false,
      "t": 6,
      "tipo": "aleluya",
@@ -73222,7 +73656,7 @@
     {
      "cita": "Jn 3,16",
      "es": "Jn 3,16",
-     "o": 43,
+     "o": 44,
      "otros_vers": false,
      "t": 26,
      "tipo": "aleluya",
@@ -73231,7 +73665,7 @@
     {
      "cita": "Jn 6,39",
      "es": null,
-     "o": 44,
+     "o": 45,
      "otros_vers": false,
      "t": null,
      "tipo": "aleluya",
@@ -73240,7 +73674,7 @@
     {
      "cita": "Jn 6,40",
      "es": "Jn 6,40",
-     "o": 45,
+     "o": 46,
      "otros_vers": false,
      "t": 4,
      "tipo": "aleluya",
@@ -73249,7 +73683,7 @@
     {
      "cita": "Jn 6,51",
      "es": "Jn 6,51",
-     "o": 46,
+     "o": 47,
      "otros_vers": false,
      "t": 20,
      "tipo": "aleluya",
@@ -73258,7 +73692,7 @@
     {
      "cita": "Jn 11,25a.26",
      "es": "Jn 11,25.26",
-     "o": 47,
+     "o": 48,
      "otros_vers": false,
      "t": 8,
      "tipo": "aleluya",
@@ -73267,7 +73701,7 @@
     {
      "cita": "Flp 3,20",
      "es": null,
-     "o": 48,
+     "o": 49,
      "otros_vers": false,
      "t": null,
      "tipo": "aleluya",
@@ -73276,7 +73710,7 @@
     {
      "cita": "2 Tm 2,11-12a",
      "es": null,
-     "o": 49,
+     "o": 50,
      "otros_vers": false,
      "t": null,
      "tipo": "aleluya",
@@ -73285,7 +73719,7 @@
     {
      "cita": "Ap 1,5a.6b",
      "es": "Ap 1,5.6",
-     "o": 50,
+     "o": 51,
      "otros_vers": false,
      "t": 2,
      "tipo": "aleluya",
@@ -73294,7 +73728,7 @@
     {
      "cita": "Ap 14,13",
      "es": "Ap 14,13",
-     "o": 51,
+     "o": 52,
      "otros_vers": false,
      "t": 3,
      "tipo": "aleluya",
@@ -73303,7 +73737,7 @@
     {
      "cita": "Mt 5,1-12a",
      "es": "Mt 5,1-12a",
-     "o": 52,
+     "o": 53,
      "otros_vers": false,
      "t": 4,
      "tipo": "evangelio",
@@ -73312,7 +73746,7 @@
     {
      "cita": "Mt 11,25-30",
      "es": "Mt 11,25-30",
-     "o": 53,
+     "o": 54,
      "otros_vers": false,
      "t": 3,
      "tipo": "evangelio",
@@ -73321,7 +73755,7 @@
     {
      "cita": "Mt 25,1-13",
      "es": "Mt 25,1-13",
-     "o": 54,
+     "o": 55,
      "otros_vers": false,
      "t": 6,
      "tipo": "evangelio",
@@ -73330,7 +73764,7 @@
     {
      "cita": "Mt 25,31-46",
      "es": "Mt 25,31-46",
-     "o": 55,
+     "o": 56,
      "otros_vers": false,
      "t": 6,
      "tipo": "evangelio",
@@ -73339,7 +73773,7 @@
     {
      "cita": "Mc 15,33-39.16,1-6",
      "es": null,
-     "o": 56,
+     "o": 57,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73348,7 +73782,7 @@
     {
      "cita": "Mc 15,33-39",
      "es": null,
-     "o": 57,
+     "o": 58,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73357,7 +73791,7 @@
     {
      "cita": "Lc 7,11-17",
      "es": "Lc 7,11-17",
-     "o": 58,
+     "o": 59,
      "otros_vers": false,
      "t": 7,
      "tipo": "evangelio",
@@ -73366,7 +73800,7 @@
     {
      "cita": "Lc 12,35-40",
      "es": null,
-     "o": 59,
+     "o": 60,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73375,7 +73809,7 @@
     {
      "cita": "Lc 23,33.39-43",
      "es": null,
-     "o": 60,
+     "o": 61,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73384,7 +73818,7 @@
     {
      "cita": "Lc 23,44-46.50.52-53.24,1-6a",
      "es": null,
-     "o": 61,
+     "o": 62,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73393,7 +73827,7 @@
     {
      "cita": "Lc 23,44-46.50.52-53",
      "es": null,
-     "o": 62,
+     "o": 63,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73402,7 +73836,7 @@
     {
      "cita": "Lc 24,13-35",
      "es": "Lc 24,13-35",
-     "o": 63,
+     "o": 64,
      "otros_vers": false,
      "t": 7,
      "tipo": "evangelio",
@@ -73411,7 +73845,7 @@
     {
      "cita": "Lc 24,13-16.28-35",
      "es": null,
-     "o": 64,
+     "o": 65,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73420,7 +73854,7 @@
     {
      "cita": "Jn 5,24-29",
      "es": null,
-     "o": 65,
+     "o": 66,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73429,7 +73863,7 @@
     {
      "cita": "Jn 6,37-40",
      "es": null,
-     "o": 66,
+     "o": 67,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73438,7 +73872,7 @@
     {
      "cita": "Jn 6,51-58",
      "es": "Jn 6,51-58",
-     "o": 67,
+     "o": 68,
      "otros_vers": false,
      "t": 4,
      "tipo": "evangelio",
@@ -73447,7 +73881,7 @@
     {
      "cita": "Jn 11,17-27",
      "es": null,
-     "o": 68,
+     "o": 69,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73456,7 +73890,7 @@
     {
      "cita": "Jn 11,21-27",
      "es": null,
-     "o": 69,
+     "o": 70,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73465,7 +73899,7 @@
     {
      "cita": "Jn 11,32-45",
      "es": null,
-     "o": 70,
+     "o": 71,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73474,7 +73908,7 @@
     {
      "cita": "Jn 12,23-28",
      "es": "Jn 12,23-28",
-     "o": 71,
+     "o": 72,
      "otros_vers": false,
      "t": 2,
      "tipo": "evangelio",
@@ -73483,7 +73917,7 @@
     {
      "cita": "Jn 12,23-26",
      "es": null,
-     "o": 72,
+     "o": 73,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73492,7 +73926,7 @@
     {
      "cita": "Jn 14,1-6",
      "es": "Jn 14,1-6",
-     "o": 73,
+     "o": 74,
      "otros_vers": false,
      "t": 5,
      "tipo": "evangelio",
@@ -73501,7 +73935,7 @@
     {
      "cita": "Jn 17,24-26",
      "es": null,
-     "o": 74,
+     "o": 75,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -73510,7 +73944,7 @@
     {
      "cita": "Jn 19,17-18.25-30",
      "es": null,
-     "o": 75,
+     "o": 76,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -74088,6 +74522,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: ya viene el senor nuestro … de sus hijos",
+     "o": 3,
+     "otros_vers": false,
+     "t": 4,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Lc 10,21-24",
      "es": "Lc 10,21-24",
      "o": 4,
@@ -74182,6 +74625,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: ya viene el senor para … a su encuentro",
+     "o": 3,
+     "otros_vers": false,
+     "t": 4,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Mt 15,29-37",
      "es": "Mt 15,29-37",
      "o": 4,
@@ -74259,9 +74711,28 @@
    "la": "tempore/dominica-i-adventus-feria-quinta",
    "lecturas": [
     {
+     "cita": "Is 26,1-6",
+     "es": "Is 26,1-6",
+     "o": 1,
+     "otros_vers": false,
+     "t": 4,
+     "tipo": "primera lectura",
+     "vi": 1,
+     "via_es": "cita"
+    },
+    {
+     "cita": "Sal 117,1.8-9.19-21.25-27a",
+     "es": "Sal 117,1y8-9.19-21.25-27a",
+     "o": 2,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "salmo responsorial",
+     "via_es": "versículos"
+    },
+    {
      "cita": "Is 55,6",
      "es": "Is 55,6",
-     "o": 1,
+     "o": 3,
      "otros_vers": false,
      "t": 7,
      "tipo": "aleluya",
@@ -74271,7 +74742,7 @@
     {
      "cita": "Mt 7,21.24-27",
      "es": "Mt 7,21.24-27",
-     "o": 2,
+     "o": 4,
      "otros_vers": false,
      "t": 5,
      "tipo": "evangelio",
@@ -74365,6 +74836,16 @@
      "tipo": "salmo responsorial",
      "vi": 2,
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ya viene el senor nuestro … de sus hijos",
+     "o": 3,
+     "otros_vers": false,
+     "t": 4,
+     "tipo": "aleluya",
+     "vi": 2,
+     "via_es": "día"
     },
     {
      "cita": "Mt 9,27-31",
@@ -74567,6 +75048,16 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: ya viene el rey el … de nuestra esclavitud",
+     "o": 3,
+     "otros_vers": false,
+     "t": 1,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
+    },
+    {
      "cita": "Lc 5,17-26",
      "es": "Lc 5,17-26",
      "o": 4,
@@ -74664,6 +75155,16 @@
      "via_es": null
     },
     {
+     "cita": "",
+     "es": "sin cita: ya esta cerca el dia … senor a salvarnos",
+     "o": 3,
+     "otros_vers": false,
+     "t": 5,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
+    },
+    {
      "cita": "Mt 18,12-14",
      "es": "Mt 18,12-14",
      "o": 4,
@@ -74753,6 +75254,15 @@
      "t": 2,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ya viene el senor para … a su encuentro",
+     "o": 3,
+     "otros_vers": false,
+     "t": 4,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Mt 11,28-30",
@@ -74943,6 +75453,15 @@
      "tipo": "salmo responsorial",
      "vi": 3,
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ya viene el senor salgamos … de la paz",
+     "o": 3,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Mt 11,16-19",
@@ -75250,6 +75769,16 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: ven senor no te tardes … de tu pueblo",
+     "o": 3,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
+    },
+    {
      "cita": "Mt 21,28-32",
      "es": "Mt 21,28-32",
      "o": 4,
@@ -75342,7 +75871,7 @@
      "otros_vers": false,
      "t": 2,
      "tipo": "salmo responsorial",
-     "vi": 8,
+     "vi": 9,
      "via_es": "cita"
     },
     {
@@ -75560,6 +76089,16 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: ven senor y concedenos tu … con alegria perfecta",
+     "o": 3,
+     "otros_vers": false,
+     "t": 1,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
+    },
+    {
      "cita": "Jn 5,33-36",
      "es": "Jn 5,33-36",
      "o": 4,
@@ -75656,6 +76195,16 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: sabiduria del altisimo que dispones … de la vida",
+     "o": 3,
+     "otros_vers": false,
+     "t": 6,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
+    },
+    {
      "cita": "Mt 1,1-17",
      "es": "Mt 1,1-17",
      "o": 4,
@@ -75740,6 +76289,15 @@
      "t": 1,
      "tipo": "primera lectura",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: senor nuestro que guiaste a … con tu poder",
+     "o": 2,
+     "otros_vers": false,
+     "t": 2,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Mt 1,18-24",
@@ -75834,6 +76392,16 @@
      "t": 2,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: retono de jese que brotaste … no te tardes",
+     "o": 3,
+     "otros_vers": false,
+     "t": 7,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
     },
     {
      "cita": "Lc 1,5-25",
@@ -75932,6 +76500,16 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: llave de david que abres … tinieblas del mal",
+     "o": 3,
+     "otros_vers": false,
+     "t": 6,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
+    },
+    {
      "cita": "Lc 1,26-38",
      "es": "Lc 1,26-38",
      "o": 4,
@@ -76018,18 +76596,36 @@
      "via_es": "cita"
     },
     {
+     "cita": "So 3,14-18a",
+     "es": "So 3,14-18a",
+     "o": 2,
+     "otros_vers": false,
+     "t": 1,
+     "tipo": "primera lectura",
+     "via_es": "cita"
+    },
+    {
      "cita": "Sal 32,2-3.11-12.20-21",
      "es": "Sal 32,2-3.11-12.20-21",
-     "o": 2,
+     "o": 3,
      "otros_vers": false,
      "t": 1,
      "tipo": "salmo responsorial",
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: emmanuel rey y legislador nuestro … senor a salvarnos",
+     "o": 4,
+     "otros_vers": false,
+     "t": 2,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Lc 1,39-45",
      "es": "Lc 1,39-45",
-     "o": 4,
+     "o": 5,
      "otros_vers": false,
      "t": 1,
      "tipo": "evangelio",
@@ -76115,6 +76711,16 @@
      "tipo": "primera lectura",
      "vi": 1,
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: rey de las naciones y … modelaste del barro",
+     "o": 3,
+     "otros_vers": false,
+     "t": 11,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
     },
     {
      "cita": "Lc 1,46-56",
@@ -76213,6 +76819,16 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: rey de las naciones y … modelaste del barro",
+     "o": 3,
+     "otros_vers": false,
+     "t": 11,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
+    },
+    {
      "cita": "Lc 1,57-66",
      "es": "Lc 1,57-66",
      "o": 4,
@@ -76302,6 +76918,16 @@
      "tipo": "salmo responsorial",
      "vi": 1,
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: sol refulgente de justicia y … de la muerte",
+     "o": 3,
+     "otros_vers": false,
+     "t": 6,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
     },
     {
      "cita": "Lc 1,67-79",
@@ -76506,6 +77132,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: un dia sagrado ha brillado … sobre la tierra",
+     "o": 3,
+     "otros_vers": false,
+     "t": 6,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Lc 2,36-40",
      "es": "Lc 2,36-40",
      "o": 4,
@@ -76602,6 +77237,15 @@
      "tipo": "salmo responsorial",
      "vi": 7,
      "via_es": "día"
+    },
+    {
+     "cita": "Jn 1,14a.12a",
+     "es": "Jn 1,14.12",
+     "o": 3,
+     "otros_vers": false,
+     "t": 17,
+     "tipo": "aleluya",
+     "via_es": "versículos"
     },
     {
      "cita": "Jn 1,1-18",
@@ -76703,6 +77347,15 @@
      "via_es": "versículos"
     },
     {
+     "cita": "Hb 1,1-2",
+     "es": "Hb 1,1-2",
+     "o": 3,
+     "otros_vers": false,
+     "t": 22,
+     "tipo": "aleluya",
+     "via_es": "cita"
+    },
+    {
      "cita": "Jn 1,19-28",
      "es": "Jn 1,19-28",
      "o": 4,
@@ -76754,6 +77407,15 @@
      "otros_vers": false,
      "t": 7,
      "tipo": "salmo responsorial",
+     "via_es": "versículos"
+    },
+    {
+     "cita": "Jn 1,14a.12a",
+     "es": "Jn 1,14.12",
+     "o": 3,
+     "otros_vers": false,
+     "t": 17,
+     "tipo": "aleluya",
      "via_es": "versículos"
     },
     {
@@ -76811,6 +77473,16 @@
      "via_es": "día"
     },
     {
+     "cita": "Hb 1,1-2",
+     "es": "Hb 1,1-2",
+     "o": 3,
+     "otros_vers": false,
+     "t": 11,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "cita"
+    },
+    {
      "cita": "Jn 1,35-42",
      "es": "Jn 1,35-42",
      "o": 4,
@@ -76863,6 +77535,15 @@
      "t": 2,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: un dia sagrado ha brillado … sobre la tierra",
+     "o": 3,
+     "otros_vers": false,
+     "t": 6,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Jn 1,43-51",
@@ -79056,7 +79737,7 @@
      "es": "Jn 8,12",
      "o": 3,
      "otros_vers": false,
-     "t": 12,
+     "t": 15,
      "tipo": "aleluya",
      "vi": 2,
      "via_es": "versículos"
@@ -80182,9 +80863,9 @@
      "es": "Jn 8,12",
      "o": 3,
      "otros_vers": false,
-     "t": 4,
+     "t": 9,
      "tipo": "aleluya",
-     "vi": 5,
+     "vi": 3,
      "via_es": "versículos"
     },
     {
@@ -81070,6 +81751,16 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 3,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "aleluya",
+     "vi": 3,
+     "via_es": "día"
+    },
+    {
      "cita": "Jn 8,21-30",
      "es": "Jn 8,21-30",
      "o": 4,
@@ -81592,6 +82283,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: senor jesus rey nuestro solo … de nuestras faltas",
+     "o": 3,
+     "otros_vers": false,
+     "t": 10,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Jn 12,1-11",
      "es": "Jn 12,1-11",
      "o": 4,
@@ -81689,6 +82389,15 @@
      "t": 6,
      "tipo": "salmo responsorial",
      "via_es": "versículos"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: senor jesus rey nuestro para … cordero al sacrificio",
+     "o": 3,
+     "otros_vers": false,
+     "t": 17,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Jn 13,21-33.36-38",
@@ -81790,6 +82499,15 @@
      "via_es": "versículos"
     },
     {
+     "cita": "",
+     "es": "sin cita: senor jesus rey nuestro para … cordero al sacrificio",
+     "o": 3,
+     "otros_vers": false,
+     "t": 17,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Mt 26,14-25",
      "es": "Mt 26,14-25",
      "o": 4,
@@ -81880,9 +82598,18 @@
      "via_es": "versículos"
     },
     {
+     "cita": "Sal 88,21-22.25.27",
+     "es": "Sal 88",
+     "o": 2,
+     "otros_vers": true,
+     "t": 4,
+     "tipo": "salmo responsorial",
+     "via_es": "día"
+    },
+    {
      "cita": "Ap 1,5-8",
      "es": "Ap 1,5-8",
-     "o": 2,
+     "o": 3,
      "otros_vers": false,
      "t": 1,
      "tipo": "segunda lectura",
@@ -81892,7 +82619,7 @@
     {
      "cita": "Lc 4,16-21",
      "es": "Lc 4,16-21",
-     "o": 3,
+     "o": 4,
      "otros_vers": false,
      "t": 1,
      "tipo": "evangelio",
@@ -83089,6 +83816,16 @@
      "t": 5,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ha resucitado cristo el senor … por su misericordia",
+     "o": 3,
+     "otros_vers": false,
+     "t": 1,
+     "tipo": "aleluya",
+     "vi": 2,
+     "via_es": "día"
     },
     {
      "cita": "Jn 6,16-21",
@@ -86242,9 +86979,18 @@
    "la": null,
    "lecturas": [
     {
+     "cita": "Sal 24,4-5ab.8-9.10.14",
+     "es": "Sal 24,4-5ab.8-9.10.14",
+     "o": 1,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "salmo responsorial",
+     "via_es": "cita"
+    },
+    {
      "cita": "Sal 84,9ab-10.11-12.13-14",
      "es": "Sal 84,9ab-10.11-12.13-14",
-     "o": 1,
+     "o": 2,
      "otros_vers": false,
      "t": 5,
      "tipo": "salmo responsorial",
@@ -86253,7 +86999,7 @@
     {
      "cita": "Sal 97,1-2ab.2cd-3ab.3cd-4.5-6",
      "es": "Sal 97,1.2-3ab.3c-4.5-6",
-     "o": 2,
+     "o": 3,
      "otros_vers": false,
      "t": 7,
      "tipo": "salmo responsorial",
@@ -86262,7 +87008,7 @@
     {
      "cita": "Sal 71,1-2.7-8.10-11.12-13",
      "es": "Sal 71,1-2.7-8.10-11.12-13",
-     "o": 3,
+     "o": 4,
      "otros_vers": false,
      "t": 5,
      "tipo": "salmo responsorial",
@@ -86271,7 +87017,7 @@
     {
      "cita": "Sal 50,3-4.5-6a.12-13.14.17",
      "es": "Sal 50,3-4.5-6a.12-13.14y17",
-     "o": 4,
+     "o": 5,
      "otros_vers": false,
      "t": 9,
      "tipo": "salmo responsorial",
@@ -86280,7 +87026,7 @@
     {
      "cita": "Sal 90,1-2.10-11.12-13.14-15",
      "es": "Sal 90,1-2.10-11.12-13.14-15",
-     "o": 5,
+     "o": 6,
      "otros_vers": false,
      "t": 3,
      "tipo": "salmo responsorial",
@@ -86289,7 +87035,7 @@
     {
      "cita": "Sal 129,1-2.3-4.5-6ab.7bc-8",
      "es": "Sal 129,1-2.3-4.5-6ab.7bc-8",
-     "o": 6,
+     "o": 7,
      "otros_vers": false,
      "t": 3,
      "tipo": "salmo responsorial",
@@ -86298,7 +87044,7 @@
     {
      "cita": "Sal 21,8-9.17-18a.19-20.23-24",
      "es": "Sal 21,8-9.17-18a.19-20.23-24",
-     "o": 7,
+     "o": 8,
      "otros_vers": false,
      "t": 9,
      "tipo": "salmo responsorial",
@@ -86307,7 +87053,7 @@
     {
      "cita": "Sal 117,1-2.16ab-17.22-23",
      "es": "Sal 117,1-2.16ab-17.22-23",
-     "o": 8,
+     "o": 9,
      "otros_vers": false,
      "t": 8,
      "tipo": "salmo responsorial",
@@ -86316,7 +87062,7 @@
     {
      "cita": "Sal 65,1-3a.4-5.6-7a.16.20",
      "es": "Sal 65,1-3a.4-5.6-7a.16.20",
-     "o": 9,
+     "o": 10,
      "otros_vers": false,
      "t": 4,
      "tipo": "salmo responsorial",
@@ -86325,7 +87071,7 @@
     {
      "cita": "Sal 46,2-3.6-7.8-9",
      "es": "Sal 46,2-3.6-7.8-9",
-     "o": 10,
+     "o": 11,
      "otros_vers": false,
      "t": 11,
      "tipo": "salmo responsorial",
@@ -86579,9 +87325,27 @@
      "via_es": null
     },
     {
+     "cita": "Sal 132,1",
+     "es": null,
+     "o": 25,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
+    },
+    {
      "cita": "Mt 16,18",
      "es": "Mt 16,18",
      "o": 26,
+     "otros_vers": false,
+     "t": 15,
+     "tipo": "aleluya",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Mt 16,18",
+     "es": "Mt 16,18",
+     "o": 27,
      "otros_vers": false,
      "t": 15,
      "tipo": "aleluya",
@@ -88871,6 +89635,15 @@
      "via_es": null
     },
     {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 20,
+     "otros_vers": false,
+     "t": 28,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Mt 5,1-12a",
      "es": "Mt 5,1-12a",
      "o": 21,
@@ -89170,6 +89943,24 @@
      "cita": "Col 3,15",
      "es": null,
      "o": 20,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 21,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 22,
      "otros_vers": false,
      "t": null,
      "tipo": "aleluya",
@@ -91231,6 +92022,15 @@
      "via_es": "versículos"
     },
     {
+     "cita": "",
+     "es": null,
+     "o": 9,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
+    },
+    {
      "cita": "Mt 6,31-34",
      "es": null,
      "o": 10,
@@ -92072,6 +92872,15 @@
      "t": 7,
      "tipo": "aleluya",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 19,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
     },
     {
      "cita": "Mt 7,7-11",
@@ -93545,16 +94354,16 @@
      "via_es": "cita"
     },
     {
-     "cita": "Mt 11,25-30",
-     "es": "Mt 11,25-30",
+     "cita": "Mt 8,5-13",
+     "es": null,
      "o": 55,
      "otros_vers": false,
-     "t": 3,
+     "t": null,
      "tipo": "evangelio",
-     "via_es": "cita"
+     "via_es": null
     },
     {
-     "cita": "Mt 15,29-31",
+     "cita": "Mt 8,14-17",
      "es": null,
      "o": 56,
      "otros_vers": false,
@@ -93563,25 +94372,25 @@
      "via_es": null
     },
     {
-     "cita": "Mt 25,31-40",
-     "es": null,
+     "cita": "Mt 11,25-30",
+     "es": "Mt 11,25-30",
      "o": 57,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "evangelio",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Mt 15,29-31",
+     "es": null,
+     "o": 58,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
      "via_es": null
     },
     {
-     "cita": "Mc 2,1-12",
-     "es": "Mc 2,1-12",
-     "o": 58,
-     "otros_vers": false,
-     "t": 8,
-     "tipo": "evangelio",
-     "via_es": "cita"
-    },
-    {
-     "cita": "Mc 4,35-40",
+     "cita": "Mt 25,31-40",
      "es": null,
      "o": 59,
      "otros_vers": false,
@@ -93590,9 +94399,27 @@
      "via_es": null
     },
     {
+     "cita": "Mc 2,1-12",
+     "es": "Mc 2,1-12",
+     "o": 60,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "evangelio",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Mc 4,35-40",
+     "es": null,
+     "o": 61,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "evangelio",
+     "via_es": null
+    },
+    {
      "cita": "Mc 10,46-52",
      "es": "Mc 10,46-52",
-     "o": 60,
+     "o": 62,
      "otros_vers": false,
      "t": 2,
      "tipo": "evangelio",
@@ -93601,7 +94428,7 @@
     {
      "cita": "Mc 16,15-20",
      "es": "Mc 16,15-20",
-     "o": 61,
+     "o": 63,
      "otros_vers": false,
      "t": 6,
      "tipo": "evangelio",
@@ -93610,7 +94437,7 @@
     {
      "cita": "Lc 7,19-23",
      "es": "Lc 7,19-23",
-     "o": 62,
+     "o": 64,
      "otros_vers": false,
      "t": 1,
      "tipo": "evangelio",
@@ -93619,7 +94446,7 @@
     {
      "cita": "Lc 10,5-6.8-9",
      "es": null,
-     "o": 63,
+     "o": 65,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -93628,7 +94455,7 @@
     {
      "cita": "Lc 10,25-37",
      "es": "Lc 10,25-37",
-     "o": 64,
+     "o": 66,
      "otros_vers": false,
      "t": 10,
      "tipo": "evangelio",
@@ -93637,7 +94464,7 @@
     {
      "cita": "Lc 11,5-13",
      "es": "Lc 11,5-13",
-     "o": 65,
+     "o": 67,
      "otros_vers": false,
      "t": 5,
      "tipo": "evangelio",
@@ -93646,7 +94473,7 @@
     {
      "cita": "Lc 12,35-44",
      "es": null,
-     "o": 66,
+     "o": 68,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -93655,7 +94482,7 @@
     {
      "cita": "Lc 18,9-14",
      "es": "Lc 18,9-14",
-     "o": 67,
+     "o": 69,
      "otros_vers": false,
      "t": 7,
      "tipo": "evangelio",
@@ -93664,7 +94491,7 @@
     {
      "cita": "Jn 6,35-40",
      "es": "Jn 6,35-40",
-     "o": 68,
+     "o": 70,
      "otros_vers": false,
      "t": 6,
      "tipo": "evangelio",
@@ -93673,7 +94500,7 @@
     {
      "cita": "Jn 6,53-58",
      "es": null,
-     "o": 69,
+     "o": 71,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -93682,7 +94509,7 @@
     {
      "cita": "Jn 9,1-7",
      "es": null,
-     "o": 70,
+     "o": 72,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -93691,7 +94518,7 @@
     {
      "cita": "Jn 10,11-18",
      "es": "Jn 10,11-18",
-     "o": 71,
+     "o": 73,
      "otros_vers": false,
      "t": 3,
      "tipo": "evangelio",
@@ -94131,6 +94958,15 @@
      "t": 7,
      "tipo": "aleluya",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 19,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
     },
     {
      "cita": "Mt 7,7-11",
@@ -94663,6 +95499,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "Col 3,15a.16a",
+     "es": "Col 3,15.16",
+     "o": 4,
+     "otros_vers": false,
+     "t": 4,
+     "tipo": "aleluya",
+     "via_es": "versículos"
+    },
+    {
      "cita": "Mt 2,13-15.19-23",
      "es": "Mt 2,13-15.19-23",
      "o": 5,
@@ -94767,6 +95612,15 @@
      "t": 1,
      "tipo": "segunda lectura",
      "via_es": "cita"
+    },
+    {
+     "cita": "Col 3,15a.16a",
+     "es": "Col 3,15.16",
+     "o": 4,
+     "otros_vers": false,
+     "t": 4,
+     "tipo": "aleluya",
+     "via_es": "versículos"
     },
     {
      "cita": "Lc 2,22-40",
@@ -95227,7 +96081,7 @@
      "es": "Mt 24,42.44",
      "o": 4,
      "otros_vers": false,
-     "t": 21,
+     "t": 24,
      "tipo": "aleluya",
      "via_es": "versículos"
     },
@@ -96555,6 +97409,24 @@
      "t": 9,
      "tipo": "aleluya",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 22,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 23,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
     },
     {
      "cita": "Mc 8,31-34",
@@ -98134,6 +99006,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 7,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Jn 7,37-39",
      "es": "Jn 7,37-39",
      "o": 8,
@@ -98168,6 +99049,15 @@
      "t": 2,
      "tipo": "segunda lectura",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 12,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Jn 20,19-23",
@@ -98295,6 +99185,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 7,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Jn 7,37-39",
      "es": "Jn 7,37-39",
      "o": 8,
@@ -98329,6 +99228,15 @@
      "t": 2,
      "tipo": "segunda lectura",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 12,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Jn 20,19-23",
@@ -98474,6 +99382,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 7,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Jn 7,37-39",
      "es": "Jn 7,37-39",
      "o": 8,
@@ -98508,6 +99425,15 @@
      "t": 2,
      "tipo": "segunda lectura",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 12,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Jn 20,19-23",
@@ -98840,6 +99766,15 @@
      "t": 2,
      "tipo": "aleluya",
      "via_es": "versículos"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: ven espiritu santo llena los … de tu amor",
+     "o": 28,
+     "otros_vers": false,
+     "t": 12,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Mt 5,1-12a",
@@ -99300,6 +100235,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios",
+     "o": 33,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Mt 1,1-16.18-23",
      "es": "Mt 1,1-16.18-23",
      "o": 34,
@@ -99390,6 +100334,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios",
+     "o": 44,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Lc 2,1-14",
      "es": "Lc 2,1-14",
      "o": 45,
@@ -99415,6 +100368,15 @@
      "t": null,
      "tipo": "evangelio",
      "via_es": null
+    },
+    {
+     "cita": "",
+     "es": "sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios",
+     "o": 48,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Lc 2,27-35",
@@ -99478,6 +100440,15 @@
      "t": 5,
      "tipo": "evangelio",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: dichosa la virgen maria que … cruz del senor",
+     "o": 56,
+     "otros_vers": false,
+     "t": 9,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Jn 19,25-27",
@@ -99580,6 +100551,15 @@
      "via_es": null
     },
     {
+     "cita": "",
+     "es": "sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios",
+     "o": 4,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Jn 19,25-27",
      "es": "Jn 19,25-27",
      "o": 5,
@@ -99660,9 +100640,18 @@
      "via_es": "cita"
     },
     {
+     "cita": "Ef 1,3-6.11-12",
+     "es": "Ef 1,3-6.11-12",
+     "o": 2,
+     "otros_vers": false,
+     "t": 2,
+     "tipo": "primera lectura",
+     "via_es": "cita"
+    },
+    {
      "cita": "Lc 1,46-47.48-49.50-51.52-53.54-55",
      "es": "Lc 1,46-47.48-49.50-51.52-53.54-55",
-     "o": 2,
+     "o": 3,
      "otros_vers": false,
      "t": 6,
      "tipo": "primera lectura",
@@ -99671,7 +100660,16 @@
     {
      "cita": "Lc 1,45",
      "es": "Lc 1,45",
-     "o": 3,
+     "o": 4,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "aleluya",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Lc 1,45",
+     "es": "Lc 1,45",
+     "o": 5,
      "otros_vers": false,
      "t": 3,
      "tipo": "aleluya",
@@ -99680,7 +100678,7 @@
     {
      "cita": "Lc 1,39-47",
      "es": "Lc 1,39-47",
-     "o": 5,
+     "o": 6,
      "otros_vers": false,
      "t": 10,
      "tipo": "evangelio",
@@ -100221,6 +101219,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … de los apostoles",
+     "o": 3,
+     "otros_vers": false,
+     "t": 29,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Lc 6,12-19",
      "es": "Lc 6,12-19",
      "o": 4,
@@ -100308,6 +101315,15 @@
      "t": 7,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … de los apostoles",
+     "o": 3,
+     "otros_vers": false,
+     "t": 29,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Mt 14,22-33",
@@ -100613,6 +101629,15 @@
      "t": 22,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … de los apostoles",
+     "o": 3,
+     "otros_vers": false,
+     "t": 29,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Lc 6,12-19",
@@ -102381,6 +103406,15 @@
      "t": 3,
      "tipo": "aleluya",
      "via_es": "versículos"
+    },
+    {
+     "cita": "Mc 16,15-20",
+     "es": "Mc 16,15-20",
+     "o": 4,
+     "otros_vers": false,
+     "t": 6,
+     "tipo": "evangelio",
+     "via_es": "cita"
     }
    ],
    "piezas": {
@@ -103451,6 +104485,15 @@
      "t": 2,
      "tipo": "salmo responsorial",
      "via_es": "versículos"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … martires te aclama",
+     "o": 3,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Jn 15,18-21",
@@ -104811,6 +105854,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … martires te aclama",
+     "o": 3,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Jn 15,18-21",
      "es": "Jn 15,18-21",
      "o": 4,
@@ -106126,6 +107178,15 @@
      "t": 13,
      "tipo": "primera lectura",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: yo soy el camino la … tambien al padre",
+     "o": 6,
+     "otros_vers": false,
+     "t": 1,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Lc 6,12-19",
@@ -110468,6 +111529,15 @@
      "via_es": "versículos"
     },
     {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 3,
+     "otros_vers": false,
+     "t": 28,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Mc 4,1-10.13-20",
      "es": null,
      "o": 4,
@@ -110564,6 +111634,15 @@
      "t": 4,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: que has visto de camino … la tumba abandonada",
+     "o": 4,
+     "otros_vers": false,
+     "t": 5,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Jn 20,1.11-18",
@@ -110763,6 +111842,16 @@
      "otros_vers": false,
      "t": 5,
      "tipo": "segunda lectura",
+     "vi": 1,
+     "via_es": "cita"
+    },
+    {
+     "cita": "Jn 15,16",
+     "es": "Jn 15,16",
+     "o": 4,
+     "otros_vers": false,
+     "t": 39,
+     "tipo": "aleluya",
      "vi": 1,
      "via_es": "cita"
     },
@@ -111049,9 +112138,18 @@
    "la": "sanctis/die-30-iulii-s-petri-chrysologi-episcopi-et-ecclesiae-doctoris",
    "lecturas": [
     {
+     "cita": "Ef 3,8-12",
+     "es": null,
+     "o": 1,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "primera lectura",
+     "via_es": null
+    },
+    {
      "cita": "Sal 118,9.10.11.12.13.14",
      "es": "Sal 118,9.10.11.12.13.14",
-     "o": 1,
+     "o": 2,
      "otros_vers": false,
      "t": 4,
      "tipo": "salmo responsorial",
@@ -111060,7 +112158,7 @@
     {
      "cita": "Jn 15,5",
      "es": "Jn 15,5",
-     "o": 2,
+     "o": 3,
      "otros_vers": false,
      "t": 7,
      "tipo": "aleluya",
@@ -111069,7 +112167,7 @@
     {
      "cita": "Lc 6,43-45",
      "es": null,
-     "o": 3,
+     "o": 4,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -111437,9 +112535,18 @@
      "via_es": "cita"
     },
     {
+     "cita": "Sal 147,12-13.14-15.6",
+     "es": null,
+     "o": 2,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "salmo responsorial",
+     "via_es": null
+    },
+    {
      "cita": "Mt 5,3",
      "es": "Mt 5,3",
-     "o": 2,
+     "o": 3,
      "otros_vers": false,
      "t": 32,
      "tipo": "aleluya",
@@ -111448,7 +112555,7 @@
     {
      "cita": "Mt 19,27-29",
      "es": null,
-     "o": 3,
+     "o": 4,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -112451,6 +113558,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … martires te aclama",
+     "o": 3,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Jn 15,18-21",
      "es": "Jn 15,18-21",
      "o": 4,
@@ -112702,6 +113818,15 @@
      "t": 10,
      "tipo": "segunda lectura",
      "via_es": "versículos"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: maria fue llevada al cielo … angeles se alegran",
+     "o": 9,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Lc 1,39-56",
@@ -113267,6 +114392,15 @@
      "otros_vers": false,
      "t": 3,
      "tipo": "aleluya",
+     "via_es": "cita"
+    },
+    {
+     "cita": "Lc 1,26-38",
+     "es": "Lc 1,26-38",
+     "o": 4,
+     "otros_vers": false,
+     "t": 7,
+     "tipo": "evangelio",
      "via_es": "cita"
     }
    ],
@@ -114225,6 +115359,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios",
+     "o": 4,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Mt 1,1-16.18-23",
      "es": "Mt 1,1-16.18-23",
      "o": 5,
@@ -114434,9 +115577,27 @@
      "via_es": "versículos"
     },
     {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 3,
+     "otros_vers": false,
+     "t": 28,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Mc 4,1-10.13-20",
      "es": null,
      "o": 4,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "evangelio",
+     "via_es": null
+    },
+    {
+     "cita": "Mc 4,1-9",
+     "es": null,
+     "o": 5,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -114533,6 +115694,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": null,
+     "o": 4,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
+    },
+    {
      "cita": "Jn 3,13-17",
      "es": "Jn 3,13-17",
      "o": 5,
@@ -114620,6 +115790,16 @@
      "t": 2,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: dichosa la virgen maria que … cruz del senor",
+     "o": 3,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
     },
     {
      "cita": "Jn 19,25-27",
@@ -115119,6 +116299,16 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … de los apostoles",
+     "o": 3,
+     "otros_vers": false,
+     "t": 19,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
+    },
+    {
      "cita": "Mt 9,9-13",
      "es": "Mt 9,9-13",
      "o": 4,
@@ -115508,6 +116698,15 @@
      "t": 14,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … martires te aclama",
+     "o": 3,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Jn 15,18-21",
@@ -116756,6 +117955,15 @@
      "t": 10,
      "tipo": "aleluya",
      "via_es": "versículos"
+    },
+    {
+     "cita": "Lc 22,24-30",
+     "es": null,
+     "o": 4,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "evangelio",
+     "via_es": null
     }
    ],
    "piezas": {
@@ -117726,6 +118934,15 @@
      "t": 22,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … de los apostoles",
+     "o": 3,
+     "otros_vers": false,
+     "t": 29,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Lc 6,12-19",
@@ -118810,6 +120027,15 @@
      "t": 39,
      "tipo": "aleluya",
      "via_es": "cita"
+    },
+    {
+     "cita": "Jn 15,9-17",
+     "es": "Jn 15,9-17",
+     "o": 4,
+     "otros_vers": false,
+     "t": 6,
+     "tipo": "evangelio",
+     "via_es": "cita"
     }
    ],
    "piezas": {
@@ -119092,6 +120318,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … de los apostoles",
+     "o": 3,
+     "otros_vers": false,
+     "t": 29,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Mt 14,22-33",
      "es": "Mt 14,22-33",
      "o": 4,
@@ -119278,6 +120513,15 @@
      "t": 4,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 3,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
     },
     {
      "cita": "Mt 25,1-13",
@@ -120462,6 +121706,15 @@
      "via_es": "versículos"
     },
     {
+     "cita": "",
+     "es": null,
+     "o": 3,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
+    },
+    {
      "cita": "Mt 25,1-13",
      "es": "Mt 25,1-13",
      "o": 4,
@@ -120958,6 +122211,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … de los apostoles",
+     "o": 3,
+     "otros_vers": false,
+     "t": 29,
+     "tipo": "aleluya",
+     "via_es": "día"
+    },
+    {
      "cita": "Jn 20,2-8",
      "es": "Jn 20,2-8",
      "o": 4,
@@ -121049,6 +122311,15 @@
      "t": 1,
      "tipo": "salmo responsorial",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … martires te aclama",
+     "o": 3,
+     "otros_vers": false,
+     "t": 3,
+     "tipo": "aleluya",
+     "via_es": "día"
     },
     {
      "cita": "Mt 2,13-18",
@@ -121462,6 +122733,15 @@
      "via_es": null
     },
     {
+     "cita": "",
+     "es": null,
+     "o": 7,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
+    },
+    {
      "cita": "Lc 17,11-19",
      "es": "Lc 17,11-19",
      "o": 8,
@@ -121743,9 +123023,18 @@
      "via_es": "cita"
     },
     {
+     "cita": "2 Cro 5,6-8.9b.13—6,2",
+     "es": null,
+     "o": 3,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "primera lectura",
+     "via_es": null
+    },
+    {
      "cita": "1 Cro 29,10.11.12",
      "es": "1 Cro 29,10.11abc.11d-12a.12bcd",
-     "o": 3,
+     "o": 4,
      "otros_vers": false,
      "t": 1,
      "tipo": "primera lectura",
@@ -121754,7 +123043,7 @@
     {
      "cita": "Is 56,1.6-7",
      "es": "Is 56,1.6-7",
-     "o": 4,
+     "o": 5,
      "otros_vers": false,
      "t": 3,
      "tipo": "primera lectura",
@@ -121763,7 +123052,7 @@
     {
      "cita": "Sal 83,3.4.5.10.11",
      "es": "Sal 83,3.4.5.10.11",
-     "o": 5,
+     "o": 6,
      "otros_vers": false,
      "t": 1,
      "tipo": "salmo responsorial",
@@ -121772,7 +123061,7 @@
     {
      "cita": "Ez 43,1-2.4-7a",
      "es": null,
-     "o": 6,
+     "o": 7,
      "otros_vers": false,
      "t": null,
      "tipo": "primera lectura",
@@ -121781,7 +123070,7 @@
     {
      "cita": "1 Cro 29,10.11.12",
      "es": "1 Cro 29,10.11abc.11d-12a.12bcd",
-     "o": 7,
+     "o": 8,
      "otros_vers": false,
      "t": 1,
      "tipo": "primera lectura",
@@ -121790,7 +123079,7 @@
     {
      "cita": "Ez 47,1-2.8-9.12",
      "es": "Ez 47,1-2.8-9.12",
-     "o": 8,
+     "o": 9,
      "otros_vers": false,
      "t": 5,
      "tipo": "primera lectura",
@@ -121799,7 +123088,7 @@
     {
      "cita": "Sal 45,2-3.5-6.8-9",
      "es": "Sal 45,2-3.5-6.8-9",
-     "o": 9,
+     "o": 10,
      "otros_vers": false,
      "t": 10,
      "tipo": "salmo responsorial",
@@ -121808,7 +123097,7 @@
     {
      "cita": "Hch 7,44-50",
      "es": null,
-     "o": 10,
+     "o": 11,
      "otros_vers": false,
      "t": null,
      "tipo": "primera lectura",
@@ -121817,7 +123106,7 @@
     {
      "cita": "Sal 94,1-2.3-5.6-7",
      "es": "Sal 94,1-2.3-5.6-7",
-     "o": 11,
+     "o": 12,
      "otros_vers": false,
      "t": 3,
      "tipo": "salmo responsorial",
@@ -121826,7 +123115,7 @@
     {
      "cita": "Ap 21,1-5a",
      "es": "Ap 21,1-5a",
-     "o": 12,
+     "o": 13,
      "otros_vers": false,
      "t": 3,
      "tipo": "primera lectura",
@@ -121835,7 +123124,7 @@
     {
      "cita": "Sal 83,3.4.5.10.11",
      "es": "Sal 83,3.4.5.10.11",
-     "o": 13,
+     "o": 14,
      "otros_vers": false,
      "t": 1,
      "tipo": "salmo responsorial",
@@ -121844,7 +123133,7 @@
     {
      "cita": "Ap 21,9b-14",
      "es": "Ap 21,9b-14",
-     "o": 14,
+     "o": 15,
      "otros_vers": false,
      "t": 4,
      "tipo": "primera lectura",
@@ -121853,7 +123142,7 @@
     {
      "cita": "Sal 121,1-2.3-4.8-9",
      "es": null,
-     "o": 15,
+     "o": 16,
      "otros_vers": false,
      "t": null,
      "tipo": "salmo responsorial",
@@ -121862,7 +123151,7 @@
     {
      "cita": "1 Co 3,9c-11.16-17",
      "es": "1 Co 3,9-11.16-17",
-     "o": 16,
+     "o": 17,
      "otros_vers": false,
      "t": 4,
      "tipo": "segunda lectura",
@@ -121871,7 +123160,7 @@
     {
      "cita": "Ef 2,19-22",
      "es": "Ef 2,19-22",
-     "o": 17,
+     "o": 18,
      "otros_vers": false,
      "t": 13,
      "tipo": "segunda lectura",
@@ -121880,7 +123169,7 @@
     {
      "cita": "Hb 12,18-19.22-24",
      "es": "Hb 12,18-19.22-24",
-     "o": 18,
+     "o": 19,
      "otros_vers": false,
      "t": 3,
      "tipo": "segunda lectura",
@@ -121889,7 +123178,7 @@
     {
      "cita": "1 P 2,4-9",
      "es": "1 P 2,4-9",
-     "o": 19,
+     "o": 20,
      "otros_vers": false,
      "t": 3,
      "tipo": "segunda lectura",
@@ -121898,7 +123187,7 @@
     {
      "cita": "Mt 16,18",
      "es": "Mt 16,18",
-     "o": 20,
+     "o": 21,
      "otros_vers": false,
      "t": 15,
      "tipo": "aleluya",
@@ -121907,7 +123196,7 @@
     {
      "cita": "Mt 16,13-19",
      "es": "Mt 16,13-19",
-     "o": 21,
+     "o": 22,
      "otros_vers": false,
      "t": 14,
      "tipo": "evangelio",
@@ -121916,7 +123205,7 @@
     {
      "cita": "Mt 7,8",
      "es": null,
-     "o": 22,
+     "o": 23,
      "otros_vers": false,
      "t": null,
      "tipo": "aleluya",
@@ -121925,7 +123214,7 @@
     {
      "cita": "Lc 19,1-10",
      "es": "Lc 19,1-10",
-     "o": 23,
+     "o": 24,
      "otros_vers": false,
      "t": 6,
      "tipo": "evangelio",
@@ -121934,7 +123223,7 @@
     {
      "cita": "2 Cro 7,16",
      "es": "2 Cro 7,16",
-     "o": 24,
+     "o": 25,
      "otros_vers": false,
      "t": 8,
      "tipo": "aleluya",
@@ -121943,7 +123232,7 @@
     {
      "cita": "Jn 2,13-22",
      "es": "Jn 2,13-22",
-     "o": 25,
+     "o": 26,
      "otros_vers": false,
      "t": 9,
      "tipo": "evangelio",
@@ -121952,7 +123241,7 @@
     {
      "cita": "Ap 21,3",
      "es": null,
-     "o": 26,
+     "o": 27,
      "otros_vers": false,
      "t": null,
      "tipo": "aleluya",
@@ -121961,7 +123250,7 @@
     {
      "cita": "Jn 10,22.30",
      "es": null,
-     "o": 27,
+     "o": 28,
      "otros_vers": false,
      "t": null,
      "tipo": "evangelio",
@@ -122330,6 +123619,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios",
+     "o": 33,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Mt 1,1-16.18-23",
      "es": "Mt 1,1-16.18-23",
      "o": 34,
@@ -122421,6 +123719,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": "sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios",
+     "o": 44,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Lc 2,1-14",
      "es": "Lc 2,1-14",
      "o": 45,
@@ -122447,6 +123754,15 @@
      "t": null,
      "tipo": "evangelio",
      "via_es": null
+    },
+    {
+     "cita": "",
+     "es": "sin cita: dichosa tu santisima virgen maria … jesucristo nuestro dios",
+     "o": 48,
+     "otros_vers": false,
+     "t": 8,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Lc 2,27-35",
@@ -122511,6 +123827,15 @@
      "t": 5,
      "tipo": "evangelio",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: dichosa la virgen maria que … cruz del senor",
+     "o": 56,
+     "otros_vers": false,
+     "t": 9,
+     "tipo": "aleluya",
+     "via_es": "versículo"
     },
     {
      "cita": "Jn 19,25-27",
@@ -122961,6 +124286,16 @@
      "tipo": "evangelio",
      "vi": 2,
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": "sin cita: senor dios eterno alegres te … martires te aclama",
+     "o": 41,
+     "otros_vers": false,
+     "t": 13,
+     "tipo": "aleluya",
+     "vi": 1,
+     "via_es": "día"
     },
     {
      "cita": "Jn 15,18-21",
@@ -123951,6 +125286,15 @@
      "via_es": null
     },
     {
+     "cita": "",
+     "es": "sin cita: la semilla es la palabra … vivira para siempre",
+     "o": 28,
+     "otros_vers": false,
+     "t": 28,
+     "tipo": "aleluya",
+     "via_es": "versículo"
+    },
+    {
      "cita": "Mc 4,1-10.13-20",
      "es": null,
      "o": 29,
@@ -124149,6 +125493,15 @@
      "via_es": "cita"
     },
     {
+     "cita": "",
+     "es": null,
+     "o": 11,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
+    },
+    {
      "cita": "Mt 19,3-12",
      "es": "Mt 19,3-12",
      "o": 12,
@@ -124156,6 +125509,15 @@
      "t": 9,
      "tipo": "evangelio",
      "via_es": "cita"
+    },
+    {
+     "cita": "",
+     "es": null,
+     "o": 13,
+     "otros_vers": false,
+     "t": null,
+     "tipo": "aleluya",
+     "via_es": null
     },
     {
      "cita": "Mt 25,1-13",

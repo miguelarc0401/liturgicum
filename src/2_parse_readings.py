@@ -113,6 +113,20 @@ P_RE = re.compile(r'<p\s+class=(?:"([^"]+)"|([A-Za-z][\w-]*))[^>]*>(.*?)</p>',
                   re.S | re.I)
 TAG_RE = re.compile(r"<[^>]+>")
 
+# La cita no siempre va en su parrafo. En 46 paginas el sitio la imprime en un
+# <span class="cita">, unas veces dentro de un p.pnormal que no lleva nada mas
+# y otras suelto entre dos parrafos, y como la maquina solo leia parrafos con
+# clase, la lectura entera se perdia sin un aviso: el jueves de la 1a semana
+# de Adviento salia sin primera lectura y sin salmo, la Misa crismal sin
+# salmo, la misa del dia de Navidad sin la forma breve del evangelio. Se
+# medio: en todos los casos el parrafo que lo envuelve no trae otra cosa que
+# la cita, asi que se lee como si fuera el p.cita. Los span vacios o con una
+# raya (los de las Pasiones, que marcan quien habla) no son citas.
+SPAN_CITA_RE = re.compile(r'<span\s+class=(?:"cita"|cita)[^>]*>(.*?)</span>',
+                          re.S | re.I)
+TOKEN_RE = re.compile(P_RE.pattern + "|" + SPAN_CITA_RE.pattern, re.S | re.I)
+LETRAS_RE = re.compile(r"[^\W\d_]{3}")
+
 
 def strip_tags(s):
     s = re.sub(r"<br\s*/?>", " ", s, flags=re.I)
@@ -166,8 +180,18 @@ def parse_page(fname, raw):
             del pending_fecha[:]
         return c
 
-    for cls_q, cls_nq, inner in P_RE.findall(body):
-        cls = (cls_q or cls_nq).split()[0]
+    for cls_q, cls_nq, inner, span in TOKEN_RE.findall(body):
+        if not (cls_q or cls_nq):
+            # un span.cita suelto, fuera de todo parrafo
+            if not LETRAS_RE.search(strip_tags(span)):
+                continue
+            cls, inner = "cita", span
+        else:
+            cls = (cls_q or cls_nq).split()[0]
+            if cls not in STRUCT:
+                sp = SPAN_CITA_RE.search(inner)
+                if sp and LETRAS_RE.search(strip_tags(sp.group(1))):
+                    cls = "cita"
         if cls not in STRUCT:
             # cuerpo de la lectura: se guarda para poder cotejar despues el
             # latin con el castellano (comprobacion de versificacion)

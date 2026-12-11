@@ -1502,6 +1502,32 @@ def canoniza_lectura(grupos):
 # el riesgo 3: las lecturas propias que nunca se imprimen
 # --------------------------------------------------------------------------
 
+def cita_de_la_pieza(ran, p):
+    """La cita sintética de una aclamación sin cita (misal.cita_sin_cita).
+
+    Sólo de la aclamación: una lectura sin cita es otra cosa —el incipit se
+    partió o la pieza remite a otro día— y adivinarle una llave inventaría una
+    perícopa."""
+    if ran != 'aclamacion':
+        return None
+    return misal.cita_sin_cita(texto_de_la_pieza(ran, p))
+
+
+# La nota del Evangelio que sigue —«Lo que va entre [ ] puede omitirse por
+# motivos pastorales»— se queda pegada al final de la pieza anterior, que es
+# la aclamación o, si no la hay, el salmo. Es una rúbrica de la otra pieza.
+NOTA_DEL_EVANGELIO = re.compile(r'^\W*(?:lo que va|el texto)\s+entre\b'
+                                r'.*\bmotivos\s+pastorales\W*$', re.I)
+
+
+def texto_de_la_pieza(ran, p):
+    t = p['texto']
+    if ran in ('salmo', 'aclamacion'):
+        while t and NOTA_DEL_EVANGELIO.match(t[-1]):
+            t = t[:-1]
+    return t
+
+
 def lecturas_del_leccionario():
     """(leccionario, archivo, cel) → [(tipo, cita)] del índice del proyecto."""
     por_clave = defaultdict(list)
@@ -1774,18 +1800,19 @@ def main():
                        + [(q['ranura'], q) for q in f.otras]):
             if CLASE_DE[ran] != 'lectura':
                 continue
-            if not p['cita']:
+            cita = p['cita'] or cita_de_la_pieza(ran, p)
+            if not cita:
                 sin_cita[ran] += 1
                 continue
-            cita = p['cita']
-            ck = clave(' '.join(p['texto']))
+            texto = texto_de_la_pieza(ran, p)
+            ck = clave(' '.join(texto))
             d = porcita[cita][ck]
             if d:
                 if f.testigo not in d[1]:
                     d[1].append(f.testigo)
                     d[2].append(f.origen)
             else:
-                porcita[cita][ck] = (p['texto'], [f.testigo], [f.origen])
+                porcita[cita][ck] = (texto, [f.testigo], [f.origen])
             tipos[cita][ran] += 1
             if p['sumario']:
                 sumarios[cita][re.sub(r'\s+', ' ', p['sumario']).strip()] += 1
@@ -1810,7 +1837,8 @@ def main():
         # la regla «el sitio manda en el texto de las lecturas» no se puede
         # volver a aplicar cuando el día desempata una variante.
         e = {'cel': f.cel, 'fichero': f.fichero, 'origen': f.origen,
-             'lecturas': {ran: f.piezas[ran]['cita']
+             'lecturas': {ran: (f.piezas[ran]['cita']
+                                or cita_de_la_pieza(ran, f.piezas[ran]))
                           for ran in LECTURAS if ran in f.piezas},
              'propios': {ran: asignado.get(
                  (ran, clave(' '.join(f.piezas[ran]['texto']))), (None,))[0]
