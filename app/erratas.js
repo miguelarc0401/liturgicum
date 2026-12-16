@@ -735,6 +735,7 @@
       'misa.json': E.misa, 'misal_latino.json': E.latino,
       'prefacios.json': E.prefacios, 'ordinario.json': E.ordinario,
       'devocionario.json': E.devoTodo, 'parvo.json': E.parvoDatos,
+      'novena.json': E.novenaDatos,
       'indice.json': E.indice,
       'calendario.json': E.cal }[f] || lect(E.lecturas) || lect(E.lecturasEs);
   }
@@ -742,10 +743,12 @@
   function cargados() {
     const xs = [];
     // el Oficio Parvo va en su fichero (parvo.js lo carga aparte): sin él
-    // aquí, lo que se selecciona en el Parvo no se encontraba nunca
+    // aquí, lo que se selecciona en el Parvo no se encontraba nunca; y la
+    // Novena de Aguinaldos, igual (novena.js)
     for (const f of ['horas.json', 'horas_dias.json', 'misa.json',
       'misal_latino.json', 'prefacios.json', 'ordinario.json',
-      'devocionario.json', 'parvo.json', 'indice.json', 'calendario.json']) {
+      'devocionario.json', 'parvo.json', 'novena.json', 'indice.json',
+      'calendario.json']) {
       const o = cargado(f);
       if (o) xs.push([f, o]);
     }
@@ -854,6 +857,7 @@
     'misal_latino.json': 'Misal latino', 'ordinario.json': 'Ordinario de la misa',
     'prefacios.json': 'Prefacios', 'devocionario.json': 'Devocionario',
     'parvo.json': 'Oficio Parvo de la Virgen',
+    'novena.json': 'Novena de Aguinaldos',
     'calendario.json': 'Calendario', 'indice.json': 'Índice' };
 
   function donde(h) {

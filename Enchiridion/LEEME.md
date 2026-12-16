@@ -376,6 +376,31 @@ Anunciación, trasladada cuando cae en Semana Santa, en la octava de Pascua
 o en domingo. En el devocionario entra como una pieza más («A la Virgen y a
 los santos», entre los oficios parvos) y con su puerta en la portada.
 
+### 7. La Novena de Aguinaldos
+
+Tampoco sale del sitio: es un cuadernillo en PDF (18 páginas, de 2016) que
+trajo el usuario el 2026-12-16. Su texto está en
+`datos/novena_aguinaldos.txt` palabra por palabra, con una sola cosa que no
+es del PDF: el renglón. El cuadernillo corre los gozos y los villancicos
+como prosa en dos columnas, y allí van en sus versos. «El tamborilero»
+(Katherine K. Davis, 1941) no se copia, que tiene derechos.
+
+`novena.py` lo pasa a `app/datos/novena.json` y le pone las erratas del
+cuadernillo, **nombradas una a una** en su lista `REPARACIONES` con su
+razón («Acordados» por «Acordaos», «raíz sagrada de José» por «de Jesé»,
+«Vé ante mis ojos» por «¡Ven ante mis ojos»…); cada una ha de casar las
+veces que dice o la fase para. Lo que parece errata y no se pudo comprobar
+se deja y sale en el informe (`datos/novena_qa.txt`), en `DUDAS`.
+
+El orden del rezo no lo trae el cuadernillo; lo dio el usuario, y lo pone
+`app/novena.js`: oración para todos los días, la consideración del día,
+oración a la Virgen, a san José, gozos, oración al Niño Jesús y los
+villancicos, plegados. El día sale de la fecha (el 16 de diciembre es el
+primero) y se cambia con la tira de los nueve días o con las flechas de la
+fecha. En el devocionario entra como una pieza más («El año litúrgico»,
+Adviento, junto a la Pedida de posada), y del 16 al 24 de diciembre con
+su puerta en la portada.
+
 ---
 
 ## Los derechos
@@ -415,6 +440,7 @@ python Enchiridion/src/4d_himnario.py      # la hora de cada himno
 python Enchiridion/src/5_app.py            # app/datos/devocionario.json
 python Enchiridion/src/editar.py           # quitar y agregar, en la app
 python Enchiridion/src/parvo.py            # app/datos/parvo.json, del epub
+python Enchiridion/src/novena.py           # app/datos/novena.json, de su texto
 ```
 
 La 3a necesita `cache/acentos/`, que baja `python src/13a_crawl_acentos.py`.

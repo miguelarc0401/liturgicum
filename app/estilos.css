@@ -2661,6 +2661,49 @@ select.elige {
   .devo .dv-dlg-b { grid-column: 2; padding: 0 .6em 0 1.1em; }
   .devo .dv-dlg-rot { display: none; }
 }
+/* Lo que el editor del libro compone en su cuadro de texto (editor-texto.js,
+   y app.js, dvPinta): la sangria y el centrado de cada renglon, la tabla y
+   las columnas. La sangria se suma a la francesa del renglon, que la
+   continuacion de uno largo siga colgando de el. */
+.devo .ordo-p .ln.dv-s1 { padding-left: 2.9em; }
+.devo .ordo-p .ln.dv-s2 { padding-left: 4.5em; }
+.devo .ordo-p .ln.dv-s3 { padding-left: 6.1em; }
+.devo .ordo-p .ln.dv-centro {
+  padding-left: 0; text-indent: 0; text-align: center; text-wrap: balance;
+}
+.devo .dv-tabla-caja { margin: .4rem 0 1.1rem; overflow-x: auto; }
+.devo .dv-tabla { width: 100%; border-collapse: collapse; }
+.devo .dv-tabla th, .devo .dv-tabla td {
+  padding: .45em .7em .45em 0; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--filete);
+}
+.devo .dv-tabla th { font-weight: 600; border-bottom-color: var(--rubrica); }
+.devo .dv-tabla .ordo-p { margin: 0; }
+.devo .dv-cols-caja { container-type: inline-size; margin: .2rem 0 .9rem; }
+.devo .dv-col > :first-child { margin-top: 0; }
+.devo .dv-col + .dv-col {
+  margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--filete);
+}
+/* lado a lado sólo donde caben: dos desde 27em —lo que pidió la posada—,
+   tres desde 40em; y entre ellas un filete */
+@container (min-width: 27em) {
+  .devo .dv-cols-2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .devo .dv-cols-2 .dv-col:first-child { padding-right: 1.2em; }
+  .devo .dv-cols-2 .dv-col + .dv-col {
+    margin-top: 0; padding: 0 0 0 1.2em; border-top: 0;
+    border-left: 1px solid var(--filete);
+  }
+}
+@container (min-width: 40em) {
+  .devo .dv-cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .devo .dv-cols-3 .dv-col { padding: 0 1em; }
+  .devo .dv-cols-3 .dv-col:first-child { padding-left: 0; }
+  .devo .dv-cols-3 .dv-col:last-child { padding-right: 0; }
+  .devo .dv-cols-3 .dv-col + .dv-col {
+    margin-top: 0; padding-top: 0; border-top: 0;
+    border-left: 1px solid var(--filete);
+  }
+}
 /* los rotulos: el titulo que la fuente pone dentro de la oracion, en tinta,
    y el rotulo de la rubrica, en rojo; los dos entre filetes */
 .devo .dv-tit {
@@ -2848,6 +2891,8 @@ select.elige {
 .devo-yendose { opacity: .35; pointer-events: none; transition: opacity var(--medio); }
 .devo-quitar { gap: .35rem; cursor: pointer; color: var(--rubrica); }
 .devo-quitar svg { width: .95rem; height: .95rem; stroke-width: 1.8; }
+/* la que el editor corrigió con formato: un toque la vuelve a la fuente */
+.devo-original { cursor: pointer; color: var(--acento); }
 .devo-quitada {
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem;
   margin: 0 0 1rem; padding: .7rem .9rem;

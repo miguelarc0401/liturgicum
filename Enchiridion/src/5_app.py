@@ -44,7 +44,9 @@ distinguir. Van plegadas en una fila que se abre.
 Y lo último que se decide aquí es **qué se queda**. El editor del libro
 quita las oraciones que no quiere y agrega las que faltan, y eso vive en
 `datos/seleccion.json`: las quitadas por su id —que no cambia al rehacer el
-volcado— y las nuevas con su texto entero, tal como se escribieron. Se
+volcado—, las nuevas con su texto entero, tal como se escribieron, y las
+de la fuente que corrigió con formato, por su id y con el texto de cada
+lengua que cambió, que manda sobre el de la fuente. Se
 decide en la app, con `editar.py`, que es el que escribe ese fichero y
 vuelve a correr esta fase; las quitadas no salen en `devocionario.json`,
 pero se escriben aparte en la carpeta de trabajo para poder devolverlas.
@@ -429,43 +431,274 @@ QUITADAS = os.path.join(TRABAJO, 'devocionario_quitadas.json')
 
 
 def carga_seleccion():
-    """Lo que el editor ha quitado y agregado. Sin fichero, nada."""
+    """Lo que el editor ha quitado, agregado y corregido. Sin fichero, nada."""
     if not os.path.exists(SELECCION):
-        return {'quitadas': {}, 'nuevas': []}
+        return {'quitadas': {}, 'nuevas': [], 'corregidas': {}}
     with io.open(SELECCION, encoding='utf-8') as fh:
         s = json.load(fh)
-    return {'quitadas': s.get('quitadas') or {}, 'nuevas': s.get('nuevas') or []}
+    return {'quitadas': s.get('quitadas') or {}, 'nuevas': s.get('nuevas') or [],
+            'corregidas': s.get('corregidas') or {}}
+
+
+# ------------------------------------------- el texto con formato del editor
+# El cuadro de texto del editor (app/editor-texto.js) se ve con su formato,
+# como un procesador de textos, y lo guarda en seleccion.json con unas marcas
+# que se leen a simple vista —las mismas que esto entiende—:
+#
+#   _rúbrica_        en rojo, y la voz no la dice (era la única hasta ahora)
+#   **negrita**      *cursiva*      se pueden juntar: _**así**_, ***así***
+#   > renglón        sangría; >> y >>> entran más
+#   ^ renglón        centrado
+#   # renglón        un título dentro de la oración, como los del latín; dos
+#                    seguidos son el título y su subtítulo (el del vía crucis)
+#   ## renglón       el epígrafe, el título pequeño que trae el latín
+#   | a | b |        una fila de tabla; un párrafo todo de filas es la tabla.
+#                    Una fila |---|---| tras la primera la hace de títulos, y
+#                    <br> parte el renglón dentro de una casilla
+#   [columnas] … [columna] … [/columnas]   columnas lado a lado, cada una
+#                    con sus párrafos; en el teléfono, una debajo de otra
+#   \* \_ \| \\ …    el carácter tal cual, sin hacer de marca
+#
+# El asterisco del salmo, « * », no es marca: la marca va pegada a la palabra
+# —abre delante de una letra y cierra detrás de otra— y la que no tiene
+# pareja se queda escrita.
+#
+# La tirada es [k, texto] y k es la suma de 1 rúbrica, 2 cursiva y 4 negrita:
+# los 0, 1 y 2 de la fuente siguen diciendo lo mismo. El párrafo sin nada de
+# esto sale como siempre —una lista de renglones en el castellano, {'t': …}
+# en el latín—; el que lleva algo, un objeto: {'t', 'm'} con la marca de
+# cada renglón ('', '>', '>>', '>>>', '^'), {'t', 'h': 1} el título y
+# {'t', 'h': 2} el epígrafe, {'t', 'r': 1} el párrafo que es todo rúbrica
+# —como las de la fuente, que la app compone aparte—, {'tabla': filas,
+# 'enc': 1} y {'cols': [bloques de cada columna]}.
+#
+# Son las hechuras de la fuente, así que una oración de la fuente se puede
+# escribir con estas marcas y sale igual (app/editor-texto.js, deBloques):
+# es lo que hace el editor para corregirlas con formato (`corregidas`).
+ESCAPABLES = '\\*_|#>^['
+_RX_ESCAPE = re.compile(r'\\([\\*_|#>^\[])')
+_RX_GUARDADO = re.compile('[-]')
+_RX_MARCA = re.compile(r'(##?|\^|>{1,3})[ \t]+(?=\S)')
+_RX_SEPARA = re.compile(r'^:?-{3,}:?$')
+_RX_BR = re.compile(r'<br\s*/?>', re.I)
+
+
+def _guarda(s):
+    """Lo escapado, a un carácter privado que ninguna marca reconoce."""
+    return _RX_ESCAPE.sub(
+        lambda m: chr(0xE000 + ESCAPABLES.index(m.group(1))), s)
+
+
+def _suelta(s):
+    return _RX_GUARDADO.sub(lambda m: ESCAPABLES[ord(m.group(0)) - 0xE000], s)
+
+
+def _estrellas(s):
+    """Negrita y cursiva de un trozo: [(k, texto)]. `**` y `*` abren delante
+    de algo que no es blanco y cierran detrás; sin pareja, son texto."""
+    marcas = []
+    i = 0
+    while i < len(s):
+        if s[i] == '*':
+            n = 2 if s.startswith('**', i) else 1
+            marcas.append([i, n, None])
+            i += n
+        else:
+            i += 1
+    abierta = {1: None, 2: None}
+    for m in marcas:
+        i, n, _ = m
+        antes = s[i - 1] if i else ' '
+        despues = s[i + n] if i + n < len(s) else ' '
+        if abierta[n] is not None and not antes.isspace():
+            m[2] = 'cierra'
+            abierta[n][2] = 'abre'
+            abierta[n] = None
+        elif abierta[n] is None and not despues.isspace():
+            abierta[n] = m
+    salida, k, buf, i = [], 0, '', 0
+    pos = {m[0]: m for m in marcas if m[2]}
+    while i < len(s):
+        m = pos.get(i)
+        if m:
+            if buf:
+                salida.append((k, buf))
+                buf = ''
+            k ^= 4 if m[1] == 2 else 2
+            i += m[1]
+        else:
+            buf += s[i]
+            i += 1
+    if buf:
+        salida.append((k, buf))
+    return salida
 
 
 def tiradas(ln):
     """Un renglón en sus tiradas: lo que va _entre guiones bajos_ es rúbrica
-    —tirada 1, la de la fuente, que la app pone en rojo y la voz no dice— y
-    lo demás, texto. Un guion bajo sin pareja se queda como está."""
-    return [[i % 2, t] for i, t in enumerate(re.split(r'_([^_]+)_', ln)) if t]
-
-
-def parrafos(texto):
-    """El texto como se escribe en el editor: un renglón vacío separa los
-    párrafos, y cada renglón es un renglón. Sale con la hechura de los de la
-    fuente —párrafos de renglones de tiradas—: texto, y la rúbrica marcada."""
+    —1, la de la fuente, que la app pone en rojo y la voz no dice—, y dentro
+    y fuera de ella, la negrita y la cursiva. Un guion bajo sin pareja se
+    queda como está."""
     salida = []
-    for parr in re.split(r'\n[ \t]*\n', (texto or '').replace('\r\n', '\n')):
+    for i, trozo in enumerate(re.split(r'_([^_]+)_', _guarda(ln))):
+        for k, t in _estrellas(trozo) if trozo else ():
+            k |= i % 2
+            t = _suelta(t)
+            if salida and salida[-1][0] == k:
+                salida[-1][1] += t
+            else:
+                salida.append([k, t])
+    return salida
+
+
+def _celdas(fila):
+    fila = fila.strip()
+    if fila.startswith('|'):
+        fila = fila[1:]
+    if fila.endswith('|'):
+        fila = fila[:-1]
+    return [c.strip() for c in fila.split('|')]
+
+
+def _tabla(lineas):
+    filas = [_celdas(ln) for ln in lineas]
+    enc = len(filas) > 1 and all(_RX_SEPARA.match(c) for c in filas[1] if c)
+    if enc:
+        del filas[1]
+    filas = [f for f in filas if not all(_RX_SEPARA.match(c) for c in f if c)
+             or not any(f)]
+    ancho = max(len(f) for f in filas)
+    d = OrderedDict([('tabla', [
+        [[tiradas(x.strip()) for x in _RX_BR.split(c) if x.strip()]
+         for c in f + [''] * (ancho - len(f))] for f in filas])])
+    if enc:
+        d['enc'] = 1
+    return d
+
+
+def _parrafo(lineas, latin):
+    """Un párrafo del editor en sus bloques: la tabla, el título —los
+    renglones de título seguidos y del mismo tamaño son uno, con su
+    subtítulo—, y lo demás con la marca de cada renglón si alguno la lleva.
+    El que es todo rúbrica, sin marcas, es un bloque de rúbrica."""
+    if all(ln.startswith('|') for ln in lineas):
+        return [_tabla(lineas)]
+    bloques, tanda = [], []
+
+    def cierra():
+        if not tanda:
+            return
+        t = [x[1] for x in tanda]
+        m = [x[0] for x in tanda]
+        if any(m):
+            bloques.append(OrderedDict([('t', t), ('m', m)]))
+        elif all(ln and all(x[0] & 1 for x in ln) for ln in t):
+            bloques.append(OrderedDict([('t', t), ('r', 1)]))
+        else:
+            bloques.append(OrderedDict([('t', t)]) if latin else t)
+        del tanda[:]
+
+    seguido = False
+    for ln in lineas:
+        marca = ''
+        m = _RX_MARCA.match(ln)
+        if m:
+            marca = m.group(1)
+            ln = ln[m.end():]
+        if marca in ('#', '##'):
+            cierra()
+            h = len(marca)
+            u = bloques[-1] if bloques else None
+            if isinstance(u, dict) and u.get('h') == h and seguido:
+                u['t'].append(tiradas(ln))
+            else:
+                bloques.append(OrderedDict([('t', [tiradas(ln)]), ('h', h)]))
+            seguido = True
+        else:
+            tanda.append((marca, tiradas(ln)))
+            seguido = False
+    cierra()
+    return bloques
+
+
+def _sin_columnas(texto, latin):
+    salida = []
+    for parr in re.split(r'\n[ \t]*\n', texto):
         lineas = [ln.strip() for ln in parr.split('\n') if ln.strip()]
         if lineas:
-            salida.append([tiradas(ln) for ln in lineas])
+            salida.extend(_parrafo(lineas, latin))
     return salida
+
+
+def parrafos(texto, latin=False):
+    """El texto como se escribe en el editor: un renglón vacío separa los
+    párrafos, y cada renglón es un renglón. Sale con la hechura de los de la
+    fuente —párrafos de renglones de tiradas—, y lo que lleva formato, con
+    la del bloque que lo dice (arriba, «el texto con formato»)."""
+    texto = _guarda((texto or '').replace('\r\n', '\n'))
+    salida, fuera, cols = [], [], None
+    for ln in texto.split('\n'):
+        marca = ln.strip().lower()
+        if marca == '[columnas]' and cols is None:
+            salida.extend(_sin_columnas('\n'.join(fuera), latin))
+            fuera, cols = [], [[]]
+        elif marca == '[columna]' and cols is not None:
+            cols.append([])
+        elif marca == '[/columnas]' and cols is not None:
+            hechas = [_sin_columnas('\n'.join(c), latin) for c in cols]
+            if any(hechas):
+                salida.append(OrderedDict([('cols', hechas)]))
+            cols = None
+        elif cols is not None:
+            cols[-1].append(ln)
+        else:
+            fuera.append(ln)
+    if cols is not None:        # sin cerrar: se cierra al acabar
+        hechas = [_sin_columnas('\n'.join(c), latin) for c in cols]
+        if any(hechas):
+            salida.append(OrderedDict([('cols', hechas)]))
+    salida.extend(_sin_columnas('\n'.join(fuera), latin))
+    return _suelta_todo(salida)
+
+
+def _suelta_todo(x):
+    """Lo escapado, otra vez a su carácter, en todo el árbol: las tiradas ya
+    lo hacen, pero no las casillas que _celdas() partió antes."""
+    if isinstance(x, str):
+        return _suelta(x)
+    if isinstance(x, list):
+        return [_suelta_todo(y) for y in x]
+    if isinstance(x, dict):
+        return OrderedDict((k, _suelta_todo(v)) for k, v in x.items())
+    return x
+
+
+def renglones(bloques):
+    """Todos los renglones de una lista de bloques, en el orden en que se
+    leen: los de cada párrafo, los de cada casilla, los de cada columna."""
+    for b in bloques:
+        if isinstance(b, list):
+            yield from b
+        elif 'tabla' in b:
+            for fila in b['tabla']:
+                for celda in fila:
+                    yield from celda
+        elif 'cols' in b:
+            for col in b['cols']:
+                yield from renglones(col)
+        else:
+            yield from b['t']
 
 
 def rotulo_es(parrs):
     """El rótulo castellano de la lista cuando la pieza no trae título: su
     primer renglón, que es como se conocen las oraciones («Dios te salve,
     Reina y Madre de misericordia»), sin la coma en que se corta."""
-    for parr in parrs:
-        for ln in parr:
-            x = ''.join(y[1] for y in ln).strip()
-            if x:
-                x = x if len(x) <= 58 else x[:57].rstrip() + '…'
-                return x.rstrip(',;:')
+    for ln in renglones(parrs):
+        x = ''.join(y[1] for y in ln).strip()
+        if x:
+            x = x if len(x) <= 58 else x[:57].rstrip() + '…'
+            return x.rstrip(',;:')
     return ''
 
 
@@ -473,7 +706,7 @@ def pieza_nueva(n, cuenta):
     """Una oración que el editor agregó, con la hechura de las demás. Puede
     traer sólo latín, sólo castellano o las dos cosas: el latín se ve con la
     burbuja del latín y el castellano con la del español."""
-    la = parrafos(n.get('la'))
+    la = parrafos(n.get('la'), latin=True)
     es = parrafos(n.get('es'))
     if not la and not es:
         cuenta['nueva sin texto, fuera'] += 1
@@ -485,9 +718,9 @@ def pieza_nueva(n, cuenta):
         ('s', (n.get('s') or '').strip() or None),
         ('f', n.get('f') or 'oración'),
         ('tla', (n.get('tla') or '').strip()),
-        ('b', [OrderedDict([('t', p)]) for p in la]),
+        ('b', la),
         ('pal', sum(len(''.join(x[1] for x in ln).split())
-                    for p in (la or es) for ln in p)),
+                    for ln in renglones(la or es))),
         ('nueva', 1),
     ])
     if (n.get('fla') or '').strip():
@@ -504,6 +737,27 @@ def pieza_nueva(n, cuenta):
         d['fes'] = fuente
     cuenta['agregadas por el editor'] += 1
     return d
+
+
+def corrige_pieza(d, o, cuenta):
+    """Una oración de la fuente con el texto que el editor le dio en el
+    cuadro con formato: cada lengua que trae manda sobre la de la fuente, y
+    la que no trae se queda como venía. El castellano que la fuente no tenía
+    entra con el primer renglón por rótulo, como el de una agregada."""
+    if isinstance(o.get('la'), str):
+        la = parrafos(o['la'], latin=True)
+        if la:
+            d['b'] = la
+            d['pal'] = sum(len(''.join(x[1] for x in ln).split())
+                           for ln in renglones(la))
+    if isinstance(o.get('es'), str):
+        es = parrafos(o['es'])
+        if es:
+            if not d.get('es'):
+                d['tes'] = rotulo_es(es)
+                d['fes'] = OrderedDict([('obra', None), ('oficial', False)])
+            d['es'] = es
+    cuenta['corregidas por el editor'] += 1
 
 
 def main():
@@ -617,6 +871,15 @@ def main():
     # que se hayan quitado. Una nueva con un capítulo que ya no existe no se
     # pierde: va a parar a «En cada necesidad · Otras ocasiones» y se avisa.
     sel = carga_seleccion()
+    # las de la fuente que corrigió con formato, antes que nada: la fe de
+    # erratas se pone al final, sobre lo que de verdad se publica
+    porid = {d['id']: d for d in piezas}
+    for pid, o in sel['corregidas'].items():
+        if pid in porid:
+            corrige_pieza(porid[pid], o, cuenta)
+        else:
+            print('  corregida que ya no está en el volcado: %s (%s)'
+                  % (pid, o.get('tla') or o.get('tes') or ''))
     orden_cap = [c[0] for c in CAPITULOS]
     for n in sel['nuevas']:
         if n.get('c') not in orden_cap:
@@ -694,13 +957,10 @@ def main():
                 d['dist'] = d['anio']
                 continue
             primero = ''
-            for b in d['b']:
-                for ln in b['t']:
-                    x = ''.join(y[1] for y in ln).strip()
-                    if x and pelado(x) != pelado(d['tla']):
-                        primero = x
-                        break
-                if primero:
+            for ln in renglones(d['b']):
+                x = ''.join(y[1] for y in ln).strip()
+                if x and pelado(x) != pelado(d['tla']):
+                    primero = x
                     break
             primero = re.sub(r'^(V\.|R\.)\s*', '', primero)
             d['dist'] = (primero[:40].rstrip() + '…') if len(primero) > 40 \

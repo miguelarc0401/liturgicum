@@ -1,0 +1,112 @@
+/* El cuadro de texto con formato del editor del devocionario
+   (editor-texto.js). Se ve como se va a leer: la rubrica en rojo, la
+   sangria, el centrado, el titulo, la tabla y las columnas; la barra va
+   encima y se queda a la vista al bajar por un texto largo. */
+.ed {
+  position: relative; border: 1px solid var(--filete-fuerte);
+  border-radius: 12px; background: var(--papel-alto);
+}
+.ed:focus-within { border-color: var(--acento); }
+.ed-barra, .ed-ctx {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px;
+  padding: 4px 5px;
+}
+.ed-barra {
+  position: sticky; top: var(--ed-arriba, 0); z-index: 3;
+  border-bottom: 1px solid var(--filete);
+  border-radius: 12px 12px 0 0; background: var(--papel-alto);
+}
+.ed-ctx {
+  border-bottom: 1px solid var(--filete); font-family: var(--sans);
+  background: color-mix(in srgb, var(--acento) 6%, var(--papel-alto));
+}
+.ed-ctx[hidden], .ed-ctx-g[hidden] { display: none; }
+.ed-ctx-g { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.ed-ctx-g + .ed-ctx-g { margin-left: .6rem; }
+.ed-ctx-t {
+  margin: 0 .35rem 0 .25rem; font-size: .66rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--acento);
+}
+.ed-b {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2rem; height: 2rem; padding: 0 .4rem; border: 0;
+  border-radius: 8px; background: none; color: var(--tinta);
+  font-family: var(--sans); font-size: .8rem; cursor: pointer;
+}
+.ed-b svg { width: 1.15rem; height: 1.15rem; stroke-width: 1.7; }
+.ed-b:hover:not(:disabled) { background: var(--filete); }
+.ed-b[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--acento) 18%, transparent);
+  color: var(--acento);
+}
+.ed-b:disabled { opacity: .35; cursor: default; }
+.ed-negrita b { font-family: var(--serif); font-size: 1.05rem; font-weight: 800; }
+.ed-cursiva i { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; }
+.ed-rubrica span {
+  font-family: var(--serif); font-size: 1.05rem; font-weight: 700;
+  color: var(--rubrica);
+}
+.ed-V, .ed-R { font-family: var(--serif); font-size: 1.15rem; color: var(--rubrica); }
+.ed-marcas { font-size: .72rem; letter-spacing: .02em; }
+.ed-sep { width: 1px; height: 1.3rem; margin: 0 3px; background: var(--filete); }
+.ed-hueco { flex: 1 1 0; }
+
+/* lo que se escribe, en la letra de la oracion */
+.ed-area {
+  position: relative; min-height: 11rem; padding: .75rem .95rem 1rem;
+  font-family: var(--serif); font-size: 1.02rem; line-height: 1.55;
+  white-space: pre-wrap; overflow-wrap: anywhere; outline: none;
+  color: var(--tinta);
+}
+.ed-area[hidden] { display: none; }
+.ed-vacio .ed-area::before {
+  content: attr(data-vacio); position: absolute; left: .95rem; top: .75rem;
+  color: var(--tinta-suave); font-style: italic; pointer-events: none;
+}
+.ed-area div, .ed-col > div { min-height: 1.55em; }
+.ed-area font { color: inherit; }
+.ed-area font[color="#a1100f" i] { color: var(--rubrica); }
+.ed-area [data-m=">"] { padding-left: 1.6em; }
+.ed-area [data-m=">>"] { padding-left: 3.2em; }
+.ed-area [data-m=">>>"] { padding-left: 4.8em; }
+.ed-area [data-m="^"] { text-align: center; }
+.ed-area [data-m="#"] {
+  margin: .25em 0 .1em; text-align: center; font-weight: 600;
+  font-variant-caps: all-small-caps; letter-spacing: .08em;
+}
+/* el segundo renglón de título seguido es su subtítulo (el del vía crucis),
+   y el ## el epígrafe: como salen en la oración */
+.ed-area [data-m="#"] + [data-m="#"], .ed-area [data-m="##"] {
+  margin-top: 0; text-align: center; font-weight: 400; font-style: italic;
+  font-variant-caps: normal; letter-spacing: 0; font-size: .9em;
+  color: var(--tinta-suave);
+}
+/* la tabla y las columnas son islas: dentro se escribe, el marco no se
+   toca, y para quitarlas esta su barra */
+.ed-tabla, .ed-cols { margin: .45rem 0; }
+.ed-tabla table { width: 100%; border-collapse: collapse; }
+.ed-tabla td, .ed-tabla th {
+  min-width: 3em; padding: .3em .5em; vertical-align: top; text-align: left;
+  border: 1px solid var(--filete-fuerte); outline: none;
+}
+.ed-tabla th { font-weight: 600; background: color-mix(in srgb, var(--rubrica) 7%, transparent); }
+.ed-tabla td:focus, .ed-tabla th:focus { box-shadow: inset 0 0 0 2px var(--acento); }
+.ed-cols {
+  display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  gap: .5rem;
+}
+.ed-col {
+  min-height: 3em; padding: .3rem .5rem; border: 1px dashed var(--filete-fuerte);
+  border-radius: 8px; outline: none;
+}
+.ed-col:focus { border-style: solid; border-color: var(--acento); }
+
+/* con las marcas a la vista: el texto tal como se guarda */
+.ed textarea.ed-marcas {
+  display: block; width: 100%; min-height: 14rem; margin: 0; border: 0;
+  border-radius: 0 0 12px 12px; background: none;
+  font-family: ui-monospace, Consolas, monospace; font-size: .85rem;
+  line-height: 1.55; resize: vertical;
+}
+.ed textarea.ed-marcas[hidden] { display: none; }
+.ed textarea.ed-marcas:focus { outline: none; }

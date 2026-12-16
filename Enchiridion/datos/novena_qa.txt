@@ -1,0 +1,48 @@
+# La Novena de Aguinaldos — informe de la fase
+
+fuente: Enchiridion/datos/novena_aguinaldos.txt
+partes: 5 fijas, 9 días, 4 villancicos
+párrafos: 94
+novena.json: 22520 bytes
+
+## Reparaciones (35)
+virgen      «(Para todos los días)» → «fuera»  (el rótulo del cuadernillo: en la app todas las de cada día lo son)
+nino        «(Para todos los días)» → «fuera»  (el rótulo del cuadernillo: en la app todas las de cada día lo son)
+virgen      «que tu misma prepares» → «que tú misma prepares»  (tilde del pronombre)
+virgen      «divina ternura con la que guardaste tu,» → «divina ternura con que lo aguardaste tú,»  (la frase no se entiende; es «con que lo aguardaste tú», como la imprimen las ediciones colombianas (El Tiempo))
+virgen      «(Se reza nueve veces el Avemaría)» → «(Se reza tres veces el Avemaría)»  (no es errata: el cuadernillo dice nueve y el usuario decidió el 2026-12-16 que se reza como se suele, tres)
+nino        «Acordados ¡Oh» → «Acordaos ¡Oh»  (errata: «acordaos»)
+nino        «en Tí ¡Oh» → «en Ti ¡Oh»  («ti» no lleva tilde)
+nino        «a Tí ¡Oh» → «a Ti ¡Oh»  («ti» no lleva tilde)
+nino        «despacharas favorablemente» → «despacharás favorablemente»  (tilde del futuro, como «acogerás»)
+gozos       «para rescatarnos. / Y que un niño débil» → «para rescatarnos. / ¡Y que un niño débil»  (falta el signo de apertura de la exclamación)
+gozos       «de José, que en lo alto / presentan al orbe» → «de Jesé, que en lo alto / presentas al orbe»  (es la raíz de Jesé (Is 11, 1; la antífona «O radix Iesse»), y el verbo va con ella; así lo imprime El País de Cali)
+gozos       «Vé ante mis ojos,» → «¡Ven ante mis ojos,»  («¡Ven!», como el resto de los gozos; con «vé» el verso pierde una sílaba, y falta el signo de apertura)
+gozos       «Bese ya tus plantes,» → «¡Bese ya tus plantas,»  (errata: «plantas»; y el signo de apertura)
+gozos       «Prosternado en tierra» → «¡Prosternado en tierra»  (falta el signo de apertura de la exclamación)
+gozos       «tardes tanto !» → «tardes tanto!»  (espacio de más)
+dia1        «y contemplan la vida» → «y contemplar la vida»  (va con «debemos datar… y contemplar»)
+dia2        «¡Con qué adorables delicias. Con qué» → «¡Con qué adorables delicias, con qué»  (el punto partía la exclamación, que cierra al final)
+dia2        «pronunciase el Si que» → «pronunciase el Sí que»  (es el «sí» de María)
+dia2        «voluntad divina!.» → «voluntad divina!»  (punto de más tras la exclamación)
+dia3        «su Encarneción,» → «su Encarnación,»  (errata)
+dia4        «contemplado al Niño» → «contemplando al Niño»  (errata)
+dia4        «NO habla» → «No habla»  (mayúscula de más)
+dia4        «en tiernos efectos» → «en tiernos afectos»  (errata: «afectos», los del corazón)
+dia5        «Tal era la vida de expectativa de María!» → «¡Tal era la vida de expectativa de María!»  (falta el signo de apertura de la exclamación)
+dia5        «sino pensamos que» → «sino pensemos que»  (va con «no nos contentemos… sino pensemos»)
+dia6        «Más Dios lo tenía» → «Mas Dios lo tenía»  («mas», la conjunción, va sin tilde)
+dia6        «querer si no lo que» → «querer sino lo que»  («sino», la conjunción)
+dia7        «que El mismo ha formado» → «que Él mismo ha formado»  (tilde del pronombre)
+dia8        «Oh! Divino Niño de Belén!» → «¡Oh Divino Niño de Belén!»  (la exclamación estaba abierta con el signo de cerrar)
+dia8        «también el nuestro!.» → «también el nuestro!»  (punto de más tras la exclamación)
+dia8        «al vera a su Madre» → «al ver a su Madre»  (errata)
+dia9        «en los transporte de una» → «en los transportes de una»  (errata)
+dia9        «Oh, adorable Niño!» → «¡Oh, adorable Niño!»  (falta el signo de apertura de la exclamación)
+dia9        « (Todo lo demás como el día primero)» → «fuera»  (la rúbrica del cuadernillo, que da el resto sólo en el día primero: la app lo pone entero cada día)
+villancicos «Cuáles son tus sueños, / dilo alma mía, mas. / ¿Qué es lo que murmuras?» → «¿Cuáles son tus sueños?, / dilo, alma mía. / Mas, ¿qué es lo que murmuras?»  (la puntuación pegaba el «mas» a la frase de antes; y faltaba el signo de apertura de la pregunta)
+
+## Dudas: se dejan como las da el cuadernillo (3)
+todos       «En torno a él os ofrezco»: quizá «En retorno de él os ofrezco» (en retribución del beneficio); no se ha encontrado impreso
+dia8        «se les deshace a causa de su pobreza»: «deshace» no se entiende; quizá «desecha» o «desaira»
+dia8        «Estos días que tantos han pasado»: el verbo va en singular («ha sido… un día»): quizá «Este día»

@@ -1,0 +1,57 @@
+/* La Novena de Aguinaldos (novena.js). Se maqueta con las piezas de la
+   hora —.hora-sec, .sec-cab, .rotulo, .estrofa-h, .ln—, así que se lee como
+   las Horas y el Oficio Parvo: se pliega la cabecera, y el carril y la voz
+   la recorren igual. El enlace de vuelta es el del Parvo (.pv-atras). Aquí
+   va sólo lo que la novena trae y las Horas no: el estribillo de los gozos
+   y de los villancicos, los villancicos plegados y la tira de los días. */
+
+/* el día, junto al rótulo de la consideración */
+.rotulo .nv-lt { font-style: italic; font-weight: 400; }
+
+/* La rúbrica —«(Se reza tres veces el Gloria al Padre)»—, discreta como en
+   el Oficio Parvo: menor, en cursiva y un punto apagada, pegada a la
+   oración que la manda. */
+.nv-sec .nv-r { margin: -.2rem 0 .6rem; }
+.nv-sec .nv-r .ln { font-size: .82em; line-height: 1.42; text-wrap: pretty; }
+.nv-sec .nv-r .rub {
+  font-style: italic;
+  color: color-mix(in srgb, var(--rubrica) 82%, var(--tinta-suave));
+}
+
+/* La estrofa de los gozos va de un tirón, verso a verso; el estribillo, que
+   lo repiten todos, debajo, entrado y en cursiva, como la respuesta de la
+   letanía, y pegado a su estrofa. */
+.nv-sec .estrofa-h.nv-estrofa { margin-bottom: .3rem; }
+.nv-sec .estrofa-h.nv-coro {
+  margin: 0 0 1.05rem; padding-left: 1.6em; font-style: italic;
+}
+.nv-sec .estrofa-h.nv-coro .ln { color: var(--acento); }
+/* el estribillo que abre el villancico, antes de la primera estrofa */
+.nv-vill .cuerpo > .estrofa-h.nv-coro:first-child { margin-top: .2rem; }
+
+/* Los villancicos: cada uno plegado bajo su título, con el origen o el
+   autor debajo, menudo. Al abrirse, el texto entra sin sobresalto. */
+.nv-vill { margin: 0 0 .8rem; }
+.nv-vill .pliega.nv-vill-cab {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .45rem;
+  width: 100%; padding: .25rem 0;
+}
+.nv-vill .pliega.nv-vill-cab::before { align-self: center; }
+.nv-vill-t { font-weight: 600; }
+.nv-vill-a {
+  flex-basis: 100%; padding-left: .85rem;
+  font-family: var(--sans); font-size: .72rem; color: var(--tinta-suave);
+}
+.nv-vill > .cuerpo { margin: .55rem 0 1.2rem; animation: entra-vista .18s var(--curva); }
+.nv-vill > .cuerpo[hidden] { display: none; }
+
+/* la tira de los nueve días: el elegido dice «Día 4», los demás su número */
+.chips.finos.nv-dias button[data-nv-dia] { padding: .25rem .5rem; min-width: 1.9rem; }
+.chips.finos.nv-dias button[data-nv-dia].sel { padding: .25rem .7rem; }
+
+/* al pie: de dónde sale */
+.nv-pie {
+  margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--filete);
+  font-family: var(--sans); font-size: .74rem; color: var(--tinta-suave);
+  text-align: center; text-wrap: pretty;
+}

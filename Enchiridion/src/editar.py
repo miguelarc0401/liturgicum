@@ -30,6 +30,8 @@ El devocionario (en su portada aparece la caja del editor):
     devolver   una quitada vuelve
     guardar    una oración nueva, o una nueva corregida
     borrar     una nueva desaparece del todo
+    formato    una de la fuente, corregida en el cuadro con formato; o de
+               vuelta a su texto original
 
 Cada orden escribe `Enchiridion/datos/seleccion.json` y vuelve a correr la
 fase 5, que es la que lo aplica: `app/datos/devocionario.json` sale ya sin
@@ -72,8 +74,9 @@ QUITADAS = os.path.join(TRABAJO, 'devocionario_quitadas.json')
 PUBLICADO = os.path.join(APP, 'datos', 'devocionario.json')
 
 NOTA = ('Lo que el editor del devocionario ha decidido: las oraciones que '
-        'quitó, por su id, y las que agregó, con su texto. Lo escribe '
-        'Enchiridion/src/editar.py y lo aplica la fase 5.')
+        'quitó, por su id; las que agregó, con su texto, y las de la fuente '
+        'que corrigió con formato, por su id y con el texto de la lengua que '
+        'cambió. Lo escribe Enchiridion/src/editar.py y lo aplica la fase 5.')
 
 # lo que se puede elegir al agregar: los capítulos y las formas son los de
 # la fase 5, que es la que los entiende
@@ -109,14 +112,18 @@ def hoy():
 
 def lee_seleccion():
     if not os.path.exists(SELECCION):
-        return {'nota': NOTA, 'quitadas': {}, 'nuevas': []}
+        return {'nota': NOTA, 'quitadas': {}, 'nuevas': [], 'corregidas': {}}
     with io.open(SELECCION, encoding='utf-8') as fh:
         s = json.load(fh)
     return {'nota': NOTA, 'quitadas': s.get('quitadas') or {},
-            'nuevas': s.get('nuevas') or []}
+            'nuevas': s.get('nuevas') or [],
+            'corregidas': s.get('corregidas') or {}}
 
 
 def escribe_seleccion(s):
+    # sin corregidas, el fichero se queda como era antes de que las hubiera
+    if not s.get('corregidas'):
+        s = {k: v for k, v in s.items() if k != 'corregidas'}
     with io.open(SELECCION, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(s, fh, ensure_ascii=False, indent=1)
         fh.write('\n')
@@ -135,7 +142,7 @@ def estado():
             quitadas = json.load(fh).get('piezas', [])
     s = lee_seleccion()
     return {'editor': 'enchiridion', 'quitadas': quitadas,
-            'nuevas': s['nuevas'],
+            'nuevas': s['nuevas'], 'corregidas': s['corregidas'],
             'fichero': os.path.relpath(SELECCION, RAIZ).replace(os.sep, '/'),
             'erratas': len(erratas.lee()['erratas']),
             'fe': os.path.relpath(erratas.CARPETA, RAIZ).replace(os.sep, '/')
@@ -294,12 +301,61 @@ def deshacer(datos):
     return dict(r, estado=estado())
 
 
+def formato(datos):
+    """Una oración de la fuente, corregida en el cuadro con formato. Cada
+    lengua que llega con texto se guarda, y manda sobre la de la fuente; la
+    que llega con null vuelve a la de la fuente, y la que no llega se queda
+    como está. Con `original`, la oración vuelve entera a como viene."""
+    pid = str(datos.get('id') or '')
+    original = bool(datos.get('original'))
+    cambios = {}
+    for k in ('la', 'es'):
+        if k not in datos:
+            continue
+        if datos[k] is None:
+            cambios[k] = None
+            continue
+        v = _texto(datos, k, MAX_TEXTO)
+        if not v:
+            raise Fallo('El texto %s no puede quedar vacío: para que no '
+                        'salga la oración está «Quitar del libro».'
+                        % ('latino' if k == 'la' else 'castellano'))
+        cambios[k] = v
+
+    def cambia(s):
+        c = s['corregidas']
+        if original:
+            if c.pop(pid, None) is None:
+                raise Fallo('Esa oración no tenía cambios tuyos.')
+            return 'de vuelta al original: ' + pid
+        vieja = c.get(pid)
+        if vieja is None:
+            p = publicadas().get(pid)
+            if not p or p.get('nueva'):
+                raise Fallo('Esa oración no es de la fuente, o ya no está.')
+            vieja = {'tla': p.get('tla') or '', 'tes': p.get('tes') or '',
+                     'src': p.get('src') or '', 'fecha': hoy()}
+        for k, v in cambios.items():
+            if v is None:
+                vieja.pop(k, None)
+            else:
+                vieja[k] = v
+        if 'la' not in vieja and 'es' not in vieja:
+            c.pop(pid, None)
+            return 'de vuelta al original: ' + (vieja.get('tla') or pid)
+        vieja['cambio'] = hoy()
+        c[pid] = vieja
+        return 'corregida con formato: ' + (vieja.get('tla') or pid)
+    return aplica(cambia)
+
+
 ORDENES = {
     'estado': lambda datos: estado(),
     'quitar': quitar,
     'devolver': devolver,
     'guardar': guardar,
     'borrar': borrar,
+    'formato': formato,
     'buscar': buscar,
     'corregir': corregir,
     'deshacer': deshacer,

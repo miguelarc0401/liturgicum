@@ -56,6 +56,7 @@ NOMBRES = {
     'prefacios.json': 'Prefacios',
     'devocionario.json': 'Devocionario',
     'parvo.json': 'Oficio Parvo de la Virgen',
+    'novena.json': 'Novena de Aguinaldos',
     'calendario.json': 'Calendario',
     'indice.json': 'Índice',
 }

@@ -39,6 +39,9 @@ const FICHEROS = [
   // el Oficio Parvo de la Virgen, en el devocionario: lo carga index.html
   'parvo.css',
   'parvo.js',
+  // la Novena de Aguinaldos, en el devocionario: lo carga index.html
+  'novena.css',
+  'novena.js',
   'datos/indice.json',
   'datos/calendario.json',
   'datos/lecturas_clementina.json'
@@ -73,6 +76,8 @@ const DESPUES = [
   'datos/devocionario.json',
   // el Oficio Parvo: 480 kB con sus 150 páginas, que se piden al abrirlo
   'datos/parvo.json',
+  // la Novena de Aguinaldos: 22 kB, que se piden al abrirla
+  'datos/novena.json',
   // el corrector de erratas: sólo lo carga el teléfono de quien edita el
   // libro (con su llave), y ha de funcionarle también sin red
   'erratas.js',

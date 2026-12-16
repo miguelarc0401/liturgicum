@@ -4858,12 +4858,13 @@ function escuchaDevocionario() {
       enruta();
       return;
     }
-    const q = ev.target.closest('[data-quita], [data-devuelve]');
+    const q = ev.target.closest('[data-quita], [data-devuelve], [data-original]');
     if (!q || !E.editor) return;
     // el botón va dentro de la fila, que es un enlace: no se abre la oración
     ev.preventDefault();
     ev.stopPropagation();
     if (q.dataset.quita) devoQuita(q.dataset.quita, q);
+    else if (q.dataset.original) devoOriginal(q.dataset.original);
     else devoDevuelve(q.dataset.devuelve);
   });
   vista.addEventListener('keydown', (ev) => {
@@ -4947,6 +4948,24 @@ function llaveEditor() {
   } catch (_) {
     return '';
   }
+}
+
+/** El cuadro de texto con formato para agregar y corregir oraciones
+ *  (editor-texto.js): sólo lo pide la app servida por editar.py. */
+let _editorTexto = null;
+function cargaEditorTexto() {
+  if (!_editorTexto) {
+    _editorTexto = new Promise((listo) => {
+      document.head.insertAdjacentHTML('beforeend',
+        '<link rel="stylesheet" href="editor-texto.css">');
+      const s = Object.assign(document.createElement('script'),
+        { src: 'editor-texto.js' });
+      s.onload = listo;
+      s.onerror = listo;
+      document.head.appendChild(s);
+    });
+  }
+  return _editorTexto;
 }
 
 function cargaErratas() {
@@ -5071,6 +5090,47 @@ function devoNuevaDe(id) {
   return E.editor ? E.editor.nuevas.find((n) => n.id === id) : null;
 }
 
+/** Lo que el editor cambió en una de la fuente con el cuadro con formato
+ *  (seleccion.json, `corregidas`): el texto de cada lengua que cambió. */
+function devoCorregida(id) {
+  return E.editor && E.editor.corregidas ? E.editor.corregidas[id] || null
+    : null;
+}
+
+/** Guarda la corrección con formato de una de la fuente —o la quita, con
+ *  `original`— y devuelve con qué se deshace: lo que había justo antes, que
+ *  puede ser otra corrección o el texto de la fuente. */
+async function devoFormatoGuarda(id, cuerpo) {
+  const antes = devoCorregida(id);
+  const vuelta = antes ? { id: id, la: 'la' in antes ? antes.la : null,
+    es: 'es' in antes ? antes.es : null } : { id: id, original: true };
+  await devoEdita('formato', Object.assign({ id: id }, cuerpo));
+  return async () => {
+    try {
+      await devoEdita('formato', vuelta);
+    } catch (err) {
+      devoAvisa('No se ha deshecho: ' + err.message);
+      return;
+    }
+    if (location.hash.startsWith('#/oraciones')) await devoRepinta();
+    devoAvisa('Deshecho.');
+  };
+}
+
+/** «Volver al original», desde la oración abierta: la fuente otra vez, sin
+ *  lo que se cambió en el cuadro (la fe de erratas sigue puesta). */
+async function devoOriginal(id) {
+  let deshaz;
+  try {
+    deshaz = await devoFormatoGuarda(id, { original: true });
+  } catch (err) {
+    devoAvisa('No ha vuelto al original: ' + err.message);
+    return;
+  }
+  await devoRepinta();
+  devoAvisa('De vuelta al original.', 'Deshacer', deshaz);
+}
+
 /** Un aviso abajo, que se va solo, con una acción si la hay: «Deshacer». */
 let devoAvisoReloj = null;
 function devoAvisa(texto, accion, hace) {
@@ -5186,12 +5246,22 @@ function pintaQuitadas() {
   colocaPosicion();
 }
 
+/** Lo que dice debajo del cuadro del texto. */
+const DEVO_PISTA_TEXTO = 'Se escribe como en un procesador de textos, y se '
+  + 've como saldrá. La barra da negrita, cursiva y rúbrica —en rojo, y la '
+  + 'voz no la lee—, sangría (también con Tab), centrado, títulos, ℣ y ℟, '
+  + 'tablas y columnas. Un renglón vacío separa los párrafos. Al pegar de '
+  + 'Word o de una página se queda el formato que el libro sabe poner.';
+
 /** Agregar una oración, o corregir una agregada. Se escribe como se reza:
- *  un renglón vacío separa los párrafos. Basta con una lengua; con las dos,
- *  la burbuja de cada una la enseña en la suya. */
+ *  un renglón vacío separa los párrafos, y con el formato a la vista
+ *  (editor-texto.js; sin él, el mismo texto con sus marcas). Basta con una
+ *  lengua; con las dos, la burbuja de cada una la enseña en la suya. */
 function pintaNueva(id) {
   if (!E.editor) return pintaDevocionario();
   const n = id ? devoNuevaDe(id) : null;
+  const deFuente = id && !n ? E.devoDe.get(id) : null;
+  if (deFuente && !deFuente.nueva) return pintaFormato(deFuente);
   if (id && !n) {
     vista.innerHTML = '<p class="aviso">Esa oración agregada ya no está.</p>';
     return;
@@ -5203,14 +5273,19 @@ function pintaNueva(id) {
     + (sel ? ' selected' : '') + '>' + esc(rot) + '</option>';
   const formas = E.devoTodo.formas.map((x) => x.f);
   if (formas.indexOf(v.f) < 0) formas.push(v.f);
-  const campo = (k, rot, pista, largo) => '<label class="devo-form-campo">'
+  const campo = (k, rot, pista) => '<label class="devo-form-campo">'
     + '<span class="devo-form-eti">' + rot + '</span>'
-    + (largo ? '<textarea class="campo" name="' + k + '" rows="8">'
-      + esc(v[k] || '') + '</textarea>'
-      : '<input class="campo" name="' + k + '" value="' + esc(v[k] || '')
-        + '" autocomplete="off">')
+    + '<input class="campo" name="' + k + '" value="' + esc(v[k] || '')
+    + '" autocomplete="off">'
     + (pista ? '<span class="devo-form-pista">' + pista + '</span>' : '')
     + '</label>';
+  // el texto no va en un <label>: dentro lleva botones y un cuadro que se
+  // escribe, y la etiqueta se llevaría los toques al <textarea> escondido
+  const texto = (k, rot) => '<div class="devo-form-campo">'
+    + '<span class="devo-form-eti" id="devo-eti-' + k + '">' + rot + '</span>'
+    + '<textarea class="campo" name="' + k + '" rows="8" aria-labelledby='
+    + '"devo-eti-' + k + '">' + esc(v[k] || '') + '</textarea>'
+    + '<span class="devo-form-pista">' + DEVO_PISTA_TEXTO + '</span></div>';
   vista.innerHTML = devoAtras(n ? '#/oraciones/o/' + esc(n.id) : '#/oraciones',
     n ? 'La oración' : 'Devocionario')
     + '<form class="devo-form" novalidate>'
@@ -5230,14 +5305,12 @@ function pintaNueva(id) {
     + '<fieldset><legend>En latín</legend>'
     + campo('tla', 'Título latino', 'Con sus acentos, como los demás: '
       + '«Orátio ad sanctum Ioseph».')
-    + campo('la', 'Texto latino', 'Un renglón vacío separa los párrafos, y '
-      + 'lo que va _entre guiones bajos_ sale en rojo, como rúbrica.', true)
+    + texto('la', 'Texto latino')
     + campo('fla', 'De dónde sale el latín', 'Opcional: el libro o el sitio.')
     + '</fieldset>'
     + '<fieldset><legend>En castellano</legend>'
     + campo('tes', 'Título castellano', 'Vacío, se toma el primer renglón.')
-    + campo('es', 'Texto castellano', 'Un renglón vacío separa los párrafos, y '
-      + 'lo que va _entre guiones bajos_ sale en rojo, como rúbrica.', true)
+    + texto('es', 'Texto castellano')
     + campo('fes', 'De dónde sale el castellano', 'La obra, y si la hay, '
       + 'la autoridad que la aprueba.')
     + campo('url', 'Enlace', 'Opcional.')
@@ -5258,6 +5331,13 @@ function pintaNueva(id) {
   };
   el.c.addEventListener('change', secs);
   secs();
+  // el cuadro con formato encima de cada texto; el <textarea> se queda
+  // debajo, escondido y con las marcas al día, y es lo que se manda
+  cargaEditorTexto().then(() => {
+    if (!form.isConnected || !window.EditorTexto) return;
+    EditorTexto.monta(el.la, { lengua: 'la', vacio: 'El texto en latín…' });
+    EditorTexto.monta(el.es, { lengua: 'es', vacio: 'El texto en castellano…' });
+  });
   const error = form.querySelector('.devo-form-error');
   const dice = (t) => { error.textContent = t; error.hidden = !t; };
   form.addEventListener('submit', async (ev) => {
@@ -5308,6 +5388,104 @@ function pintaNueva(id) {
   colocaPosicion();
 }
 
+/** Corregir una de la fuente en el cuadro con formato. Se abre el texto que
+ *  se publica —el de la fuente, o el ya corregido, con la fe de erratas
+ *  puesta— pasado a marcas (editor-texto.js, deBloques), y sólo se manda la
+ *  lengua que cambió: la otra sigue siendo la de la fuente. El título y el
+ *  sitio de la oración no se tocan aquí: son los de la fuente. */
+function pintaFormato(p) {
+  const corr = devoCorregida(p.id);
+  modoPanel('Corregir la oración');
+  $('#subtitulo-dia').textContent = 'Editor del devocionario';
+  const texto = (k, rot, pista) => '<div class="devo-form-campo">'
+    + '<span class="devo-form-eti" id="devo-eti-' + k + '">' + rot + '</span>'
+    + '<textarea class="campo" name="' + k + '" rows="8" aria-labelledby='
+    + '"devo-eti-' + k + '" disabled></textarea>'
+    + '<span class="devo-form-pista">' + pista + '</span></div>';
+  vista.innerHTML = devoAtras('#/oraciones/o/' + esc(p.id), 'La oración')
+    + '<p class="devo-lede">«' + esc(devoTit(p)) + '» viene de la fuente. Lo '
+    + 'que cambies aquí se guarda aparte, en <code>' + esc(E.editor.fichero)
+    + '</code>, y manda sobre la fuente cada vez que se rehace el libro. '
+    + '«Volver al original» lo quita y la deja como viene.</p>'
+    + '<form class="devo-form" novalidate>'
+    + '<fieldset><legend>En latín</legend>'
+    + texto('la', 'Texto latino', DEVO_PISTA_TEXTO) + '</fieldset>'
+    + '<fieldset><legend>En castellano</legend>'
+    + texto('es', 'Texto castellano', p.es ? DEVO_PISTA_TEXTO
+      : 'La fuente no lo trae: lo que escribas aquí será su castellano, y el '
+        + 'primer renglón, su título en la lista.')
+    + '</fieldset>'
+    + '<p class="devo-form-error" hidden></p>'
+    + '<div class="devo-form-botones"><button type="submit" class="devo-chip '
+    + 'activo" disabled>Guardar los cambios</button>'
+    + (corr ? '<button type="button" class="devo-chip" data-vuelve>Volver al '
+      + 'original</button>' : '') + '</div></form>';
+  const form = vista.querySelector('.devo-form');
+  const el = form.elements;
+  const boton = form.querySelector('[type="submit"]');
+  const error = form.querySelector('.devo-form-error');
+  const dice = (t) => { error.textContent = t; error.hidden = !t; };
+  // lo que había al abrir, ya pasado por el cuadro: lo que no cambie de
+  // esto no se manda
+  const orig = {};
+  cargaEditorTexto().then(() => {
+    if (!form.isConnected) return;
+    if (!window.EditorTexto) {
+      dice('No se ha podido cargar el cuadro con formato (editor-texto.js).');
+      return;
+    }
+    el.la.value = EditorTexto.deBloques(p.b || []);
+    el.es.value = p.es ? EditorTexto.deBloques(p.es) : '';
+    for (const [k, vacio] of [['la', 'El texto en latín…'],
+      ['es', 'El texto en castellano…']]) {
+      el[k].disabled = false;
+      EditorTexto.monta(el[k], { lengua: k, vacio: vacio });
+      orig[k] = el[k].value;
+    }
+    boton.disabled = false;
+  });
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const cuerpo = {};
+    for (const k of ['la', 'es']) {
+      if (el[k].value !== orig[k]) cuerpo[k] = el[k].value;
+    }
+    if (!Object.keys(cuerpo).length) return dice('No has cambiado nada.');
+    if ('la' in cuerpo && !cuerpo.la.trim()) {
+      return dice('El texto latino no puede quedar vacío: para que no salga '
+        + 'la oración está «Quitar del libro».');
+    }
+    if ('es' in cuerpo && !cuerpo.es.trim()) {
+      return dice('El texto castellano no puede quedar vacío.');
+    }
+    dice('');
+    boton.disabled = true;
+    try {
+      const deshaz = await devoFormatoGuarda(p.id, cuerpo);
+      location.hash = '#/oraciones/o/' + p.id;
+      devoAvisa('Guardada.', 'Deshacer', deshaz);
+    } catch (err) {
+      boton.disabled = false;
+      dice(err.message);
+    }
+  });
+  const vuelve = form.querySelector('[data-vuelve]');
+  if (vuelve) {
+    vuelve.addEventListener('click', async () => {
+      vuelve.disabled = true;
+      try {
+        const deshaz = await devoFormatoGuarda(p.id, { original: true });
+        location.hash = '#/oraciones/o/' + p.id;
+        devoAvisa('De vuelta al original.', 'Deshacer', deshaz);
+      } catch (err) {
+        vuelve.disabled = false;
+        dice(err.message);
+      }
+    });
+  }
+  colocaPosicion();
+}
+
 /** El plural de cada forma, que es como se rotula una lista de ellas. */
 const DEVO_PLURAL = {
   'oración': 'oraciones', 'himno': 'himnos', 'letanía': 'letanías',
@@ -5330,12 +5508,19 @@ function devoPlural(f) { return DEVO_PLURAL[f] || f; }
  *  ciertos casos. El latín pasa por `tx()`, que es lo que apaga los acentos
  *  de quien los tiene apagados en Ajustes. */
 function devoLinea(ln, enLatin) {
-  return '<span class="ln">' + ln.map((tr) => {
-    const t = esc(enLatin ? tx(tr[1]) : tr[1]);
-    if (tr[0] === 1) return '<i class="rub">' + t + '</i>';
-    if (tr[0] === 2) return '<i>' + t + '</i>';
-    return t;
-  }).join('') + '</span>';
+  return '<span class="ln">' + ln.map((tr) =>
+    dvTr(tr[0], esc(enLatin ? tx(tr[1]) : tr[1]))).join('') + '</span>';
+}
+
+/** Una tirada con su formato. `k` es la suma de 1 rúbrica, 2 cursiva y 4
+ *  negrita: la fuente sólo trae 0, 1 y 2, y el editor del libro (su cuadro
+ *  de texto, editor-texto.js) puede juntarlas. La rúbrica va por fuera, que
+ *  es lo que la voz calla. */
+function dvTr(k, t) {
+  if (k & 2) t = '<i>' + t + '</i>';
+  if (k & 4) t = '<b>' + t + '</b>';
+  if (k & 1) t = '<i class="rub">' + t + '</i>';
+  return t;
 }
 
 /* ------------------------------------------ la oración, como en un misal
@@ -5394,12 +5579,8 @@ function dvSigla(v) {
 
 /** Las tiradas de un renglón, sin el renglón: para el título y el rótulo. */
 function dvTiradas(ln, enLatin) {
-  return ln.map((tr) => {
-    const t = esc(enLatin ? tx(tr[1]) : tr[1]);
-    if (tr[0] === 1) return '<i class="rub">' + t + '</i>';
-    if (tr[0] === 2) return '<i>' + t + '</i>';
-    return t;
-  }).join('');
+  return ln.map((tr) => dvTr(tr[0], esc(enLatin ? tx(tr[1]) : tr[1])))
+    .join('');
 }
 
 /** Un renglón, leído: su sigla, el número de su verso, si acaba en la «R.»
@@ -5439,8 +5620,7 @@ function dvLee(ln, enLatin) {
 function dvCuerpo(o, primera) {
   return o.tr.map((x, i) => {
     let t = esc(x[1]);
-    if (x[0] === 1) return '<i class="rub">' + t + '</i>';
-    if (x[0] === 2) return '<i>' + t + '</i>';
+    if (x[0]) return dvTr(x[0], t);
     t = t.replace(DV_R_DENTRO, () => ' ' + dvSigla('R'))
       .replace(DV_AST, '<span class="dv-junto">$1 <b class="rub dv-ast">*'
         + '</b></span>' + DV_CORTE);
@@ -5469,7 +5649,7 @@ function dvCuerpo(o, primera) {
 function dvVoces(bs) {
   if (bs.length < 4 || bs.some((b) => b.k !== 'p')) return null;
   const rot = bs.map((b) => (b.t.length > 1 && b.t[0].length
-    && b.t[0].every((x) => x[0] === 1)
+    && b.t[0].every((x) => x[0] & 1)
     ? b.t[0].map((x) => x[1]).join('').trim() : ''));
   if (!rot[0] || !rot[1] || rot[0] === rot[1]) return null;
   return rot.every((r, i) => r === rot[i % 2]) ? rot.slice(0, 2) : null;
@@ -5498,15 +5678,71 @@ function dvDialogo(bs, la) {
     + '</div></div>';
 }
 
+/** Un bloque de los datos, con su clase. El latín los trae como objetos
+ *  —título, epígrafe, rúbrica, párrafo— y el castellano como renglones
+ *  sueltos; lo que el editor del libro compuso con formato, en las dos
+ *  lenguas como objeto: el párrafo con la marca de cada renglón (`m`), la
+ *  tabla y las columnas (Enchiridion/src/5_app.py, «el texto con formato»). */
+function dvBloque(b) {
+  if (Array.isArray(b)) return { k: 'p', t: b };
+  if (b.tabla) return { k: 'tabla', filas: b.tabla, enc: !!b.enc };
+  if (b.cols) return { k: 'cols', cols: b.cols };
+  return { k: b.h === 1 ? 'tit' : b.h === 2 ? 'epi' : b.r ? 'rub' : 'p',
+    t: b.t, m: b.m && b.m.some(Boolean) ? b.m : null };
+}
+
 /** La oración en una lengua, compuesta. El latín trae título, epígrafe y
  *  rúbrica en bloques aparte; el castellano, párrafos y nada más. */
 function devoCompone(p, l) {
   dvMisal = E.cfg.devoFormato !== 'breviario';
   const la = l !== 'es';
-  const bs = la ? p.b.map((b) => ({ k: b.h === 1 ? 'tit' : b.h === 2 ? 'epi'
-    : b.r ? 'rub' : 'p', t: b.t }))
-    : (p.es || []).map((t) => ({ k: 'p', t: t }));
+  const bs = ((la ? p.b : p.es) || []).map(dvBloque);
   if (dvVoces(bs)) return dvDialogo(bs, la);
+  return dvPinta(bs, la, false);
+}
+
+/** Un renglón suelto, colgado de su sigla: el de la tabla y el que el
+ *  editor marcó con sangría o centrado. */
+function dvRenglon(o, clases, vs) {
+  let t = dvCuerpo(o, vs).split(DV_CORTE).join(' ');
+  if (o.finR) t += ' ' + dvSigla('R').replace('&nbsp;', '');
+  if (o.sig) t = dvSigla(o.sig) + t;
+  return '<span class="ln' + clases + (o.sig ? ' sigla' : '') + '">' + t
+    + '</span>';
+}
+
+/** La tabla que compuso el editor. Cada casilla lleva su párrafo, que es lo
+ *  que la voz lee —fila a fila, como se lee una tabla—; la de títulos va en
+ *  la cabecera. Sin capitular: no es la oración que empieza. */
+function dvTabla(b, la) {
+  const casilla = (c, tag) => {
+    const os = c.map((ln) => dvLee(ln, la));
+    return '<' + tag + '>' + (os.length ? '<p class="ordo-p dv-celda">'
+      + os.map((o) => dvRenglon(o, '', false)).join('') + '</p>' : '')
+      + '</' + tag + '>';
+  };
+  const fila = (f, tag) => '<tr>' + f.map((c) => casilla(c, tag)).join('')
+    + '</tr>';
+  const cuerpo = b.enc ? b.filas.slice(1) : b.filas;
+  return '<div class="dv-tabla-caja"><table class="dv-tabla">'
+    + (b.enc && b.filas.length ? '<thead>' + fila(b.filas[0], 'th')
+      + '</thead>' : '')
+    + '<tbody>' + cuerpo.map((f) => fila(f, 'td')).join('') + '</tbody>'
+    + '</table></div>';
+}
+
+/** Las columnas que compuso el editor: lado a lado donde caben, y en el
+ *  teléfono de pie una debajo de otra (estilos.css, .dv-cols-caja). Cada una
+ *  se compone como la oración, sin capitular. */
+function dvColumnas(b, la) {
+  return '<div class="dv-cols-caja"><div class="dv-cols dv-cols-'
+    + Math.min(b.cols.length, 3) + '">' + b.cols.map((c) => '<div class="dv-col">'
+      + dvPinta(c.map(dvBloque), la, true) + '</div>').join('')
+    + '</div></div>';
+}
+
+/** Los bloques, compuestos. `dentro` es la columna, donde no va capitular. */
+function dvPinta(bs, la, dentro) {
   // los párrafos de texto, leídos de antemano: la capitular de la palabra
   // en mayúsculas mira si el de antes y el de después abren igual
   const leidos = bs.map((b) => (b.k === 'p' ? b.t.map((ln) => dvLee(ln, la))
@@ -5519,7 +5755,7 @@ function devoCompone(p, l) {
     }
     return false;
   };
-  let empezada = false;
+  let empezada = dentro;
   // el «℣.» y su «℟.» vienen en párrafos aparte, y son una sola cosa
   // partida en dos: el «℟.» que sigue a un «℣.» va pegado a él
   let traeV = false;
@@ -5527,6 +5763,16 @@ function devoCompone(p, l) {
   bs.forEach((b, i) => {
     const eraV = traeV;
     traeV = false;
+    if (b.k === 'tabla') {
+      h.push(dvTabla(b, la));
+      empezada = true;
+      return;
+    }
+    if (b.k === 'cols') {
+      h.push(dvColumnas(b, la));
+      empezada = true;
+      return;
+    }
     if (b.k === 'tit') {
       // el título entre filetes; si trae un segundo renglón —el de la
       // estación del vía crucis—, debajo y en letra de texto
@@ -5566,6 +5812,19 @@ function devoCompone(p, l) {
     const cap = dvMisal && !os[0].sig && (primero
       || (abreVersal(i) && !vecino(i, -1) && !vecino(i, 1)));
 
+    // lo que el editor marcó —sangría, centrado— manda: se compone como lo
+    // dejó, sin adivinar la letanía ni el salmo
+    if (b.m) {
+      const lns = os.map((o, k) => {
+        const mk = b.m[k] || '';
+        return dvRenglon(o, (mk === '^' ? ' dv-centro'
+          : mk ? ' dv-s' + mk.length : '')
+          + (k === 0 && cap && mk !== '^' ? ' dv-cap' : ''), k === 0 && vs);
+      });
+      h.push('<p class="ordo-p">' + lns.join('') + '</p>');
+      return;
+    }
+
     // la letanía, como en el breviario: la respuesta debajo de su
     // invocación, pegada a ella y entrada
     if (os.length === 2 && !os[0].sig && os[1].sig === 'R') {
@@ -5593,13 +5852,8 @@ function devoCompone(p, l) {
     // lo demás, renglón a renglón, colgado de su sigla
     const solo = os.length === 1 ? os[0].sig : '';
     traeV = solo === 'V';
-    const lns = os.map((o, k) => {
-      let t = dvCuerpo(o, k === 0 && vs).split(DV_CORTE).join(' ');
-      if (o.finR) t += ' ' + dvSigla('R').replace('&nbsp;', '');
-      if (o.sig) t = dvSigla(o.sig) + t;
-      return '<span class="ln' + (k === 0 && cap ? ' dv-cap' : '')
-        + (o.sig ? ' sigla' : '') + '">' + t + '</span>';
-    });
+    const lns = os.map((o, k) => dvRenglon(o, k === 0 && cap ? ' dv-cap' : '',
+      k === 0 && vs));
     h.push('<p class="ordo-p' + (eraV && solo === 'R' ? ' dv-pegado' : '')
       + '">' + lns.join('') + '</p>');
   });
@@ -5996,6 +6250,18 @@ function pintaOracion(id) {
   if (E.editor && p.nueva && devoNuevaDe(p.id)) {
     ficha.push('<a class="devo-insignia enlace" href="#/oraciones/e/'
       + esc(p.id) + '">Corregir</a>');
+  }
+  // y si es de la fuente, corregirla en el cuadro con formato, y volverla a
+  // como viene si ya se cambió
+  if (E.editor && !p.nueva && !devoQuitada(p)) {
+    ficha.push('<a class="devo-insignia enlace" href="#/oraciones/e/'
+      + esc(p.id) + '">Corregir</a>');
+    if (devoCorregida(p.id)) {
+      ficha.push('<button type="button" class="devo-insignia devo-original" '
+        + 'data-original="' + esc(p.id) + '" title="Quitar lo que cambiaste: '
+        + 'el texto vuelve a como viene de la fuente">Volver al original'
+        + '</button>');
+    }
   }
   // La oración va en una caja de las que se rezan, la misma que la hora y
   // el formulario: con eso se dice en alta voz y se sigue con los mandos,
@@ -10471,6 +10737,7 @@ async function arranca() {
   // el libro con su llave, la app trae además el corrector de erratas
   await miraEditor();
   if (E.editor || llaveEditor()) cargaErratas();
+  if (E.editor) cargaEditorTexto();
   try {
     const [ind, cal] = await Promise.all([json('indice.json'),
       json('calendario.json')]);

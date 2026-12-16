@@ -9,6 +9,7 @@
 #      5_resolver.py) y la empaqueta                    (Missale/src/6_app.py)
 #   4. rehace la liturgia de las horas para la app  (Breviarium/src/4_app.py)
 #      y el Oficio Parvo de la Virgen, del epub     (Enchiridion/src/parvo.py)
+#      y la Novena de Aguinaldos, de su texto      (Enchiridion/src/novena.py)
 #   5. rehace los datos de la app y los firma                (15_app_data.py)
 #   6. los sube a GitHub, que republica GitHub Pages
 #   7. el telefono se entera solo: la app pregunta si hay version nueva al
@@ -81,6 +82,12 @@ if ($LASTEXITCODE -ne 0) { throw "Breviarium/src/4_app.py fallo" }
 Paso "Oficio Parvo de la Virgen"
 python Enchiridion/src/parvo.py
 if ($LASTEXITCODE -ne 0) { throw "parvo.py fallo" }
+
+# La Novena de Aguinaldos, por lo mismo: novena.json sale de
+# Enchiridion/datos/novena_aguinaldos.txt y se rehace en cada publicacion.
+Paso "Novena de Aguinaldos"
+python Enchiridion/src/novena.py
+if ($LASTEXITCODE -ne 0) { throw "novena.py fallo" }
 
 Paso "Datos de la app"
 python src/15_app_data.py
