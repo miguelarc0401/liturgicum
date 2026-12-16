@@ -2631,6 +2631,36 @@ select.elige {
 }
 .devo .dv-salmo .ln { padding-left: 2.2em; text-indent: -2.2em; }
 .devo .dv-salmo .ln.dv-mitad { text-indent: -1.1em; }
+/* El canto de dos coros (app.js, dvDialogo), como la Pedida de posada. En
+   una columna, cada estrofa con el nombre de quien la canta y la segunda
+   voz entrada. Donde caben dos —en el telefono de pie no: el renglon mas
+   largo de la posada pide 11,7em y el telefono da 20—, enfrentadas, con el
+   nombre arriba de cada una, un filete rojo debajo de los nombres y otro
+   entre las columnas, como en los cuadernillos. La medida va en em del
+   cuerpo, asi que sigue al tamano de la letra. */
+.devo .dv-dlg-caja { container-type: inline-size; }
+.devo .dv-dlg-cab { display: none; }
+.devo .dv-dlg-b { padding-left: 2.2em; }
+@container (min-width: 27em) {
+  .devo .dv-dialogo {
+    display: grid; grid-template-columns: 1fr 1fr; align-items: start;
+    background: linear-gradient(var(--rubrica), var(--rubrica))
+      center / 1px 100% no-repeat;
+  }
+  .devo .dv-dlg-cab {
+    display: block; margin-bottom: .9rem; padding: .1em .6em .5em;
+    text-align: center; line-height: 1.3;
+    border-bottom: 1px solid var(--rubrica);
+  }
+  .devo .dv-dlg-cab .rub:first-child {
+    display: block; font-size: 1.12em; font-weight: 600;
+    font-variant-caps: small-caps; letter-spacing: .06em;
+  }
+  .devo .dv-dlg-cab i { display: block; font-size: .86em; font-style: italic; }
+  .devo .dv-dlg-a { grid-column: 1; padding: 0 .9em 0 .6em; }
+  .devo .dv-dlg-b { grid-column: 2; padding: 0 .6em 0 1.1em; }
+  .devo .dv-dlg-rot { display: none; }
+}
 /* los rotulos: el titulo que la fuente pone dentro de la oracion, en tinta,
    y el rotulo de la rubrica, en rojo; los dos entre filetes */
 .devo .dv-tit {

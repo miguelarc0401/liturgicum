@@ -159,7 +159,8 @@ function pdFila(p, ctx, num, sinEstrella) {
     + (!sinEstrella && esFavorita(p.id) ? '<span class="pd-estrella" '
       + 'title="Favorita">' + ICONO.estrella + '</span>' : '')
     + '</span>'
-    + (p.tes && !es ? '<span class="pd-es">' + esc(p.tes) + '</span>' : '')
+    + (p.tes && p.tla && !es ? '<span class="pd-es">' + esc(p.tes)
+      + '</span>' : '')
     + (meta.length ? '<span class="pd-meta">' + meta.join(' · ') + '</span>'
       : '')
     + '</span>' + devoBotonEditor(p) + '</a>';

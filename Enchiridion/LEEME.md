@@ -322,6 +322,14 @@ rúbrica —sale en rojo, como la de la fuente, y la voz no la dice—. Pueden
 traer latín, castellano o las dos cosas, y la app las enseña con la burbuja
 de cada lengua.
 
+Un canto de dos coros que se turnan, como la Pedida de posada (2026-12-16),
+se escribe así: cada estrofa abre con un renglón que es todo rúbrica, el
+nombre del coro —`_Peregrinos (afuera)_`, `_Posaderos (adentro)_`—, y los
+dos nombres se turnan sin falta. La app lo reconoce por esa hechura
+(`dvVoces` en `app/app.js`) y lo pone en dos columnas enfrentadas donde
+caben, con el nombre arriba y lo de entre paréntesis debajo; en el teléfono
+de pie, en una sola, con el nombre en cada estrofa y el segundo coro entrado.
+
 No se escribe a mano. Se decide **en la propia app**, servida por
 
 ```bash

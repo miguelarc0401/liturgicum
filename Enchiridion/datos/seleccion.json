@@ -1645,12 +1645,6 @@
    "src": "Symbola/Quicumque.html#0",
    "fecha": "2026-10-29"
   },
-  "pl_74557c15a60b": {
-   "tla": "Sýmbolum Nicǽnum",
-   "tes": "Creo en un solo Dios",
-   "src": "Symbola/Nicaenum.html#0",
-   "fecha": "2026-10-29"
-  },
   "pl_2068989f10a5": {
    "tla": "Psaltérium Sancti Hierónymi",
    "tes": "",
@@ -1832,6 +1826,21 @@
    "url": "",
    "oficial": false,
    "cambio": "2026-10-30"
+  },
+  {
+   "id": "nv_0a2d84e5f07b",
+   "fecha": "2026-12-16",
+   "c": "anio",
+   "s": "Adviento",
+   "f": "himno",
+   "tla": "",
+   "la": "",
+   "fla": "",
+   "tes": "Pedida de posada",
+   "es": "_Peregrinos (afuera)_\nEn el nombre del cielo\nos pido posada,\npues no puede andar\nmi esposa amada.\n\n_Posaderos (adentro)_\nAquí no es mesón,\nsigan adelante,\nyo no debo abrir,\nno sea algún tunante.\n\n_Peregrinos (afuera)_\nNo seas inhumano,\ntennos caridad,\nque el Dios de los cielos\nte lo premiará.\n\n_Posaderos (adentro)_\nYa se pueden ir\ny no molestar,\nporque si me enfado\nlos voy a apalear.\n\n_Peregrinos (afuera)_\nVenimos rendidos\ndesde Nazaret,\nyo soy carpintero\nde nombre José.\n\n_Posaderos (adentro)_\nNo me importa el nombre,\ndéjenme dormir,\npues ya les digo\nque no hemos de abrir.\n\n_Peregrinos (afuera)_\nPosada te pide,\namado casero,\npor sólo una noche\nla Reina del Cielo.\n\n_Posaderos (adentro)_\nPues si es una reina\nquien lo solicita,\n¿cómo es que de noche\nanda tan solita?\n\n_Peregrinos (afuera)_\nMi esposa es María,\nes Reina del Cielo,\ny madre va a ser\ndel Divino Verbo.\n\n_Posaderos (adentro)_\n¿Eres tú José?\n¿Tu esposa es María?\nEntren, peregrinos,\nno los conocía.\n\n_Peregrinos (afuera)_\nDios pague, señores,\nsu gran caridad,\ny les colme el cielo\nde felicidad.\n\n_Posaderos (adentro)_\n¡Dichosa la casa\nque abriga este día\na la Virgen pura,\nla hermosa María!",
+   "fes": "Canto popular de las posadas, en México",
+   "url": "",
+   "oficial": false
   }
  ]
 }

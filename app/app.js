@@ -5456,6 +5456,48 @@ function dvCuerpo(o, primera) {
   }).join('');
 }
 
+/* El canto de dos coros que se turnan, como la Pedida de posada: los
+ * peregrinos afuera y los posaderos adentro. En el texto cada estrofa abre
+ * con un renglón que es todo rúbrica, el nombre de quien la canta, y así se
+ * lee bien en cualquier versión de la app. Aquí se reconoce por esa hechura
+ * —dos nombres, siempre turnándose— y se compone como en los cuadernillos
+ * de las posadas: dos columnas enfrentadas, con el nombre arriba de cada
+ * una. Donde no caben —en el teléfono de pie no caben—, una sola, con el
+ * nombre en cada estrofa y la segunda voz entrada, para que de un vistazo
+ * se vea cuál es de afuera y cuál de adentro (estilos.css, .dv-dlg-caja).
+ * Sin capitular: no es una oración que empieza, son dos coros. */
+function dvVoces(bs) {
+  if (bs.length < 4 || bs.some((b) => b.k !== 'p')) return null;
+  const rot = bs.map((b) => (b.t.length > 1 && b.t[0].length
+    && b.t[0].every((x) => x[0] === 1)
+    ? b.t[0].map((x) => x[1]).join('').trim() : ''));
+  if (!rot[0] || !rot[1] || rot[0] === rot[1]) return null;
+  return rot.every((r, i) => r === rot[i % 2]) ? rot.slice(0, 2) : null;
+}
+
+function dvDialogo(bs, la) {
+  const leidos = bs.map((b) => b.t.map((ln) => dvLee(ln, la)));
+  // el nombre arriba de la columna, y lo que va entre paréntesis —dónde
+  // está el coro— debajo y más chico, como en la imagen del cuadernillo
+  const cab = (i) => {
+    const r = leidos[i][0].crudo.trim().replace(/[:.]\s*$/, '');
+    const m = /^(.*?)\s*\(([^)]*)\)$/.exec(r);
+    return '<div class="dv-dlg-cab dv-dlg-' + (i ? 'b' : 'a')
+      + '"><span class="rub">' + esc(m ? m[1] : r) + '</span>'
+      + (m ? '<i class="rub">(' + esc(m[2]) + ')</i>' : '') + '</div>';
+  };
+  const h = [cab(0), cab(1)];
+  leidos.forEach((os, i) => {
+    h.push('<p class="ordo-p dv-dlg-' + (i % 2 ? 'b' : 'a') + '">'
+      + os.map((o, k) => '<span class="ln' + (k ? '' : ' dv-dlg-rot') + '">'
+        + (o.sig ? dvSigla(o.sig) : '')
+        + dvCuerpo(o, false).split(DV_CORTE).join(' ') + '</span>').join('')
+      + '</p>');
+  });
+  return '<div class="dv-dlg-caja"><div class="dv-dialogo">' + h.join('')
+    + '</div></div>';
+}
+
 /** La oración en una lengua, compuesta. El latín trae título, epígrafe y
  *  rúbrica en bloques aparte; el castellano, párrafos y nada más. */
 function devoCompone(p, l) {
@@ -5464,6 +5506,7 @@ function devoCompone(p, l) {
   const bs = la ? p.b.map((b) => ({ k: b.h === 1 ? 'tit' : b.h === 2 ? 'epi'
     : b.r ? 'rub' : 'p', t: b.t }))
     : (p.es || []).map((t) => ({ k: 'p', t: t }));
+  if (dvVoces(bs)) return dvDialogo(bs, la);
   // los párrafos de texto, leídos de antemano: la capitular de la palabra
   // en mayúsculas mira si el de antes y el de después abren igual
   const leidos = bs.map((b) => (b.k === 'p' ? b.t.map((ln) => dvLee(ln, la))
@@ -5749,7 +5792,10 @@ function devoFila(p, ctx, num, sinEstrella) {
       + 'title="Favorita">' + ICONO.estrella + '</span>' : '')
     + (p.comp && !num ? '<span class="devo-marca">Compendio</span>' : '')
     + (p.dist && !es ? '<span class="devo-dist">' + esc(p.dist) + '</span>' : '')
-    + (p.tes && !es ? '<span class="devo-es">' + esc(p.tes) + '</span>' : '')
+    // el castellano debajo del latín; la que no tiene latín ya lo lleva
+    // arriba, y repetido sería decir dos veces lo mismo
+    + (p.tes && p.tla && !es ? '<span class="devo-es">' + esc(p.tes)
+      + '</span>' : '')
     + devoSena(p) + '</span>' + devoBotonEditor(p) + '</a>';
 }
 
