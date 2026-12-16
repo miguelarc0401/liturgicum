@@ -1,0 +1,25 @@
+{
+ "id": "e_20261216_438633",
+ "fecha": "2026-12-16",
+ "creada": "2026-12-16T23:41:28",
+ "cambio": "adoptivo → putativo",
+ "cambios": [
+  {
+   "antes": "Esposo de María y padre adoptivo de Jesús. Infinitas",
+   "despues": "Esposo de María y padre putativo de Jesús. Infinitas",
+   "sitios": [
+    {
+     "f": "novena.json",
+     "r": [
+      "partes",
+      "jose",
+      "ps",
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "desde": "teléfono"
+}
