@@ -73,10 +73,10 @@ SELECCION = os.path.join(DATOS, 'seleccion.json')
 QUITADAS = os.path.join(TRABAJO, 'devocionario_quitadas.json')
 PUBLICADO = os.path.join(APP, 'datos', 'devocionario.json')
 
-NOTA = ('Lo que el editor del devocionario ha decidido: las oraciones que '
-        'quitó, por su id; las que agregó, con su texto, y las de la fuente '
-        'que corrigió con formato, por su id y con el texto de la lengua que '
-        'cambió. Lo escribe Enchiridion/src/editar.py y lo aplica la fase 5.')
+# seleccion.json y los originales de las corregidas: lo mismo que usa GitHub
+# para lo que se corrige desde el teléfono
+import seleccion  # noqa: E402
+NOTA = seleccion.NOTA
 
 # lo que se puede elegir al agregar: los capítulos y las formas son los de
 # la fase 5, que es la que los entiende
@@ -110,23 +110,8 @@ def hoy():
     return datetime.date.today().isoformat()
 
 
-def lee_seleccion():
-    if not os.path.exists(SELECCION):
-        return {'nota': NOTA, 'quitadas': {}, 'nuevas': [], 'corregidas': {}}
-    with io.open(SELECCION, encoding='utf-8') as fh:
-        s = json.load(fh)
-    return {'nota': NOTA, 'quitadas': s.get('quitadas') or {},
-            'nuevas': s.get('nuevas') or [],
-            'corregidas': s.get('corregidas') or {}}
-
-
-def escribe_seleccion(s):
-    # sin corregidas, el fichero se queda como era antes de que las hubiera
-    if not s.get('corregidas'):
-        s = {k: v for k, v in s.items() if k != 'corregidas'}
-    with io.open(SELECCION, 'w', encoding='utf-8', newline='\n') as fh:
-        json.dump(s, fh, ensure_ascii=False, indent=1)
-        fh.write('\n')
+lee_seleccion = seleccion.lee
+escribe_seleccion = seleccion.escribe
 
 
 def publicadas():
@@ -305,9 +290,17 @@ def formato(datos):
     """Una oración de la fuente, corregida en el cuadro con formato. Cada
     lengua que llega con texto se guarda, y manda sobre la de la fuente; la
     que llega con null vuelve a la de la fuente, y la que no llega se queda
-    como está. Con `original`, la oración vuelve entera a como viene."""
+    como está. Con `original`, la oración vuelve entera a como viene.
+
+    La primera vez se guarda aparte lo que se publicaba —su original—, para
+    que también el teléfono pueda volver a él (seleccion.py)."""
     pid = str(datos.get('id') or '')
+    try:
+        seleccion.lee_original(pid)
+    except seleccion.Fallo as e:
+        raise Fallo(str(e))
     original = bool(datos.get('original'))
+    sin_cambios = {}
     cambios = {}
     for k in ('la', 'es'):
         if k not in datos:
@@ -327,12 +320,15 @@ def formato(datos):
         if original:
             if c.pop(pid, None) is None:
                 raise Fallo('Esa oración no tenía cambios tuyos.')
+            sin_cambios['si'] = True
             return 'de vuelta al original: ' + pid
         vieja = c.get(pid)
         if vieja is None:
             p = publicadas().get(pid)
             if not p or p.get('nueva'):
                 raise Fallo('Esa oración no es de la fuente, o ya no está.')
+            # lo publicado ahora es su original: todavía no tiene cambios
+            seleccion.guarda_original(p)
             vieja = {'tla': p.get('tla') or '', 'tes': p.get('tes') or '',
                      'src': p.get('src') or '', 'fecha': hoy()}
         for k, v in cambios.items():
@@ -342,11 +338,16 @@ def formato(datos):
                 vieja[k] = v
         if 'la' not in vieja and 'es' not in vieja:
             c.pop(pid, None)
+            sin_cambios['si'] = True
             return 'de vuelta al original: ' + (vieja.get('tla') or pid)
         vieja['cambio'] = hoy()
         c[pid] = vieja
         return 'corregida con formato: ' + (vieja.get('tla') or pid)
-    return aplica(cambia)
+    est = aplica(cambia)
+    # el original se borra sólo si de verdad ha vuelto a él
+    if sin_cambios:
+        seleccion.borra_original(pid)
+    return est
 
 
 ORDENES = {

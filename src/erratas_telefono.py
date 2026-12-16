@@ -12,6 +12,12 @@ que los teléfonos se enteren de que hay textos nuevos. El pedido se borra;
 si no se ha podido hacer, queda en data/erratas_rechazadas/<id>.json con el
 motivo, que el teléfono enseña en su lista de erratas.
 
+El teléfono manda también el formato de las oraciones del devocionario
+(accion «formato», el cuadro con formato de app/editor-texto.js): ése no
+se busca, va por el id de la oración, y lo hace Enchiridion/src/seleccion.py,
+que cambia a la vez Enchiridion/datos/seleccion.json —para que la fase 5 lo
+vuelva a hacer igual en el ordenador— y app/datos/devocionario.json.
+
     python src/erratas_telefono.py
 
 Escribe en $GITHUB_OUTPUT `hecho=1` si ha cambiado algo que publicar.
@@ -26,6 +32,9 @@ import sys
 import erratas
 import firma
 
+sys.path.insert(0, os.path.join(erratas.RAIZ, 'Enchiridion', 'src'))
+import seleccion  # noqa: E402
+
 PENDIENTES = os.path.join(erratas.RAIZ, 'data', 'erratas_pendientes')
 RECHAZADAS = os.path.join(erratas.RAIZ, 'data', 'erratas_rechazadas')
 
@@ -36,6 +45,7 @@ def rechaza(nombre, pedido, motivo):
                  newline='\n') as fh:
         json.dump({'id': pedido.get('id'), 'accion': pedido.get('accion'),
                    'errata': pedido.get('errata'),
+                   'pieza': pedido.get('pieza'),
                    'fecha': datetime.date.today().isoformat(),
                    'motivo': motivo}, fh, ensure_ascii=False, indent=1)
         fh.write('\n')
@@ -73,6 +83,13 @@ def main():
         try:
             if pedido.get('accion') == 'deshacer':
                 erratas.deshace(pub, str(pedido.get('errata') or ''))
+            elif pedido.get('accion') == 'formato':
+                if nombre != '%s.json' % pedido.get('id'):
+                    raise erratas.Fallo('El pedido no se llama como su id.')
+                try:
+                    print('  ' + seleccion.formato(pedido, pub))
+                except seleccion.Fallo as e:
+                    raise erratas.Fallo(str(e))
             else:
                 eid = pedido.get('id')
                 if nombre != '%s.json' % eid:

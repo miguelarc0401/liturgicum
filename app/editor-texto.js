@@ -572,6 +572,142 @@
     return enTexto(componer(items(bloques), false));
   }
 
+  /* --------------------------------------------- de las marcas a los bloques
+   * Lo mismo que parrafos() de Enchiridion/src/5_app.py, paso a paso: el
+   * teléfono, que corrige sin la fase 5, compone aquí lo que GitHub va a
+   * publicar, para enseñarlo en el acto. Si las dos se separan, en el
+   * teléfono se vería otra cosa hasta que llegue lo publicado; por eso se
+   * comprueban la una contra la otra con todo el devocionario. */
+  const RX_SEPARA_PY = /^:?-{3,}:?$/;
+  const esSep = (c) => RX_SEPARA_PY.test(c);
+  // Python: all(... for c in fila if c) vale también para la fila vacía
+  const filaSep = (f) => f.filter(Boolean).every(esSep);
+
+  function tablaB(lineas) {
+    let filas = lineas.map((ln) => celdas(ln));
+    const enc = filas.length > 1 && filaSep(filas[1]);
+    if (enc) filas.splice(1, 1);
+    filas = filas.filter((f) => !filaSep(f) || !f.some(Boolean));
+    const ancho = Math.max(...filas.map((f) => f.length));
+    const d = { tabla: filas.map((f) => f.concat(Array(ancho - f.length)
+      .fill('')).map((c) => c.split(RX_BR).map((x) => x.trim())
+      .filter(Boolean).map((x) => tiradas(x)))) };
+    if (enc) d.enc = 1;
+    return d;
+  }
+
+  function parrafoB(lineas, latin) {
+    if (lineas.every((ln) => ln.startsWith('|'))) return [tablaB(lineas)];
+    const bloques = [];
+    const tanda = [];
+    const cierra = () => {
+      if (!tanda.length) return;
+      const t = tanda.map((x) => x[1]);
+      const m = tanda.map((x) => x[0]);
+      if (m.some(Boolean)) bloques.push({ t: t, m: m });
+      else if (t.every((ln) => ln.length && ln.every((x) => x[0] & 1))) {
+        bloques.push({ t: t, r: 1 });
+      } else bloques.push(latin ? { t: t } : t);
+      tanda.length = 0;
+    };
+    let seguido = false;
+    for (let ln of lineas) {
+      let marca = '';
+      const m = RX_MARCA.exec(ln);
+      if (m) {
+        marca = m[1];
+        ln = ln.slice(m[0].length);
+      }
+      if (marca === '#' || marca === '##') {
+        cierra();
+        const h = marca.length;
+        const u = bloques[bloques.length - 1];
+        if (u && !Array.isArray(u) && u.h === h && seguido) u.t.push(tiradas(ln));
+        else bloques.push({ t: [tiradas(ln)], h: h });
+        seguido = true;
+      } else {
+        tanda.push([marca, tiradas(ln)]);
+        seguido = false;
+      }
+    }
+    cierra();
+    return bloques;
+  }
+
+  function sinColumnasB(texto, latin) {
+    const out = [];
+    for (const parr of texto.split(/\n[ \t]*\n/)) {
+      const lineas = parr.split('\n').map((x) => x.trim()).filter(Boolean);
+      if (lineas.length) out.push(...parrafoB(lineas, latin));
+    }
+    return out;
+  }
+
+  const sueltaTodo = (x) => (typeof x === 'string' ? suelta(x)
+    : Array.isArray(x) ? x.map(sueltaTodo)
+      : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x)
+        .map(([k, v]) => [k, sueltaTodo(v)])) : x);
+
+  function aBloques(texto, latin) {
+    const g = guarda((texto || '').replace(/\r\n/g, '\n'));
+    const out = [];
+    let fuera = [];
+    let cols = null;
+    const hechas = () => cols.map((c) => sinColumnasB(c.join('\n'), latin));
+    for (const ln of g.split('\n')) {
+      const v = ln.trim().toLowerCase();
+      if (v === '[columnas]' && !cols) {
+        out.push(...sinColumnasB(fuera.join('\n'), latin));
+        fuera = [];
+        cols = [[]];
+      } else if (v === '[columna]' && cols) {
+        cols.push([]);
+      } else if (v === '[/columnas]' && cols) {
+        const h = hechas();
+        if (h.some((c) => c.length)) out.push({ cols: h });
+        cols = null;
+      } else if (cols) {
+        cols[cols.length - 1].push(ln);
+      } else {
+        fuera.push(ln);
+      }
+    }
+    if (cols) {
+      const h = hechas();
+      if (h.some((c) => c.length)) out.push({ cols: h });
+    }
+    out.push(...sinColumnasB(fuera.join('\n'), latin));
+    return sueltaTodo(out);
+  }
+
+  /** Los renglones de unos bloques, en el orden en que se leen. */
+  function renglonesDe(bloques) {
+    const out = [];
+    for (const b of bloques || []) {
+      if (Array.isArray(b)) out.push(...b);
+      else if (b.tabla) b.tabla.forEach((f) => f.forEach((c) => out.push(...c)));
+      else if (b.cols) b.cols.forEach((c) => out.push(...renglonesDe(c)));
+      else out.push(...b.t);
+    }
+    return out;
+  }
+
+  /** Cuántas palabras: la `pal` de la fase 5. */
+  const palabras = (bloques) => renglonesDe(bloques).reduce((n, ln) => n
+    + ln.map((x) => x[1]).join('').split(/\s+/).filter(Boolean).length, 0);
+
+  /** El rótulo castellano del primer renglón: rotulo_es() de la fase 5. */
+  function rotuloEs(bloques) {
+    for (const ln of renglonesDe(bloques)) {
+      let x = ln.map((y) => y[1]).join('').trim();
+      if (x) {
+        if (x.length > 58) x = x.slice(0, 57).trimEnd() + '…';
+        return x.replace(/[,;:]+$/, '');
+      }
+    }
+    return '';
+  }
+
   /** Lo pegado, en marcas. */
   function deHtml(html) {
     const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -1244,5 +1380,6 @@
   }
 
   window.EditorTexto = { monta: monta, aDom: aDom, aMarcas: aMarcas,
-    deBloques: deBloques, tiradas: tiradas, deHtml: deHtml, deTexto: deTexto };
+    deBloques: deBloques, aBloques: aBloques, palabras: palabras,
+    rotuloEs: rotuloEs, tiradas: tiradas, deHtml: deHtml, deTexto: deTexto };
 })();

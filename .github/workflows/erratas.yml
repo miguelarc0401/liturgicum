@@ -7,8 +7,11 @@ name: Erratas del teléfono
 # data/erratas_pendientes/. Esto lo aplica con el mismo programa que el
 # editor del ordenador (src/erratas_telefono.py → src/erratas.py): corrige
 # app/datos/, lo apunta en data/fe_de_erratas/, firma otra vez los datos y lo
-# sube. Y como lo que sube este proceso no pone en marcha los demás —GitHub
-# no lo hace con lo que sube su propia llave—, al acabar pide él mismo
+# sube. El formato de las oraciones del devocionario, igual: cambia además
+# Enchiridion/datos/seleccion.json y guarda el original de la oración en
+# Enchiridion/datos/originales/. Y como lo que sube este proceso no pone en
+# marcha los demás —GitHub no lo hace con lo que sube su propia llave—, al
+# acabar pide él mismo
 # "Publicar la app", que lo lleva a GitHub Pages y de ahí a todos los
 # teléfonos, el APK incluido.
 
@@ -49,7 +52,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python src/erratas_telefono.py
-            git add -A data app/datos
+            git add -A data app/datos Enchiridion/datos
             if git diff --cached --quiet; then
               echo "Nada que subir."
               echo "subido=0" >> "$GITHUB_OUTPUT"

@@ -757,7 +757,20 @@ def corrige_pieza(d, o, cuenta):
                 d['tes'] = rotulo_es(es)
                 d['fes'] = OrderedDict([('obra', None), ('oficial', False)])
             d['es'] = es
+    # que el editor del teléfono sepa que tiene cambios, y pueda volverla
+    # a su original (seleccion.py)
+    d['corr'] = 1
     cuenta['corregidas por el editor'] += 1
+
+
+def clave(d):
+    """La clave de búsqueda de una pieza: sus títulos, su forma, su
+    colección y su sección, en plano, con la jota y sin ella."""
+    titulos = ' '.join([d['tla'], d.get('tes') or '', d['f'],
+                        d.get('colt') or '', d.get('s') or ''])
+    con = pelado(titulos)
+    sin = pelado(titulos, jota=False)
+    return con if con == sin else con + ' ' + sin
 
 
 def main():
@@ -973,11 +986,7 @@ def main():
     # con i: quien escriba «Iesu» encuentra «Jesu», y al revés. Y lleva la
     # forma, para que quien escriba «letanía» encuentre las letanías.
     for d in piezas + quitadas:
-        titulos = ' '.join([d['tla'], d.get('tes') or '', d['f'],
-                            d.get('colt') or '', d.get('s') or ''])
-        con = pelado(titulos)
-        sin = pelado(titulos, jota=False)
-        d['k'] = con if con == sin else con + ' ' + sin
+        d['k'] = clave(d)
 
     # ------------------------------------------------- lo que ve la portada
     caps = []
