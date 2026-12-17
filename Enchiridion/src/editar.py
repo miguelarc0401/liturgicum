@@ -292,15 +292,10 @@ def formato(datos):
     que llega con null vuelve a la de la fuente, y la que no llega se queda
     como está. Con `original`, la oración vuelve entera a como viene.
 
-    La primera vez se guarda aparte lo que se publicaba —su original—, para
-    que también el teléfono pueda volver a él (seleccion.py)."""
+    El original de cada corregida, para que también el teléfono pueda
+    volver a él, lo escribe la fase 5 (Enchiridion/datos/originales/)."""
     pid = str(datos.get('id') or '')
-    try:
-        seleccion.lee_original(pid)
-    except seleccion.Fallo as e:
-        raise Fallo(str(e))
     original = bool(datos.get('original'))
-    sin_cambios = {}
     cambios = {}
     for k in ('la', 'es'):
         if k not in datos:
@@ -320,15 +315,12 @@ def formato(datos):
         if original:
             if c.pop(pid, None) is None:
                 raise Fallo('Esa oración no tenía cambios tuyos.')
-            sin_cambios['si'] = True
             return 'de vuelta al original: ' + pid
         vieja = c.get(pid)
         if vieja is None:
             p = publicadas().get(pid)
             if not p or p.get('nueva'):
                 raise Fallo('Esa oración no es de la fuente, o ya no está.')
-            # lo publicado ahora es su original: todavía no tiene cambios
-            seleccion.guarda_original(p)
             vieja = {'tla': p.get('tla') or '', 'tes': p.get('tes') or '',
                      'src': p.get('src') or '', 'fecha': hoy()}
         for k, v in cambios.items():
@@ -338,16 +330,11 @@ def formato(datos):
                 vieja[k] = v
         if 'la' not in vieja and 'es' not in vieja:
             c.pop(pid, None)
-            sin_cambios['si'] = True
             return 'de vuelta al original: ' + (vieja.get('tla') or pid)
         vieja['cambio'] = hoy()
         c[pid] = vieja
         return 'corregida con formato: ' + (vieja.get('tla') or pid)
-    est = aplica(cambia)
-    # el original se borra sólo si de verdad ha vuelto a él
-    if sin_cambios:
-        seleccion.borra_original(pid)
-    return est
+    return aplica(cambia)
 
 
 ORDENES = {

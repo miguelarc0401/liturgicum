@@ -1292,7 +1292,8 @@ def refresca_version():
                   'devo-vistas.js', 'devo-vistas.css', 'recorrido.js',
                   'recorrido.css', 'parvo.js', 'parvo.css', 'novena.js',
                   'novena.css', 'erratas.js',
-                  'erratas.css', 'manifest.webmanifest')
+                  'erratas.css', 'editor-texto.js', 'editor-texto.css',
+                  'manifest.webmanifest')
         if os.path.exists(os.path.join(raiz_app, f)))) & 0xffffffff
     with open(ruta, 'w', encoding='utf-8') as f:
         f.write('// lo escribe src/15_app_data.py (y lo refresca\n'

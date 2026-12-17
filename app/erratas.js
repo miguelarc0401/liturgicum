@@ -30,7 +30,8 @@
 (() => {
   // la llave se puede poner con la app abierta, y entonces se carga otra vez
   if (window.Erratas) return;
-  window.Erratas = { verLista: verLista };
+  window.Erratas = { verLista: verLista, formato: formato,
+    deshazFormato: deshazFormato, original: original };
 
   const ORDENADOR = !!E.editor;
   const LAPIZ = '<svg viewBox="0 0 24 24" aria-hidden="true">'
@@ -588,9 +589,13 @@
         });
       }
       if (x.deshaz && x.deshaz.estado === 'por enviar') {
+        // el de un formato es otro formato: cada lengua como estaba
         await sube('data/erratas_pendientes/' + x.deshaz.id + '.json',
-          { id: x.deshaz.id, accion: 'deshacer', errata: x.id,
-            creado: x.deshaz.creado },
+          x.tipo === 'formato'
+            ? Object.assign({ id: x.deshaz.id, accion: 'formato',
+              creado: x.deshaz.creado, pieza: x.pieza }, x.vuelta)
+            : { id: x.deshaz.id, accion: 'deshacer', errata: x.id,
+              creado: x.deshaz.creado },
           'Deshago desde el teléfono: ' + x.cambio);
         cambiaApuntada(id, (y) => { y.deshaz.estado = 'enviada'; });
       }
@@ -615,6 +620,7 @@
   /** Cómo va en GitHub: si ya está apuntada en la fe de erratas, si la
    *  rechazó (y por qué), si ya se deshizo. */
   async function alDia(x) {
+    if (x.tipo === 'formato') return alDiaFormato(x);
     if (x.estado === 'enviada') {
       if (await lee('data/fe_de_erratas/' + x.id + '.json')) {
         cambiaApuntada(x.id, (y) => { y.estado = 'aplicada'; });
@@ -643,6 +649,36 @@
     }
   }
 
+  /** Un formato no deja nada en la fe de erratas: está hecho cuando su
+   *  pedido ya no espera en GitHub y no lo rechazó. Primero se mira si
+   *  espera, que el pedido sale y el rechazo entra en la misma vez. */
+  async function alDiaFormato(x) {
+    const hecho = async (id) => {
+      if (await lee('data/erratas_pendientes/' + id + '.json')) return null;
+      const no = await lee('data/erratas_rechazadas/' + id + '.json');
+      return no ? { no: no.motivo || '' } : { si: true };
+    };
+    if (x.estado === 'enviada') {
+      const h = await hecho(x.id);
+      if (h) {
+        cambiaApuntada(x.id, (y) => {
+          y.estado = h.si ? 'aplicada' : 'rechazada';
+          y.motivo = h.si ? '' : h.no;
+        });
+      }
+    } else if (x.estado === 'deshaciendo' && x.deshaz
+        && x.deshaz.estado === 'enviada') {
+      const h = await hecho(x.deshaz.id);
+      if (h) {
+        cambiaApuntada(x.id, (y) => {
+          y.estado = h.si ? 'deshecha' : 'aplicada';
+          y.motivo = h.si ? '' : 'No se pudo deshacer: ' + h.no;
+          if (!h.si) delete y.deshaz;
+        });
+      }
+    }
+  }
+
   const ESTADO = {
     'por enviar': 'sin enviar todavía: sale en cuanto haya conexión',
     enviada: 'en GitHub, aplicándose',
@@ -652,13 +688,17 @@
     deshecha: 'deshecha'
   };
 
-  function filaTelefono(x) {
+  function filaTelefono(x, ultimos) {
     const [de, a] = x.cambio.split(' → ');
-    const accion = x.estado === 'aplicada' ? ['deshacer', 'Deshacer']
+    // de los formatos de una oración, sólo el último se deshace: deshacer
+    // uno de antes se llevaría también lo cambiado después
+    const accion = x.estado === 'aplicada'
+        && (x.tipo !== 'formato' || ultimos.has(x.id)) ? ['deshacer', 'Deshacer']
       : x.estado === 'por enviar' ? ['manda', 'Enviar']
         : (x.estado === 'rechazada' || x.estado === 'deshecha')
           ? ['olvida', 'Quitar'] : null;
-    return '<li><p class="errata-cambio">' + flecha(de, a || '') + '</p>'
+    return '<li><p class="errata-cambio">' + (x.tipo === 'formato'
+      ? esc(x.cambio) : flecha(de, a || '')) + '</p>'
       + '<span class="errata-meta">' + esc(x.fecha) + ' · '
       + '<span class="errata-estado estado-' + x.estado.replace(' ', '-') + '">'
       + ESTADO[x.estado] + '</span>'
@@ -671,9 +711,19 @@
 
   function pintaListaTelefono(fondo, nota) {
     const xs = apuntadas();
+    // el último formato vivo de cada oración (la lista va de nuevo a viejo)
+    const ultimos = new Set();
+    const vistas = new Set();
+    for (const x of xs) {
+      if (x.tipo !== 'formato' || vistas.has(x.pieza)
+          || x.estado === 'rechazada' || x.estado === 'deshecha') continue;
+      vistas.add(x.pieza);
+      ultimos.add(x.id);
+    }
     fondo.querySelector('.errata-cuerpo').innerHTML = (nota
       ? '<p class="errata-pista">' + nota + '</p>' : '')
-      + (xs.length ? '<ul class="errata-lista">' + xs.map(filaTelefono).join('')
+      + (xs.length ? '<ul class="errata-lista">'
+        + xs.map((x) => filaTelefono(x, ultimos)).join('')
         + '</ul>' : '<p class="errata-n">Todavía no has corregido ninguna '
         + 'desde este teléfono.</p>');
   }
@@ -714,6 +764,48 @@
     }
     if (document.body.contains(fondo)) pintaListaTelefono(fondo, nota);
     cuenta();
+  }
+
+  /* ------------------------------------- el formato, desde el teléfono
+   * El cuadro con formato del devocionario (app.js, pintaFormato) manda
+   * aquí lo que se cambió: un pedido como los de las erratas, con accion
+   * «formato» y el id de la oración, que GitHub aplica con
+   * Enchiridion/src/seleccion.py. Va en la misma lista, con lo que hace
+   * falta para deshacerlo (`vuelta`): cada lengua que cambió, como estaba. */
+  async function formato(p, cuerpo, vuelta) {
+    const id = nuevoId();
+    const pedido = Object.assign({ id: id, accion: 'formato',
+      creado: new Date().toISOString(), pieza: p.id }, cuerpo);
+    const item = { id: id, tipo: 'formato', pieza: p.id,
+      cambio: (cuerpo.original ? 'Al original: ' : 'Formato: ')
+        + devoTit(p, p.tla ? 'la' : 'es'),
+      fecha: hoyISO(), estado: 'por enviar', pedido: pedido, vuelta: vuelta };
+    guardaApuntadas([item].concat(apuntadas()));
+    cuenta();
+    const salio = await manda(id);
+    const y = apuntadas().find((z) => z.id === id);
+    return { id: id, salio: salio, motivo: y ? y.motivo || '' : '' };
+  }
+
+  /** El «Deshacer» del aviso: si no había salido del teléfono, se olvida;
+   *  si no, otro pedido con cada lengua como estaba. */
+  async function deshazFormato(id) {
+    const x = apuntadas().find((y) => y.id === id);
+    if (!x) return 'aqui';
+    if (x.estado === 'por enviar') {
+      guardaApuntadas(apuntadas().filter((y) => y.id !== id));
+      cuenta();
+      return 'aqui';
+    }
+    await pideDeshacer(id);
+    return 'github';
+  }
+
+  /** Lo que se publicaba de una oración antes de que el editor la cambiara
+   *  (Enchiridion/datos/originales/), o null si no está. */
+  function original(pid) {
+    return lee('Enchiridion/datos/originales/' + encodeURIComponent(pid)
+      + '.json');
   }
 
   /* ------------------------------------------- buscar en el teléfono

@@ -743,13 +743,20 @@ def corrige_pieza(d, o, cuenta):
     """Una oración de la fuente con el texto que el editor le dio en el
     cuadro con formato: cada lengua que trae manda sobre la de la fuente, y
     la que no trae se queda como venía. El castellano que la fuente no tenía
-    entra con el primer renglón por rótulo, como el de una agregada."""
+    entra con el primer renglón por rótulo, como el de una agregada.
+
+    La pieza lleva `corr`, qué lenguas cambió el editor (1 el latín, 2 el
+    castellano): el teléfono, que no tiene seleccion.json, lo necesita para
+    ofrecer «Volver al original» y para deshacer cada lengua a como estaba
+    (seleccion.py, app.js)."""
+    corr = 0
     if isinstance(o.get('la'), str):
         la = parrafos(o['la'], latin=True)
         if la:
             d['b'] = la
             d['pal'] = sum(len(''.join(x[1] for x in ln).split())
                            for ln in renglones(la))
+            corr |= 1
     if isinstance(o.get('es'), str):
         es = parrafos(o['es'])
         if es:
@@ -757,13 +764,81 @@ def corrige_pieza(d, o, cuenta):
                 d['tes'] = rotulo_es(es)
                 d['fes'] = OrderedDict([('obra', None), ('oficial', False)])
             d['es'] = es
-    # que el editor del teléfono sepa que tiene cambios, y pueda volverla
-    # a su original (seleccion.py)
-    d['corr'] = 1
+            corr |= 2
+    if corr:
+        d['corr'] = corr
     cuenta['corregidas por el editor'] += 1
 
 
-def clave(d):
+# El original de cada corregida: lo que se publicaría sin la corrección, en
+# un fichero por oración. GitHub no tiene la fuente, y con esto puede volver
+# una oración a como viene cuando se pide desde el teléfono (seleccion.py).
+# Lo escribe la fase 5 cada vez, de la fuente, y borra el de la que ya no
+# está corregida; GitHub, la primera vez que corrige una.
+ORIGINALES = os.path.join(DATOS, 'originales')
+
+
+def original_de(d):
+    o = OrderedDict([('id', d['id']), ('tla', d.get('tla') or ''),
+                     ('b', d.get('b') or []), ('pal', d.get('pal') or 0)])
+    for k in ('es', 'tes', 'fes'):
+        if k in d:
+            o[k] = d[k]
+    return o
+
+
+def escribe_original(o):
+    """Escribe el original si ha cambiado; dice si lo ha escrito."""
+    texto = json.dumps(o, ensure_ascii=False, separators=(',', ':')) + '\n'
+    ruta = os.path.join(ORIGINALES, o['id'] + '.json')
+    if os.path.exists(ruta):
+        with io.open(ruta, encoding='utf-8') as fh:
+            if fh.read() == texto:
+                return False
+    os.makedirs(ORIGINALES, exist_ok=True)
+    with io.open(ruta, 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(texto)
+    return True
+
+
+def escribe_originales(originales, cuenta):
+    for o in originales:
+        if escribe_original(o):
+            cuenta['originales escritos'] += 1
+    if not os.path.isdir(ORIGINALES):
+        return
+    quedan = {o['id'] + '.json' for o in originales}
+    for f in os.listdir(ORIGINALES):
+        if f.endswith('.json') and f not in quedan:
+            os.remove(os.path.join(ORIGINALES, f))
+            cuenta['originales borrados'] += 1
+    if not os.listdir(ORIGINALES):
+        os.rmdir(ORIGINALES)
+
+
+# El orden de las claves de una pieza en devocionario.json. Lo pone la fase
+# 5 al final, y GitHub al corregir desde el teléfono (seleccion.py): así lo
+# uno y lo otro salen iguales byte a byte, y rehacer en el ordenador lo que
+# ya hizo GitHub no cambia la firma de los datos.
+ORDEN_CLAVES = ['id', 'src', 'c', 's', 'f', 'tla', 'b', 'pal', 'nueva', 'fla',
+                'col', 'colt', 'colq', 'coli', 'hora', 'dia', 'tpo', 'hsrc',
+                'comp', 'orto', 'anio', 'tes', 'es', 'fes', 'paso', 'corr',
+                'dist', 'k']
+
+
+def ordena(d):
+    """La pieza con sus claves en ORDEN_CLAVES; la que no está en la lista,
+    antes de `k`, en el orden en que venía."""
+    fin = ORDEN_CLAVES.index('k')
+    vistas = list(d.items())
+    vistas.sort(key=lambda kv: ORDEN_CLAVES.index(kv[0])
+                if kv[0] in ORDEN_CLAVES else fin - 0.5)
+    d.clear()
+    d.update(vistas)
+    return d
+
+
+def clave_de_busqueda(d):
     """La clave de búsqueda de una pieza: sus títulos, su forma, su
     colección y su sección, en plano, con la jota y sin ella."""
     titulos = ' '.join([d['tla'], d.get('tes') or '', d['f'],
@@ -887,12 +962,15 @@ def main():
     # las de la fuente que corrigió con formato, antes que nada: la fe de
     # erratas se pone al final, sobre lo que de verdad se publica
     porid = {d['id']: d for d in piezas}
+    originales = []
     for pid, o in sel['corregidas'].items():
         if pid in porid:
+            originales.append(original_de(porid[pid]))
             corrige_pieza(porid[pid], o, cuenta)
         else:
             print('  corregida que ya no está en el volcado: %s (%s)'
                   % (pid, o.get('tla') or o.get('tes') or ''))
+    escribe_originales(originales, cuenta)
     orden_cap = [c[0] for c in CAPITULOS]
     for n in sel['nuevas']:
         if n.get('c') not in orden_cap:
@@ -986,7 +1064,8 @@ def main():
     # con i: quien escriba «Iesu» encuentra «Jesu», y al revés. Y lleva la
     # forma, para que quien escriba «letanía» encuentre las letanías.
     for d in piezas + quitadas:
-        d['k'] = clave(d)
+        d['k'] = clave_de_busqueda(d)
+        ordena(d)
 
     # ------------------------------------------------- lo que ve la portada
     caps = []

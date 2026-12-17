@@ -78,10 +78,13 @@ const DESPUES = [
   'datos/parvo.json',
   // la Novena de Aguinaldos: 22 kB, que se piden al abrirla
   'datos/novena.json',
-  // el corrector de erratas: sólo lo carga el teléfono de quien edita el
-  // libro (con su llave), y ha de funcionarle también sin red
+  // el corrector de erratas y el cuadro con formato del devocionario: sólo
+  // los carga el teléfono de quien edita el libro (con su llave), y han de
+  // funcionarle también sin red
   'erratas.js',
   'erratas.css',
+  'editor-texto.js',
+  'editor-texto.css',
   // el motor de la voz de Piper; lo que él trae de fuera —el modelo, el
   // wasm— lo guarda él en su propia caché, que ésta no toca
   'piper.js',

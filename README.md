@@ -162,6 +162,27 @@ encuentra, la fase lo dice con un AVISO.
   ejecución de Windows). Antes de rehacer nada trae de GitHub lo corregido
   desde el teléfono, de modo que lo uno y lo otro no se pisan nunca.
 
+#### El formato de las oraciones, también desde el teléfono
+
+En el devocionario, con la llave puesta, la ficha de cada oración lleva
+**Corregir**: abre su texto en el mismo cuadro con formato que el editor del
+ordenador (negrita, cursiva, rúbrica, sangría, títulos, tablas, columnas).
+Lo guardado se ve al momento en el teléfono y va a GitHub como las erratas;
+allí `Enchiridion/src/seleccion.py` lo apunta en
+`Enchiridion/datos/seleccion.json` y rehace la oración en
+`app/datos/devocionario.json`, igual byte a byte que la fase 5. En las
+agregadas sólo se cambia el texto; el título y el sitio, en el ordenador.
+**Volver al original** deja una de la fuente como viene: su texto original
+lo guarda la fase 5 en `Enchiridion/datos/originales/`, que es de donde lo
+saca GitHub. La pastilla «Erratas» las lista con las demás.
+
+Como `seleccion.json` lo cambian entonces los dos, `publicar.ps1` aparta lo
+que el ordenador cambió sin subir, trae lo de GitHub, junta las dos cosas
+entrada por entrada (si los dos tocaron la misma, gana la del ordenador, y
+lo avisa) y rehace el devocionario con la fase 5. Si el pull falla, lo
+apartado queda en `.git/seleccion_apartada.json` y se junta solo la próxima
+vez.
+
 #### La llave del teléfono
 
 Es un «token» de GitHub que sólo deja escribir en este repositorio. Se hace

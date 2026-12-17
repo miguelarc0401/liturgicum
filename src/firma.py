@@ -26,7 +26,8 @@ CODIGO_APP = ['index.html', 'app.js', 'piper.js', 'estilos.css',
               'devo-vistas.js', 'devo-vistas.css', 'recorrido.js',
               'recorrido.css', 'parvo.js', 'parvo.css', 'novena.js',
               'novena.css', 'erratas.js',
-              'erratas.css', 'manifest.webmanifest',
+              'erratas.css', 'editor-texto.js', 'editor-texto.css',
+              'manifest.webmanifest',
               'icono.svg', 'icono-32.png', 'icono-180.png', 'icono-192.png',
               'icono-512.png', 'icono-maskable-512.png']
 

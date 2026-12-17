@@ -19,8 +19,12 @@
  * selección viaja por el texto en dos caracteres privados (INI y FIN), y al
  * repintar se pone donde quedaron.
  *
- * Sólo lo carga la app servida por Enchiridion/src/editar.py (app.js,
- * cargaEditorTexto): la publicada ni lo pide, y por eso no va en sw.js. */
+ * Sólo lo carga la app servida por Enchiridion/src/editar.py, o la del
+ * teléfono que tiene puesta la llave de GitHub (app.js, cargaEditorTexto):
+ * a los demás ni se les pide. Va en sw.js, que al teléfono le ha de
+ * funcionar sin red, y en las firmas del código (src/firma.py y las fases
+ * que publican). En el teléfono, además, aBloques compone lo escrito como
+ * lo hará la fase 5, para que se vea en el acto. */
 (function () {
   'use strict';
 

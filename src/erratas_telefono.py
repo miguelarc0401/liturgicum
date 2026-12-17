@@ -90,6 +90,9 @@ def main():
                     print('  ' + seleccion.formato(pedido, pub))
                 except seleccion.Fallo as e:
                     raise erratas.Fallo(str(e))
+                except Exception as e:  # que uno raro no atasque la cola
+                    raise erratas.Fallo('No se pudo aplicar (%s: %s).'
+                                        % (type(e).__name__, e))
             else:
                 eid = pedido.get('id')
                 if nombre != '%s.json' % eid:

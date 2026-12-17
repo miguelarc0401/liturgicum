@@ -98,7 +98,8 @@ CODIGO_APP = ['index.html', 'app.js', 'piper.js', 'estilos.css',
               'devo-vistas.js', 'devo-vistas.css', 'recorrido.js',
               'recorrido.css', 'parvo.js', 'parvo.css', 'novena.js',
               'novena.css', 'erratas.js',
-              'erratas.css', 'manifest.webmanifest']
+              'erratas.css', 'editor-texto.js', 'editor-texto.css',
+              'manifest.webmanifest']
 QA = os.path.join(DATOS, 'app_qa.txt')
 
 RANURAS = ['entrada', 'colecta', 'ofrendas', 'comunion', 'poscomunion',

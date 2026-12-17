@@ -2,7 +2,8 @@
 # (Con doble clic: publicar.bat, que lo corre sin pedirle nada a la politica
 # de ejecucion de Windows.)
 #
-#   0. trae de GitHub lo corregido desde el telefono (erratas.yml)
+#   0. trae de GitHub lo corregido desde el telefono (erratas.yml), y rehace
+#      el devocionario con lo de aqui y lo de alli  (Enchiridion/src/5_app.py)
 #   1. rehace el calendario con el santoral y la precedencia (18_santoral.py)
 #   2. rehace el indice de la app con ese calendario          (15_app_data.py)
 #   3. vuelve a atribuir la misa al calendario (Missale/src/4_piezas.py y
@@ -44,15 +45,34 @@ function Paso($texto) { Write-Host "`n== $texto" -ForegroundColor Cyan }
 # erratas de aqui no tendria lo del telefono, los datos rehechos lo
 # borrarian, y el push de abajo chocaria. Lo que app/datos/ tenga aqui sin
 # subir se tira antes, porque lo rehacen los pasos de abajo con todas las
-# erratas puestas; menos el devocionario, que no se rehace aqui (lo rehace
-# Enchiridion/src/5_app.py, desde el editor).
+# erratas puestas.
+#
+# El devocionario tambien se corrige desde el telefono (el formato de una
+# oracion), y GitHub cambia entonces Enchiridion/datos/seleccion.json y
+# app/datos/devocionario.json, que el editor de aqui tambien cambia sin
+# subir. Si este ordenador tiene la fuente para rehacerlo, lo de aqui en
+# seleccion.json se aparta, el pull trae lo de GitHub, se juntan entrada por
+# entrada y la fase 5 rehace el devocionario con todo (Enchiridion/src/
+# seleccion.py). Sin la fuente, el devocionario se queda como esta.
 if (Test-Path ".git") {
     Paso "Lo corregido desde el telefono"
-    $derivados = @(git ls-files app/datos | Where-Object { $_ -ne "app/datos/devocionario.json" })
+    $rehaceDevo = (python Enchiridion/src/seleccion.py hay-fuente) -eq "si"
+    if ($rehaceDevo) {
+        python Enchiridion/src/seleccion.py aparta
+        if ($LASTEXITCODE -ne 0) { throw "seleccion.py aparta fallo" }
+    }
+    $derivados = @(git ls-files app/datos | Where-Object { $rehaceDevo -or $_ -ne "app/datos/devocionario.json" })
     if ($derivados.Count -gt 0) { git checkout -- $derivados }
     git pull --no-rebase --no-edit
     if ($LASTEXITCODE -ne 0) {
-        throw "git pull fallo: hay algo aqui sin subir que choca con lo que ya esta en GitHub. Mira 'git status'."
+        throw "git pull fallo: hay algo aqui sin subir que choca con lo que ya esta en GitHub. Mira 'git status'. (Lo cambiado aqui en seleccion.json esta a salvo en .git/seleccion_apartada.json, y se junta solo la proxima vez.)"
+    }
+    if ($rehaceDevo) {
+        python Enchiridion/src/seleccion.py junta
+        if ($LASTEXITCODE -ne 0) { throw "seleccion.py junta fallo" }
+        Paso "Devocionario, con lo corregido aqui y en el telefono"
+        python Enchiridion/src/5_app.py
+        if ($LASTEXITCODE -ne 0) { throw "Enchiridion/src/5_app.py fallo" }
     }
 }
 

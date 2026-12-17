@@ -4859,7 +4859,7 @@ function escuchaDevocionario() {
       return;
     }
     const q = ev.target.closest('[data-quita], [data-devuelve], [data-original]');
-    if (!q || !E.editor) return;
+    if (!q || !(E.editor || (q.dataset.original && llaveEditor()))) return;
     // el botón va dentro de la fila, que es un enlace: no se abre la oración
     ev.preventDefault();
     ev.stopPropagation();
@@ -4951,7 +4951,8 @@ function llaveEditor() {
 }
 
 /** El cuadro de texto con formato para agregar y corregir oraciones
- *  (editor-texto.js): sólo lo pide la app servida por editar.py. */
+ *  (editor-texto.js): sólo lo pide la app servida por editar.py, o la del
+ *  teléfono que tiene la llave. */
 let _editorTexto = null;
 function cargaEditorTexto() {
   if (!_editorTexto) {
@@ -4998,7 +4999,9 @@ function editorAjustes() {
         + 'palabra y toca «Corregir». Lo corregido va a GitHub, que lo aplica '
         + 'y vuelve a publicar la app: lo ven todos en un par de minutos. Cómo '
         + 'va cada una lo dice «Ver las corregidas», o la pastilla «Erratas» '
-        + 'que sale abajo a la izquierda mientras hay algo seleccionado.</p>'
+        + 'que sale abajo a la izquierda mientras hay algo seleccionado. Y en '
+        + 'el devocionario, «Corregir» en la ficha de cada oración abre su '
+        + 'texto con formato: cursiva, negrita, sangría, tablas…</p>'
         + '<div class="aj-restablece"><button type="button" class="restablece" '
         + 'data-editor="lista">Ver las corregidas</button>'
         + '<button type="button" class="restablece" '
@@ -5063,6 +5066,7 @@ async function alTocarEditor(ev) {
     return;
   }
   cargaErratas();
+  cargaEditorTexto();
   rehaceAjustes();
   devoAvisa('Llave guardada: ya puedes corregir desde este teléfono.');
 }
@@ -5120,15 +5124,134 @@ async function devoFormatoGuarda(id, cuerpo) {
 /** «Volver al original», desde la oración abierta: la fuente otra vez, sin
  *  lo que se cambió en el cuadro (la fe de erratas sigue puesta). */
 async function devoOriginal(id) {
-  let deshaz;
+  let r;
   try {
-    deshaz = await devoFormatoGuarda(id, { original: true });
+    r = E.editor ? { deshaz: await devoFormatoGuarda(id, { original: true }),
+      aviso: 'De vuelta al original.' }
+      : await devoFormatoTelefono(E.devoDe.get(id), { original: true });
   } catch (err) {
     devoAvisa('No ha vuelto al original: ' + err.message);
     return;
   }
   await devoRepinta();
-  devoAvisa('De vuelta al original.', 'Deshacer', deshaz);
+  devoAvisa(r.aviso, 'Deshacer', r.deshaz);
+}
+
+/* El cuadro con formato, desde el teléfono (sin editar.py). Lo cambiado se
+ * ve aquí en el acto: se compone con EditorTexto.aBloques, que es lo mismo
+ * que hará la fase 5. Y va a GitHub como un pedido, igual que las erratas
+ * (erratas.js, Erratas.formato): allí lo aplica Enchiridion/src/seleccion.py
+ * y la app se vuelve a publicar. Para deshacerlo, el pedido lleva consigo
+ * cada lengua como estaba: su texto, si ya era del editor; null, si era el
+ * de la fuente. Las piezas de la fuente que el editor cambió llevan `corr`
+ * (1 el latín, 2 el castellano). */
+const DEVO_CAMPOS = ['b', 'pal', 'es', 'tes', 'fes', 'corr'];
+
+function devoFotoDe(p) {
+  const f = {};
+  for (const k of DEVO_CAMPOS) if (k in p) f[k] = p[k];
+  return f;
+}
+
+function devoPonFoto(p, f) {
+  for (const k of DEVO_CAMPOS) {
+    if (k in f) p[k] = f[k];
+    else delete p[k];
+  }
+  devoAplica();
+}
+
+/** Lo que el cuadro manda, puesto ya en la pieza cargada: como corrige_pieza
+ *  y pieza_nueva de la fase 5, salvo el rótulo de una agregada, que sabe
+ *  GitHub. */
+function devoComponAqui(p, cuerpo) {
+  const X = window.EditorTexto;
+  if (typeof cuerpo.la === 'string') {
+    p.b = X.aBloques(cuerpo.la, true);
+    if (!p.nueva) p.corr = (p.corr || 0) | 1;
+  }
+  if (typeof cuerpo.es === 'string') {
+    const es = X.aBloques(cuerpo.es, false);
+    if (!p.es) {
+      p.tes = p.nueva && p.tes ? p.tes : X.rotuloEs(es);
+      if (!p.nueva || !p.fes) p.fes = { obra: null, oficial: false };
+    }
+    p.es = es;
+    if (!p.nueva) p.corr = (p.corr || 0) | 2;
+  }
+  p.pal = X.palabras(p.b && p.b.length ? p.b : p.es || []);
+  devoAplica();
+}
+
+/** Guarda desde el teléfono —el texto de las lenguas que cambiaron, o
+ *  `original`— y dice qué avisar y con qué se deshace. `antes`, lo que el
+ *  cuadro tenía al abrirse. */
+async function devoFormatoTelefono(p, cuerpo, antes) {
+  if (!p) throw new Error('esa oración ya no está.');
+  await cargaEditorTexto();
+  const X = window.EditorTexto;
+  const Er = window.Erratas;
+  if (!X || !X.aBloques || !Er || !Er.formato) {
+    throw new Error('el corrector no se ha cargado; prueba otra vez en un '
+      + 'momento.');
+  }
+  const foto = devoFotoDe(p);
+  const vuelta = {};
+  if (cuerpo.original) {
+    if (p.corr & 1) vuelta.la = X.deBloques(p.b || []);
+    if (p.corr & 2) vuelta.es = X.deBloques(p.es || []);
+  } else {
+    for (const k of Object.keys(cuerpo)) {
+      const era = p.nueva || (p.corr & (k === 'la' ? 1 : 2));
+      vuelta[k] = era && antes && antes[k] ? antes[k] : null;
+    }
+  }
+  // el original no lo tiene el teléfono: está en GitHub, y si no se puede
+  // leer ahora, aquí se verá al publicarse
+  let aqui = true;
+  if (cuerpo.original) {
+    let o = null;
+    try {
+      o = await Er.original(p.id);
+    } catch (_) { /* sin conexión */ }
+    if (o && o.b) {
+      p.b = o.b;
+      p.pal = o.pal || 0;
+      for (const k of ['es', 'tes', 'fes']) {
+        if (k in o) p[k] = o[k];
+        else delete p[k];
+      }
+      delete p.corr;
+      devoAplica();
+    } else {
+      aqui = false;
+    }
+  } else {
+    devoComponAqui(p, cuerpo);
+  }
+  const r = await Er.formato(p, cuerpo, vuelta);
+  const sale = r.motivo ? ', pero no ha salido: ' + r.motivo
+    : r.salio ? '; GitHub lo publica en un par de minutos.'
+      : '; se manda en cuanto haya conexión.';
+  const aviso = cuerpo.original
+    ? (aqui ? 'De vuelta al original' + sale
+      : r.salio ? 'GitHub la vuelve al original; aquí se verá al publicarse.'
+        : 'Vuelve al original en cuanto haya conexión.')
+    : 'Guardada en este teléfono' + sale;
+  const deshaz = async () => {
+    devoPonFoto(p, foto);
+    let d;
+    try {
+      d = await Er.deshazFormato(r.id);
+    } catch (err) {
+      devoAvisa('No se ha deshecho: ' + err.message);
+      return;
+    }
+    if (location.hash.startsWith('#/oraciones')) await devoRepinta();
+    devoAvisa(d === 'aqui' ? 'Deshecho: no había salido del teléfono.'
+      : 'Deshecho aquí; GitHub lo deshace en un par de minutos.');
+  };
+  return { aviso: aviso, deshaz: deshaz };
 }
 
 /** Un aviso abajo, que se va solo, con una acción si la hay: «Deshacer». */
@@ -5258,7 +5381,12 @@ const DEVO_PISTA_TEXTO = 'Se escribe como en un procesador de textos, y se '
  *  (editor-texto.js; sin él, el mismo texto con sus marcas). Basta con una
  *  lengua; con las dos, la burbuja de cada una la enseña en la suya. */
 function pintaNueva(id) {
-  if (!E.editor) return pintaDevocionario();
+  if (!E.editor) {
+    // en el teléfono con la llave, sólo el texto, con su formato: el título
+    // y el sitio de una agregada se cambian en el ordenador
+    const p = id && llaveEditor() ? E.devoDe.get(id) : null;
+    return p ? pintaFormato(p) : pintaDevocionario();
+  }
   const n = id ? devoNuevaDe(id) : null;
   const deFuente = id && !n ? E.devoDe.get(id) : null;
   if (deFuente && !deFuente.nueva) return pintaFormato(deFuente);
@@ -5394,7 +5522,9 @@ function pintaNueva(id) {
  *  lengua que cambió: la otra sigue siendo la de la fuente. El título y el
  *  sitio de la oración no se tocan aquí: son los de la fuente. */
 function pintaFormato(p) {
-  const corr = devoCorregida(p.id);
+  // en el teléfono, sin editar.py: lo guardado va a GitHub
+  const tel = !E.editor;
+  const corr = tel ? !p.nueva && p.corr : devoCorregida(p.id);
   modoPanel('Corregir la oración');
   $('#subtitulo-dia').textContent = 'Editor del devocionario';
   const texto = (k, rot, pista) => '<div class="devo-form-campo">'
@@ -5402,18 +5532,27 @@ function pintaFormato(p) {
     + '<textarea class="campo" name="' + k + '" rows="8" aria-labelledby='
     + '"devo-eti-' + k + '" disabled></textarea>'
     + '<span class="devo-form-pista">' + pista + '</span></div>';
+  const lede = tel
+    ? '«' + esc(devoTit(p)) + '» ' + (p.nueva ? 'es de las agregadas: aquí '
+      + 'cambias su texto; el título y el sitio, desde el ordenador.'
+      : 'viene de la fuente.') + ' Lo que guardes se ve aquí en el acto y va '
+      + 'a GitHub, que lo aplica y vuelve a publicar la app: lo ven todos en '
+      + 'un par de minutos.' + (p.nueva ? '' : ' «Volver al original» lo '
+      + 'quita y la deja como viene.')
+    : '«' + esc(devoTit(p)) + '» viene de la fuente. Lo que cambies aquí se '
+      + 'guarda aparte, en <code>' + esc(E.editor.fichero) + '</code>, y '
+      + 'manda sobre la fuente cada vez que se rehace el libro. «Volver al '
+      + 'original» lo quita y la deja como viene.';
   vista.innerHTML = devoAtras('#/oraciones/o/' + esc(p.id), 'La oración')
-    + '<p class="devo-lede">«' + esc(devoTit(p)) + '» viene de la fuente. Lo '
-    + 'que cambies aquí se guarda aparte, en <code>' + esc(E.editor.fichero)
-    + '</code>, y manda sobre la fuente cada vez que se rehace el libro. '
-    + '«Volver al original» lo quita y la deja como viene.</p>'
+    + '<p class="devo-lede">' + lede + '</p>'
     + '<form class="devo-form" novalidate>'
     + '<fieldset><legend>En latín</legend>'
     + texto('la', 'Texto latino', DEVO_PISTA_TEXTO) + '</fieldset>'
     + '<fieldset><legend>En castellano</legend>'
     + texto('es', 'Texto castellano', p.es ? DEVO_PISTA_TEXTO
-      : 'La fuente no lo trae: lo que escribas aquí será su castellano, y el '
-        + 'primer renglón, su título en la lista.')
+      : (p.nueva ? 'No lo tiene' : 'La fuente no lo trae') + ': lo que '
+        + 'escribas aquí será su castellano, y el primer renglón, su título en '
+        + 'la lista.')
     + '</fieldset>'
     + '<p class="devo-form-error" hidden></p>'
     + '<div class="devo-form-botones"><button type="submit" class="devo-chip '
@@ -5452,8 +5591,8 @@ function pintaFormato(p) {
     }
     if (!Object.keys(cuerpo).length) return dice('No has cambiado nada.');
     if ('la' in cuerpo && !cuerpo.la.trim()) {
-      return dice('El texto latino no puede quedar vacío: para que no salga '
-        + 'la oración está «Quitar del libro».');
+      return dice('El texto latino no puede quedar vacío' + (tel ? '.'
+        : ': para que no salga la oración está «Quitar del libro».'));
     }
     if ('es' in cuerpo && !cuerpo.es.trim()) {
       return dice('El texto castellano no puede quedar vacío.');
@@ -5461,9 +5600,15 @@ function pintaFormato(p) {
     dice('');
     boton.disabled = true;
     try {
-      const deshaz = await devoFormatoGuarda(p.id, cuerpo);
+      const r = tel ? await devoFormatoTelefono(p, cuerpo, orig)
+        : { deshaz: await devoFormatoGuarda(p.id, cuerpo), aviso: 'Guardada.' };
+      // que se vea en la lengua en que se escribió, si en la puesta no está
+      // (en el ordenador la pieza es otra: el libro se ha vuelto a cargar)
+      if (!devoTiene(E.devoDe.get(p.id) || p, E.devoLengua)) {
+        ponLengua(E.devoLengua === 'es' ? 'la' : 'es');
+      }
       location.hash = '#/oraciones/o/' + p.id;
-      devoAvisa('Guardada.', 'Deshacer', deshaz);
+      devoAvisa(r.aviso, 'Deshacer', r.deshaz);
     } catch (err) {
       boton.disabled = false;
       dice(err.message);
@@ -5474,9 +5619,11 @@ function pintaFormato(p) {
     vuelve.addEventListener('click', async () => {
       vuelve.disabled = true;
       try {
-        const deshaz = await devoFormatoGuarda(p.id, { original: true });
+        const r = tel ? await devoFormatoTelefono(p, { original: true })
+          : { deshaz: await devoFormatoGuarda(p.id, { original: true }),
+            aviso: 'De vuelta al original.' };
         location.hash = '#/oraciones/o/' + p.id;
-        devoAvisa('De vuelta al original.', 'Deshacer', deshaz);
+        devoAvisa(r.aviso, 'Deshacer', r.deshaz);
       } catch (err) {
         vuelve.disabled = false;
         dice(err.message);
@@ -6252,11 +6399,12 @@ function pintaOracion(id) {
       + esc(p.id) + '">Corregir</a>');
   }
   // y si es de la fuente, corregirla en el cuadro con formato, y volverla a
-  // como viene si ya se cambió
-  if (E.editor && !p.nueva && !devoQuitada(p)) {
+  // como viene si ya se cambió; en el teléfono con la llave, también, y
+  // también las agregadas, aunque allí sólo su texto
+  if ((E.editor && !p.nueva && !devoQuitada(p)) || (!E.editor && llaveEditor())) {
     ficha.push('<a class="devo-insignia enlace" href="#/oraciones/e/'
       + esc(p.id) + '">Corregir</a>');
-    if (devoCorregida(p.id)) {
+    if (!p.nueva && (E.editor ? devoCorregida(p.id) : p.corr)) {
       ficha.push('<button type="button" class="devo-insignia devo-original" '
         + 'data-original="' + esc(p.id) + '" title="Quitar lo que cambiaste: '
         + 'el texto vuelve a como viene de la fuente">Volver al original'
@@ -10736,8 +10884,10 @@ async function arranca() {
   // servida por Enchiridion/src/editar.py, o en el teléfono de quien edita
   // el libro con su llave, la app trae además el corrector de erratas
   await miraEditor();
-  if (E.editor || llaveEditor()) cargaErratas();
-  if (E.editor) cargaEditorTexto();
+  if (E.editor || llaveEditor()) {
+    cargaErratas();
+    cargaEditorTexto();
+  }
   try {
     const [ind, cal] = await Promise.all([json('indice.json'),
       json('calendario.json')]);
