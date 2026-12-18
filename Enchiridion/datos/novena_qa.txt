@@ -3,7 +3,7 @@
 fuente: Enchiridion/datos/novena_aguinaldos.txt
 partes: 5 fijas, 9 días, 4 villancicos
 párrafos: 94
-novena.json: 22520 bytes
+novena.json: 22549 bytes
 
 ## Reparaciones (35)
 virgen      «(Para todos los días)» → «fuera»  (el rótulo del cuadernillo: en la app todas las de cada día lo son)
