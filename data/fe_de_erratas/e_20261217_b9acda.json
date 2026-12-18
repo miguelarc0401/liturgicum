@@ -1,0 +1,25 @@
+{
+ "id": "e_20261217_b9acda",
+ "fecha": "2026-12-18",
+ "creada": "2026-12-18T00:55:52",
+ "cambio": "gracia... de la cual necesitamos tanto → gracia de la cual necesitamos tanto (se hace la petición personal)",
+ "cambios": [
+  {
+   "antes": "y de tu infancia, la gracia... de la cual necesitamos tanto.",
+   "despues": "y de tu infancia, la gracia de la cual necesitamos tanto (se hace la petición personal).",
+   "sitios": [
+    {
+     "f": "novena.json",
+     "r": [
+      "partes",
+      "nino",
+      "ps",
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "desde": "teléfono"
+}
