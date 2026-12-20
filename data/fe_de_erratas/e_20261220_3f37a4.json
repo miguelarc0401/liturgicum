@@ -1,0 +1,25 @@
+{
+ "id": "e_20261220_3f37a4",
+ "fecha": "2026-12-20",
+ "creada": "2026-12-20T13:05:17",
+ "cambio": "hijo → Hijo",
+ "cambios": [
+  {
+   "antes": "virtudes de vuestro hijo humanado; suplicándoos",
+   "despues": "virtudes de vuestro Hijo humanado; suplicándoos",
+   "sitios": [
+    {
+     "f": "novena.json",
+     "r": [
+      "partes",
+      "todos",
+      "ps",
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "desde": "teléfono"
+}
