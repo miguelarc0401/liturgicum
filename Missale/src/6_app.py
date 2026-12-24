@@ -97,7 +97,8 @@ APP = os.path.join(RAIZ, 'app', 'datos')
 CODIGO_APP = ['index.html', 'app.js', 'piper.js', 'estilos.css',
               'devo-vistas.js', 'devo-vistas.css', 'recorrido.js',
               'recorrido.css', 'parvo.js', 'parvo.css', 'novena.js',
-              'novena.css', 'catena.js', 'catena.css', 'erratas.js',
+              'novena.css', 'catena.js', 'catena.css', 'kyriale.js',
+              'kyriale.css', 'exsurge/exsurge.min.js', 'erratas.js',
               'erratas.css', 'editor-texto.js', 'editor-texto.css',
               'manifest.webmanifest']
 QA = os.path.join(DATOS, 'app_qa.txt')

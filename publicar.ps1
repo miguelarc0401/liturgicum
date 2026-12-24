@@ -12,6 +12,7 @@
 #      y el Oficio Parvo de la Virgen, del epub     (Enchiridion/src/parvo.py)
 #      y la Novena de Aguinaldos, de su texto      (Enchiridion/src/novena.py)
 #      y la Catena Aurea, de sus paginas bajadas  (Catena/src/2_extraer.py)
+#      y el Kyriale, de las suyas                 (Kyriale/src/2_extraer.py)
 #   5. rehace los datos de la app y los firma                (15_app_data.py)
 #   6. los sube a GitHub, que republica GitHub Pages
 #   7. el telefono se entera solo: la app pregunta si hay version nueva al
@@ -118,6 +119,15 @@ if (Test-Path "cache/catena/mz.htm") {
     Paso "Catena Aurea"
     python Catena/src/2_extraer.py
     if ($LASTEXITCODE -ne 0) { throw "Catena/src/2_extraer.py fallo" }
+}
+
+# El Kyriale, lo mismo: sale de las paginas y las partituras de Verbum Gloriae
+# y del paquete de GregoBase que baja Kyriale/src/1_bajar.py a cache/kyriale/,
+# y sin ellos se queda como esta.
+if ((Test-Path "cache/kyriale/_repertorio.html") -and (Test-Path "cache/kyriale/_gregobase_ky.zip")) {
+    Paso "Kyriale"
+    python Kyriale/src/2_extraer.py
+    if ($LASTEXITCODE -ne 0) { throw "Kyriale/src/2_extraer.py fallo" }
 }
 
 Paso "Datos de la app"

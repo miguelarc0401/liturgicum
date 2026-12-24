@@ -1,0 +1,40 @@
+Kyriale: 164 cantos, 340 partituras
+
+  19  Misas
+   6  Credos
+   2  Aspersión del agua bendita
+   2  De difuntos
+   8  En acción de gracias
+   2  En honor de Cristo Rey
+   3  En honor de la Ascensión de N. S. J. C.
+   2  En honor de la Preciosísima Sangre de N. S. J. C.
+   5  En honor de la Santísima Trinidad
+  34  En honor de la Santísima Virgen María
+   7  En honor de los Santos
+   3  En honor de San José
+   7  En honor del Sagrado Corazón de Jesús
+   4  En honor del Santísimo Nombre de Jesús
+  29  En honor del Santísimo Sacramento
+   9  Salmos y cánticos
+  18  Tiempo de Adviento
+   9  Tiempo de Cuaresma
+   7  Tiempo de Navidad
+  14  Tiempo de Pascua
+   4  Tiempo de Pasión
+   4  Tiempo de Pentecostés
+   3  Tiempo de Septuagésima
+
+Avisos (13)
+  - jesu-decus-angelicum: GABC mal cerrado: «<c>J</c><sc>e<sc>» → «<c>J</c><sc>e</sc>»
+  - memorare-2: GABC mal cerrado: «</sc>rá</sc>» → «<sc>rá</sc>»
+  - o-emmanuel-et-magnificat: GABC mal cerrado: «<c><i>Ant.</i></c> O</c>» → «<c><i>Ant.</i></c> O»
+  - concordi-laetitia: GABC mal cerrado: «<c>C</c><sc>on<sc>» → «<c>C</c><sc>on</sc>»
+  - vexilla-regis-prodeunt: GABC mal cerrado: «<sc>xíl<sc>» → «<sc>xíl</sc>»
+  - anima-christi-ii: GABC mal cerrado: «<sc>ma<sc>» → «<sc>ma</sc>»
+  - litaniae-lauretanae: GABC mal cerrado: «<c>O» → «<c>O</c>»
+  - litaniae-lauretanae: GABC mal cerrado: «</c><sc>ré</sc>» → «<sc>ré</sc>»
+  - litaniae-sacratissimi-cordis-jesu: GABC mal cerrado: «<b>tér<b>» → «<b>tér</b>»
+  - regina-caeli-solemne: GABC mal cerrado: «<c>R</c></sc>e</sc>» → «<c>R</c><sc>e</sc>»
+  - alma-redemptoris-mater-solemne: GABC mal cerrado: «<c>A</c></sc>l</sc>» → «<c>A</c><sc>l</sc>»
+  - miserere-mei-deus: GABC mal cerrado: «<i>i» → «<i>i</i>»
+  - miserere-mei-deus: GABC mal cerrado: «<b>mun<b>» → «<b>mun</b>»

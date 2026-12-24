@@ -62,6 +62,7 @@ NOMBRES = {
     'catena_mc.json': 'Catena Aurea, san Marcos',
     'catena_lc.json': 'Catena Aurea, san Lucas',
     'catena_jn.json': 'Catena Aurea, san Juan',
+    'kyriale.json': 'Kyriale',
     'calendario.json': 'Calendario',
     'indice.json': 'Índice',
 }
@@ -420,13 +421,13 @@ class Hallazgo:
 
 
 _SIN_MARCA = str.maketrans({'{': None, '}': None, '[': None, ']': None,
-                            '‹': None, '›': None, '+': '✠'})
+                            '‹': None, '›': None, '_': None, '+': '✠'})
 
 
 def _como_se_ve(t):
     """Lo de alrededor, como lo enseña la página: el Oficio Parvo trae en
-    los datos su marca —«{V.}», «[A]», «‹…›», la cruz en «+»— y la página la
-    pinta sin signos y con «✠». Se pasa igual a los dos lados, así que lo que
+    los datos su marca —«{V.}», «[A]», «‹…›», la cruz en «+»—, el Kyriale la
+    suya —«_2._», «[tu]o»— y la página las pinta sin signos y con «✠». Se pasa igual a los dos lados, así que lo que
     ya casaba sigue casando. Igual que comoSeVe() de app/erratas.js."""
     return t.translate(_SIN_MARCA)
 

@@ -45,6 +45,9 @@ const FICHEROS = [
   // la Catena Aurea: lo carga index.html
   'catena.css',
   'catena.js',
+  // el Kyriale: lo carga index.html
+  'kyriale.css',
+  'kyriale.js',
   'datos/indice.json',
   'datos/calendario.json',
   'datos/lecturas_clementina.json'
@@ -88,6 +91,10 @@ const DESPUES = [
   'datos/catena_mc.json',
   'datos/catena_lc.json',
   'datos/catena_jn.json',
+  // el Kyriale: 620 kB de cantos, que se piden al entrar, y lo que dibuja
+  // las partituras, 310 kB, al abrir el primero
+  'datos/kyriale.json',
+  'exsurge/exsurge.min.js',
   // el corrector de erratas y el cuadro con formato del devocionario: sólo
   // los carga el teléfono de quien edita el libro (con su llave), y han de
   // funcionarle también sin red

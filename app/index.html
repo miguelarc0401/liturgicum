@@ -23,6 +23,8 @@
 <link rel="stylesheet" href="novena.css">
 <!-- la Catena Aurea, el comentario de los Padres a los evangelios -->
 <link rel="stylesheet" href="catena.css">
+<!-- el Kyriale: el canto gregoriano, con su partitura -->
+<link rel="stylesheet" href="kyriale.css">
 </head>
 <body data-tema="auto">
 
@@ -88,6 +90,10 @@
   <button data-ir="catena" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="8" width="8.4" height="8" rx="4"/><rect x="12.8" y="8" width="8.4" height="8" rx="4"/><path d="M7.8 12h8.4"/></svg>Catena
   </button>
+  <!-- y éste, mientras se anda por el Kyriale -->
+  <button data-ir="kyriale" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h18M3 16.5h18"/><path d="M7.2 14.7h4v3.6h-4zM11.2 9.2h4v3.6h-4z"/><path d="M11.2 11v5.5"/></svg>Kyriale
+  </button>
 </nav>
 
 <!-- lo que pide al teléfono dentro del APK; en Chrome no hace nada -->
@@ -103,8 +109,10 @@
 <!-- la Novena de Aguinaldos, en el devocionario; después del Parvo,
      porque envuelve también lo que él envolvió -->
 <script src="novena.js"></script>
-<!-- la Catena Aurea, un apartado propio; la última, porque envuelve
-     también lo que envolvieron las de arriba -->
+<!-- la Catena Aurea, un apartado propio; detrás de las de arriba, porque
+     envuelve también lo que ellas envolvieron -->
 <script src="catena.js"></script>
+<!-- el Kyriale, otro apartado; el último, por lo mismo -->
+<script src="kyriale.js"></script>
 </body>
 </html>

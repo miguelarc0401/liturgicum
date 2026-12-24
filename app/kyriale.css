@@ -1,0 +1,86 @@
+/* El Kyriale (kyriale.js). Las listas, el buscador y el paso de un canto a
+   otro son los del devocionario (.devo-h, .devo-entrada, .devo-busca,
+   .devo-pasa), la vuelta es la del Oficio Parvo (.pv-atras) y los textos van
+   con las piezas de la hora (.hora-sec, .estrofa-h, .ln). Aquí va lo que el
+   canto trae de suyo: la partitura y su sitio. */
+
+/* ------------------------------------------------- la lista de cantos
+   El título y, donde iría la página, el modo en romanos y en rojo, que es
+   como lo llevan los libros de canto; debajo, qué es. */
+.ky-entrada {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: .12rem .8rem; align-items: baseline;
+  padding: .8rem .15rem .85rem; text-decoration: none; color: inherit;
+  border-bottom: 1px solid var(--filete);
+  transition: background-color var(--medio) var(--curva);
+}
+.ky-entrada:active { background: var(--filete); }
+.ky-entrada-t { font-size: 1.06rem; line-height: 1.3; text-wrap: pretty; }
+.ky-entrada-m { font-size: .9rem; letter-spacing: .04em; color: var(--rubrica); }
+.ky-entrada-p {
+  grid-column: 1 / -1; font-family: var(--sans); font-size: .74rem;
+  line-height: 1.45; color: var(--tinta-suave);
+}
+
+/* ------------------------------------------------- la partitura
+   Las líneas del tetragrama van más flojas que las notas, como en la
+   imprenta: así se lee la melodía y no la pauta. El ancho lo da la caja, y
+   el SVG se dibuja ya a su medida. */
+.ky-partitura {
+  --ky-linea: color-mix(in srgb, currentColor 55%, transparent);
+  margin: .3rem 0 1.1rem; font-size: calc(var(--cuerpo) * .95);
+  -webkit-user-select: none; user-select: none;
+}
+/* no es un icono: el trazo y la medida de los iconos, fuera */
+.ky-partitura svg {
+  display: block; width: 100%; height: auto; overflow: visible;
+  fill: currentColor; stroke: none; stroke-width: 0;
+}
+
+/* los versos que se cantan con la melodía de arriba */
+.ky-versos { margin: 0 0 1.3rem; }
+.ky-versos i { font-style: italic; }
+
+/* ------------------------------------------------- una misa */
+.ky-saltos { margin: 0 0 .4rem; }
+.ky-canto { scroll-margin-top: calc(var(--alto-cab-min, 3.5rem) + 1.2rem); }
+.ky-canto + .ky-canto { margin-top: 2.4rem; }
+.ky-h { margin: 1.1rem 0 .9rem; }
+
+/* ------------------------------------------------- los textos */
+.ky-textos {
+  margin: 1.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--filete);
+}
+.ky-col + .ky-col { margin-top: 1.4rem; }
+.ky-rot {
+  margin: 0 0 .6rem; font-family: var(--sans); font-size: .68rem;
+  font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--acento);
+}
+.ky-rot small { font-size: 1em; font-weight: 400; letter-spacing: .02em;
+  text-transform: none; color: var(--tinta-suave); }
+@media (min-width: 40rem) {
+  .ky-dos {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 2rem;
+  }
+  .ky-col + .ky-col { margin-top: 0; }
+}
+
+/* ------------------------------------------------- para qué, y de dónde */
+.ky-datos {
+  margin: 1.2rem 0 0; font-family: var(--sans); font-size: .78rem;
+  line-height: 1.55; color: var(--tinta-suave); text-wrap: pretty;
+}
+.ky-datos p { margin: 0 0 .45rem; }
+.ky-datos b { font-weight: 600; color: var(--acento); }
+.ky-oir { margin: 1.6rem 0 0; text-align: center; font-family: var(--sans);
+  font-size: .82rem; }
+.ky-oir a { display: inline-block; padding: .7rem .8rem; color: var(--acento);
+  text-underline-offset: .2em; }
+.ky-pie {
+  margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--filete);
+  font-family: var(--sans); font-size: .74rem; color: var(--tinta-suave);
+  text-align: center; text-wrap: pretty;
+}
+.ky-pie a { color: inherit; }

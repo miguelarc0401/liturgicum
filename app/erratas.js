@@ -834,6 +834,7 @@
       'novena.json': E.novenaDatos,
       'catena_mt.json': cat.mt, 'catena_mc.json': cat.mc,
       'catena_lc.json': cat.lc, 'catena_jn.json': cat.jn,
+      'kyriale.json': E.kyriale,
       'indice.json': E.indice,
       'calendario.json': E.cal }[f] || lect(E.lecturas) || lect(E.lecturasEs);
   }
@@ -847,7 +848,8 @@
     for (const f of ['horas.json', 'horas_dias.json', 'misa.json',
       'misal_latino.json', 'prefacios.json', 'ordinario.json',
       'devocionario.json', 'parvo.json', 'novena.json', 'catena_mt.json',
-      'catena_mc.json', 'catena_lc.json', 'catena_jn.json', 'indice.json',
+      'catena_mc.json', 'catena_lc.json', 'catena_jn.json', 'kyriale.json',
+      'indice.json',
       'calendario.json']) {
       const o = cargado(f);
       if (o) xs.push([f, o]);
@@ -905,10 +907,11 @@
   }
 
   /** Lo de alrededor, como lo enseña la página: el Oficio Parvo trae en los
-   *  datos su marca —«{V.}», «[A]», «‹…›», la cruz en «+»— y la página la
-   *  pinta sin signos y con «✠». Se pasa igual a los dos lados, así que lo
-   *  que ya casaba sigue casando. Igual que _como_se_ve() de erratas.py. */
-  const comoSeVe = (t) => t.replace(/[{}[\]‹›]/g, '').replace(/\+/g, '✠');
+   *  datos su marca —«{V.}», «[A]», «‹…›», la cruz en «+»—, el Kyriale la
+   *  suya —«_2._», «[tu]o»— y la página las pinta sin signos y con «✠». Se
+   *  pasa igual a los dos lados, así que lo que ya casaba sigue casando.
+   *  Igual que _como_se_ve() de erratas.py. */
+  const comoSeVe = (t) => t.replace(/[{}[\]‹›_]/g, '').replace(/\+/g, '✠');
 
   function casaDelante(dato, pagina) {
     dato = comoSeVe(dato.slice(dato.lastIndexOf('\n') + 1));
@@ -962,6 +965,7 @@
     'catena_mc.json': 'Catena Aurea, san Marcos',
     'catena_lc.json': 'Catena Aurea, san Lucas',
     'catena_jn.json': 'Catena Aurea, san Juan',
+    'kyriale.json': 'Kyriale',
     'calendario.json': 'Calendario', 'indice.json': 'Índice' };
 
   function donde(h) {

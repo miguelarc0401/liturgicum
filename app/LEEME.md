@@ -194,6 +194,19 @@ corrige un versículo en el corpus, se regenera y la app lo trae.
   salen y qué les falta, en [`Catena/LEEME.md`](../Catena/LEEME.md).
   Y en la Misa, junto a cada Evangelio, «Catena Aurea» sube los comentarios de
   ese pasaje en una hoja, sin perder el renglón por el que se iba.
+* **El Kyriale**, también en Inicio: 164 cantos gregorianos con su partitura.
+  Se entra por lo de estos días —el tiempo, la antífona de la Virgen que
+  toca, las de la O del 17 al 23 de diciembre—, por el Ordinario de la Misa
+  —las dieciocho misas, cada una con los días para los que es, la de
+  difuntos, los seis credos y la aspersión—, por el tiempo, por lo que se
+  canta o buscándolo. La partitura no es una
+  foto: viene en GABC y la dibuja la app al ancho de la pantalla y al cuerpo
+  de letra puesto, así que girando el teléfono se reparte de nuevo en
+  renglones, las dos aes agrandan notas y letra, y sobre papel oscuro va en
+  claro. Debajo, el castellano y el latín, y deslizando el dedo se pasa al
+  canto siguiente. No hay grabaciones: donde la hay, un enlace lleva a
+  la de Verbum Gloriae, y es lo único que pide red. De dónde sale todo, en
+  [`Kyriale/LEEME.md`](../Kyriale/LEEME.md).
 * **Las erratas, corregidas donde se leen.** Cualquier texto se corrige en
   la página: se selecciona, sale «Corregir» al lado, y se escribe como
   debe quedar. La pastilla «Erratas», con las ya corregidas, sale también
@@ -643,6 +656,9 @@ estilos.css             la hoja de estilo (colores litúrgicos, temas)
 app.js                  toda la app: rutas, calendario, maquetación, buscador
 recorrido.js, .css      el recorrido de la primera vez, encima de app.js
 catena.js, .css         la Catena Aurea, encima de app.js
+kyriale.js, .css        el Kyriale, encima de app.js
+exsurge/                lo que dibuja la notación cuadrada: exsurge, de otros
+                        y con licencia MIT; se carga al abrir un canto
 sw.js                   el service worker: lo que la hace funcionar sin conexión
 manifest.webmanifest    nombre, iconos y modo pantalla completa
 icono-*.png             los saca src/19_iconos.py de src/icono-fuente.webp
@@ -661,6 +677,8 @@ datos/devocionario.json el devocionario latino, con su castellano y la
 datos/catena.json       la Catena Aurea: qué pasajes hay y cómo empiezan
 datos/catena_*.json     sus textos, un fichero por evangelio (los cinco los
                         hace Catena/src/2_extraer.py)
+datos/kyriale.json      los cantos: partitura en GABC, latín y castellano
+                        (Kyriale/src/2_extraer.py)
 ```
 
 Los cuatro ficheros de la misa son 3,8 MB y no se guardan *al instalar* la

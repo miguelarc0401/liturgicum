@@ -52,7 +52,7 @@ const rcInstalada = () => enElApk()
  *   si      el paso sólo sale si esto da verdadero
  *   empieza lo que se apunta en `memo` al entrar */
 const CAPITULOS = [
-  { id: 'libros', t: 'Los cuatro libros', p: 'La portada y la barra de abajo',
+  { id: 'libros', t: 'Los cinco libros', p: 'La portada y la barra de abajo',
     pasos: [
       { ir: '#/menu', el: '.portada-elige .tarjeta[href^="#/d/"]',
         t: 'La misa de hoy',
@@ -73,6 +73,12 @@ const CAPITULOS = [
           + 'evangelios, reunido por santo Tomás. Arriba tienes siempre el '
           + 'evangelio de hoy; y en la misa se abre tocando «Catena Aurea», '
           + 'junto al Evangelio.' },
+      { el: '.portada-elige .tarjeta[href="#/kyriale"]',
+        t: 'El Kyriale',
+        x: 'El canto gregoriano con su partitura: las dieciocho misas, '
+          + 'los credos, himnos, antífonas y letanías. Arriba, lo de estos '
+          + 'días. Girando el teléfono salen los renglones más largos, y las '
+          + 'dos aes de arriba agrandan también las notas.' },
       { el: '#barra', t: 'La barra de abajo',
         x: 'Desde cualquier página, a cualquiera de los libros. Si tocas el '
           + 'de la página en que ya estás, te sube al principio.' }
@@ -221,8 +227,8 @@ const CAPITULOS = [
           + 'después habla sin red.' },
       { t: 'Sin cobertura',
         x: 'La app guarda en el teléfono lo que necesita la primera vez que '
-          + 'tiene red: la misa, las horas, el devocionario y la Catena '
-          + 'Aurea. Déjala abierta un rato con wifi el primer día, y después '
+          + 'tiene red: la misa, las horas, el devocionario, la Catena '
+          + 'Aurea y el Kyriale. Déjala abierta un rato con wifi el primer día, y después '
           + 'reza donde sea.' },
       { si: () => !rcInstalada(), t: 'Con su icono',
         x: 'Para tenerla en la pantalla de inicio como cualquier otra app: en '
@@ -349,9 +355,9 @@ function rcAbreIndice(como) {
     + '<p class="rc-intro">' + (o.fin
       ? 'Lo que falta lo irás encontrando rezando. Si se te olvida un gesto, '
         + 'aquí abajo están todos.'
-      : 'La app lleva dentro cuatro libros —la misa, la Liturgia de las '
-        + 'Horas, el devocionario y la Catena Aurea— y se reza sin cobertura. En unos minutos te '
-        + 'enseño dónde está cada cosa y los gestos que no se ven: ésos no te '
+      : 'La app lleva dentro cinco libros —la misa, la Liturgia de las '
+        + 'Horas, el devocionario, la Catena Aurea y el Kyriale— y se reza '
+        + 'sin cobertura. En unos minutos te enseño dónde está cada cosa y los gestos que no se ven: ésos no te '
         + 'los cuento, te los pido.') + '</p>'
     + '<ol class="rc-caps">' + caps + '</ol>'
     + (o.fin
