@@ -90,6 +90,43 @@
    ],
    "tes": "Oración a san Miguel Arcángel"
   },
+  "AnteMissam/Aquinas.html#0": {
+   "fuente": {
+    "autoridad": "P. Remigio Vilariño, S. J.",
+    "aviso": "El castellano abrevia: no trae la petición de ser incorporado al cuerpo místico («ut córpori suo mýstico mérear incorporári…»).",
+    "donde": "Oraciones para antes de la comunión",
+    "obra": "El Caballero Cristiano, devocionario (1923), Oraciones para antes de la comunión",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/el-caballero-cristiano-devocionario_compress"
+   },
+   "incipit_la": "Omnípotens sempitérne Deus, ecce accédo ad sacraméntum unigéniti Fílii",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Aquí me llego, todopoderoso y eterno Dios, al sacramento de tu unigénito Hijo mi Señor Jesucristo, como enfermo al médico de la vida, como sucio a la fuente de misericordia, como ciego a la luz de la claridad eterna, como pobre al señor de los cielos y la tierra y como desvalido al rey de la gloria."
+      ]
+     ],
+     [
+      [
+       0,
+       "Ruego, pues, a tu infinita bondad y misericordia tengas por bien sanar mi enfermedad, limpiar mi suciedad, alumbrar mi ceguedad, enriquecer mi pobreza y vestir mi desnudez, para que así pueda yo recibir al Pan de los Ángeles, al Rey de los reyes, al Señor de los señores con tanta reverencia y temor, con tanto dolor y verdadero amor, con tal fe y tal pureza y con tal propósito e intención cual conviene para la salud de mi alma."
+      ]
+     ],
+     [
+      [
+       0,
+       "Dame, Señor, que reciba yo, no sólo el Sacramento de tu sacratísimo cuerpo, sino también la virtud y gracia del Santísimo Sacramento. ¡Oh piadosísimo y amantísimo Padre! concédeme este unigénito Hijo tuyo, al cual deseo ahora recibir encubierto y debajo del velo en esta vida, de manera que le merezca yo ver para siempre descubierto y sin velo en la patria. El cual contigo vive y reina en los siglos de los siglos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Oración de santo Tomás de Aquino antes de la misa"
+  },
   "AnteMissam/OraAnte.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
@@ -233,6 +270,203 @@
       [
        0,
        "y ten piedad de nosotros, pecadores."
+      ]
+     ]
+    ]
+   ],
+   "tes": null
+  },
+  "BVM/AveMarisStella.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "donde": "app/datos/horas.json, santoral/01-24/maria reina de la paz/visperas/himno",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "himno de Vísperas de la santísima Virgen",
+    "territorio": "MX"
+   },
+   "incipit_la": "Ave maris stella, Dei Mater alma, atque semper Virgo, felix cæli porta",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Salve, del mar Estrella,"
+      ]
+     ],
+     [
+      [
+       0,
+       "salve, Madre sagrada"
+      ]
+     ],
+     [
+      [
+       0,
+       "de Dios y siempre virgen,"
+      ]
+     ],
+     [
+      [
+       0,
+       "puerta del cielo santa."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Tomando de Gabriel"
+      ]
+     ],
+     [
+      [
+       0,
+       "el «Ave», Virgen alma,"
+      ]
+     ],
+     [
+      [
+       0,
+       "mudando el nombre de Eva,"
+      ]
+     ],
+     [
+      [
+       0,
+       "paces divinas trata."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "La vista restituye,"
+      ]
+     ],
+     [
+      [
+       0,
+       "las cadenas desata,"
+      ]
+     ],
+     [
+      [
+       0,
+       "todos los males quita,"
+      ]
+     ],
+     [
+      [
+       0,
+       "todos los bienes causa."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Muéstrate madre, y llegue"
+      ]
+     ],
+     [
+      [
+       0,
+       "por ti nuestra esperanza"
+      ]
+     ],
+     [
+      [
+       0,
+       "a quien, por darnos vida,"
+      ]
+     ],
+     [
+      [
+       0,
+       "nació de tus entrañas."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Entre todas piadosa,"
+      ]
+     ],
+     [
+      [
+       0,
+       "Virgen, en nuestras almas,"
+      ]
+     ],
+     [
+      [
+       0,
+       "libres de culpa, infunde"
+      ]
+     ],
+     [
+      [
+       0,
+       "virtud humilde y casta."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Vida nos presta pura,"
+      ]
+     ],
+     [
+      [
+       0,
+       "camino firme allana,"
+      ]
+     ],
+     [
+      [
+       0,
+       "que quien a Jesús llega"
+      ]
+     ],
+     [
+      [
+       0,
+       "eterno gozo alcanza."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Al Padre, al Hijo, al Santo"
+      ]
+     ],
+     [
+      [
+       0,
+       "Espíritu alabanzas;"
+      ]
+     ],
+     [
+      [
+       0,
+       "una a los tres le demos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y siempre eternas gracias. Amén."
       ]
      ]
     ]
@@ -821,6 +1055,31 @@
    ],
    "tes": "Letanías de la Virgen"
   },
+  "BVM/MariaGratia.html#0": {
+   "fuente": {
+    "autoridad": "PP. Francisco de Paula Maruri y Cecilio Gómez Rodeles, S. J.",
+    "aviso": "El libro la pone para la hora de la muerte, y por eso dice «en esta hora» donde el latín dice «hora mortis». La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "pp. 407-408",
+    "obra": "Devocionario escogido (2.ª edición, Madrid, Viuda e Hijo de Aguado, 1883), pp. 407-408",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/devocionario-1890"
+   },
+   "incipit_la": "María, Mater grátiæ, Mater misericórdiæ, tu me ab hoste prótege et hor",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "María, madre de gracia, madre de misericordia, tú me defiende de mi enemigo, y en esta hora me recibe."
+      ]
+     ]
+    ]
+   ],
+   "tes": "María, madre de gracia"
+  },
   "BVM/Memorare.html#0": {
    "fuente": {
     "autoridad": "Santa Sede",
@@ -954,6 +1213,98 @@
    ],
    "tes": "Acordaos"
   },
+  "BVM/OBeataVM.html#0": {
+   "fuente": {
+    "autoridad": "Traducción de la 13.ª edición romana, con licencia eclesiástica",
+    "aviso": "La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "pp. 341-342",
+    "obra": "Colección de oraciones y obras piadosas con indulgencias (Barcelona, Pablo Riera, 1860), pp. 341-342",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/coleccion-de-oraciones-y-obras-piadosas-con-indulegncias"
+   },
+   "incipit_la": "O beáta Virgo María, quis tibi digne váleat jura gratiárum ac laudum p",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "¡Oh bienaventurada Virgen María! ¿Quién podrá jamás dignamente alabaros, y daros gracias por aquel singular consentimiento vuestro con que socorristeis al mundo perdido? ¿Qué elogios podrá tributaros la frágil naturaleza humana, por haber recobrado por medio de Vos la vida y la salud?"
+      ]
+     ],
+     [
+      [
+       0,
+       "Aceptad, no obstante, estas nuestras acciones de gracias, aunque muy débiles y desproporcionadas a vuestros grandes méritos, y después de haber acogido nuestros obsequios, dignaos interceder con vuestras oraciones por el perdón de nuestras culpas. Ofreced a la divina clemencia nuestras súplicas, y alcanzadnos el remedio de la reconciliación. Sea por Vos de Dios aceptado todo cuanto por vuestra intercesión le pedimos; y por vuestros méritos nos conceda todo lo que imploramos con viva fe."
+      ]
+     ],
+     [
+      [
+       0,
+       "Acoged nuestros ofrecimientos, oíd nuestras súplicas, alentadnos en nuestros temores, toda vez que sois la única esperanza de los pecadores. Por vuestra intercesión esperamos el perdón de nuestros pecados, y en Vos, oh Virgen santísima, ponemos la confianza de nuestra eterna salvación. ¡Oh santa María! socorred a los miserables, ayudad a los débiles, consolad a los afligidos, rogad por el pueblo, intervenid por el Clero, interceded por el devoto sexo femenino. Gocen de vuestro eficacísimo patrocinio los que frecuentemente acuden a Vos."
+      ]
+     ],
+     [
+      [
+       0,
+       "Prestaos con buena voluntad y prontitud a los deseos del que os ruega, y alcanzad que sus súplicas sean oídas. Sea vuestro asiduo cuidado rogar por el pueblo de Dios, toda vez que merecisteis, oh dichosísima Virgen, llevar en vuestras entrañas al Redentor del mundo, que vive y reina por todos los siglos de los siglos. Así sea."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Oh bienaventurada Virgen María"
+  },
+  "BVM/ODomMeaMater.html#0": {
+   "fuente": {
+    "autoridad": "P. Remigio Vilariño, S. J.",
+    "donde": "Oraciones al levantarse, p. 9",
+    "obra": "El Caballero Cristiano, devocionario (1923), Oraciones al levantarse, p. 9",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/el-caballero-cristiano-devocionario_compress"
+   },
+   "incipit_la": "O dómina mea! O Mater mea! Tibi me totum óffero, atque, ut me tibi pro",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "¡Oh Señora mía! ¡Oh Madre mía! Yo me entrego del todo a vos. Y, en prueba de mi filial afecto, os consagro en este día mis ojos, mis oídos, mi lengua, mi corazón, en una palabra, todo mi ser. Ya que soy todo vuestro, ¡oh Madre de piedad! guardadme y defendedme como cosa y posesión vuestra."
+      ]
+     ]
+    ]
+   ],
+   "tes": "¡Oh Señora mía! ¡Oh Madre mía!"
+  },
+  "BVM/ODominaMea.html#0": {
+   "fuente": {
+    "autoridad": "Melchor Bonfill, Pbro.",
+    "aviso": "Traduce una forma algo más larga: el libro sigue con otra petición que no está en el latín y aquí no se pone, y no nombra la voluntad del Hijo («tuíque Fílii»). La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "p. 333",
+    "obra": "El Diamante del católico, completísimo devocionario (Barcelona, Manuel Saurí, 1852), p. 333",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/devocionario-1890"
+   },
+   "incipit_la": "O dómina mea, sancta María, me in tuam benedíctam fidem ac singulárem ",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "¡Oh Señora mía, Santísima Madre de Dios! muy confiado en la protección de tu bendita sombra y fidelidad, y en tu singular custodia, y en los senos anchurosísimos de tu misericordia, te encomiendo hoy, y cada día, y en la hora de mi muerte, mi alma y mi cuerpo, y pongo en tus manos toda mi esperanza, todo mi consuelo, todas mis angustias y miserias, hasta el fin de mi vida, para que por tu intercesión y por tus méritos se dispongan y encaminen todas mis cosas y obras a tu voluntad."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Oh Señora mía, santa María"
+  },
   "BVM/ReginaCaeli.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
@@ -1000,6 +1351,446 @@
     ]
    ],
    "tes": null
+  },
+  "BVM/SMDolorosa.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "aviso": "El oficio la reparte entre dos horas y se salta dos estrofas, que se toman de la secuencia del Leccionario mexicano.",
+    "donde": "app/datos/horas.json, santoral/09-15/nuestra senora de los dolores/oficio/himno; app/datos/horas.json, santoral/09-15/nuestra senora de los dolores/visperas/himno",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "himno de Nuestra Señora de los Dolores, en el Oficio y en Vísperas",
+    "territorio": "MX"
+   },
+   "incipit_la": "Stabat Mater dolorósa juxta Crucem lacrimósa, dum pendébat Fílius. Cuj",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "La Madre piadosa estaba"
+      ]
+     ],
+     [
+      [
+       0,
+       "junto a la cruz, y lloraba"
+      ]
+     ],
+     [
+      [
+       0,
+       "mientras el Hijo pendía;"
+      ]
+     ],
+     [
+      [
+       0,
+       "cuya alma triste y llorosa,"
+      ]
+     ],
+     [
+      [
+       0,
+       "traspasada y dolorosa,"
+      ]
+     ],
+     [
+      [
+       0,
+       "fiero cuchillo tenía."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh cuán triste y afligida"
+      ]
+     ],
+     [
+      [
+       0,
+       "estaba la Madre herida,"
+      ]
+     ],
+     [
+      [
+       0,
+       "de tantos tormentos llena!"
+      ]
+     ],
+     [
+      [
+       0,
+       "Cuando triste contemplaba"
+      ]
+     ],
+     [
+      [
+       0,
+       "y dolorosa miraba"
+      ]
+     ],
+     [
+      [
+       0,
+       "del Hijo amado la pena."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¿Y cuál hombre no llorara"
+      ]
+     ],
+     [
+      [
+       0,
+       "si a la Madre contemplara"
+      ]
+     ],
+     [
+      [
+       0,
+       "de Cristo en tanto dolor?"
+      ]
+     ],
+     [
+      [
+       0,
+       "¿Y quién no se entristeciera,"
+      ]
+     ],
+     [
+      [
+       0,
+       "Madre piadosa, si os viera"
+      ]
+     ],
+     [
+      [
+       0,
+       "sujeta a tanto rigor?"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Por los pecados del mundo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "vio a Jesús en tan profundo"
+      ]
+     ],
+     [
+      [
+       0,
+       "tormento la dulce Madre."
+      ]
+     ],
+     [
+      [
+       0,
+       "Vio morir al Hijo amado"
+      ]
+     ],
+     [
+      [
+       0,
+       "que rindió desamparado"
+      ]
+     ],
+     [
+      [
+       0,
+       "el espíritu a su Padre."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulce fuente de amor!,"
+      ]
+     ],
+     [
+      [
+       0,
+       "hazme sentir tu dolor"
+      ]
+     ],
+     [
+      [
+       0,
+       "para que llore contigo."
+      ]
+     ],
+     [
+      [
+       0,
+       "Y que, por mi Cristo amado,"
+      ]
+     ],
+     [
+      [
+       0,
+       "mi corazón abrasado"
+      ]
+     ],
+     [
+      [
+       0,
+       "mas viva en él que conmigo."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Y, porque a amarlo me anime,"
+      ]
+     ],
+     [
+      [
+       0,
+       "en mi corazón imprime"
+      ]
+     ],
+     [
+      [
+       0,
+       "las llagas que tuvo en sí."
+      ]
+     ],
+     [
+      [
+       0,
+       "Y de tu Hijo, Señora,"
+      ]
+     ],
+     [
+      [
+       0,
+       "divide conmigo ahora"
+      ]
+     ],
+     [
+      [
+       0,
+       "las que padeció por mí."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Hazme contigo llorar"
+      ]
+     ],
+     [
+      [
+       0,
+       "y de veras lastimar"
+      ]
+     ],
+     [
+      [
+       0,
+       "de sus penas mientras vivo;"
+      ]
+     ],
+     [
+      [
+       0,
+       "porque acompañar deseo"
+      ]
+     ],
+     [
+      [
+       0,
+       "en la cruz, donde lo veo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "tu corazón compasivo."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Virgen de vírgenes santas!,"
+      ]
+     ],
+     [
+      [
+       0,
+       "llore yo con ansias tantas"
+      ]
+     ],
+     [
+      [
+       0,
+       "que el llanto dulce me sea;"
+      ]
+     ],
+     [
+      [
+       0,
+       "porque su pasión y muerte"
+      ]
+     ],
+     [
+      [
+       0,
+       "tenga en mi alma de suerte"
+      ]
+     ],
+     [
+      [
+       0,
+       "que siempre sus penas vea."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Haz que su cruz me enamore"
+      ]
+     ],
+     [
+      [
+       0,
+       "y que en ella viva y more"
+      ]
+     ],
+     [
+      [
+       0,
+       "de mi fe y amor indicio;"
+      ]
+     ],
+     [
+      [
+       0,
+       "porque me inflame y encienda"
+      ]
+     ],
+     [
+      [
+       0,
+       "y contigo me defienda"
+      ]
+     ],
+     [
+      [
+       0,
+       "en el día del juicio."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Haz que me ampare la muerte"
+      ]
+     ],
+     [
+      [
+       0,
+       "de Cristo, cuando en tan fuerte"
+      ]
+     ],
+     [
+      [
+       0,
+       "trance vida y alma estén;"
+      ]
+     ],
+     [
+      [
+       0,
+       "porque, cuando quede en calma"
+      ]
+     ],
+     [
+      [
+       0,
+       "el cuerpo, vaya mi alma"
+      ]
+     ],
+     [
+      [
+       0,
+       "a su eterna gloria. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "La Madre piadosa estaba"
+  },
+  "BVM/SalveANobis.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia Episcopal Española",
+    "aviso": "De la homilía de san Cirilo de Alejandría se toma lo que está en el latín de aquí.",
+    "donde": "app/datos/horas.json, santoral/08-05/la dedicacion de la basilica de santa maria/oficio/lectura2",
+    "obra": "Liturgia de las Horas, edición española",
+    "oficial": true,
+    "que_es": "segunda lectura de la Dedicación de Santa María, 5 de agosto",
+    "territorio": "ES"
+   },
+   "incipit_la": "Salve a nobis, Deípara María, venerándus totíus orbis thesáurus, lampa",
+   "paso": 3,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Te saludamos, María, Madre de Dios, tesoro digno de ser venerado por todo el orbe, lámpara inextinguible, corona de la virginidad, trono de la recta doctrina, templo indestructible, lugar propio de aquel que no puede ser contenido en lugar alguno, madre y virgen, por quien es llamado bendito, en los santos evangelios, el que viene en nombre del Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Te saludamos, a ti, que encerraste en tu seno virginal a aquel que es inmenso e inabarcable; a ti, por quien la santa Trinidad es adorada y glorificada; por quien la cruz preciosa es celebrada y adorada en todo el orbe; por quien exulta el cielo; por quien se alegran los ángeles y arcángeles; por quien son puestos en fuga los demonios; por quien el diablo tentador cayó del cielo; por quien la criatura, caída en el pecado, es elevada al cielo; por quien la creación, sujeta a la insensatez de la idolatría, llega al conocimiento de la verdad; por quien los creyentes obtienen la gracia del bautismo y el aceite de la alegría; por quien han sido fundamentadas las Iglesias en el orbe de la tierra; por quien todos los hombres son llamados a la conversión."
+      ]
+     ],
+     [
+      [
+       0,
+       "Por ti, el Hijo unigénito de Dios ha iluminado a los que vivían en tinieblas y en sombra de muerte; por ti, los profetas anunciaron las cosas futuras; por ti, los apóstoles predicaron la salvación a los gentiles; por ti, los muertos resucitan; por ti, reinan los reyes, por la santísima Trinidad."
+      ]
+     ],
+     [
+      [
+       0,
+       "Mirad: hoy todo el mundo se alegra; quiera Dios que todos nosotros reverenciemos y adoremos la unidad, que rindamos un culto impregnado de santo temor a la Trinidad indivisa, al celebrar, con nuestras alabanzas, a María siempre Virgen, el templo santo de Dios, y a su Hijo y esposo inmaculado: porque a él pertenece la gloria por los siglos de los siglos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Te saludamos, María, Madre de Dios"
   },
   "BVM/SalveRegina.html#0": {
    "fuente": {
@@ -1414,6 +2205,31 @@
    ],
    "tes": "Ave María"
   },
+  "Basics/Confiteor.html#0": {
+   "fuente": {
+    "autoridad": "P. Remigio Vilariño, S. J.",
+    "aviso": "Es la forma anterior a 1970, que es la del latín de aquí; la del Misal de hoy es otra y más breve. El libro la da para el que responde en la misa, y por eso añade dos veces «y a vos, Padre», que aquí se quita porque el latín no lo lleva, y se pone la «y» delante de «a todos los Santos».",
+    "donde": "Ordinario de la Misa, p. 16",
+    "obra": "El Caballero Cristiano, devocionario (1923), Ordinario de la Misa, p. 16",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/el-caballero-cristiano-devocionario_compress"
+   },
+   "incipit_la": "Confíteor Deo omnipoténti, beátæ Maríæ semper Vírgini, beáto Michǽli A",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Yo pecador me confieso a Dios todopoderoso, a la bienaventurada siempre Virgen María, al bienaventurado San Miguel Arcángel, al bienaventurado San Juan Bautista, a los santos Apóstoles San Pedro y San Pablo, y a todos los Santos, que pequé gravemente con el pensamiento, palabra y obra, por mi culpa, por mi culpa, por mi grandísima culpa. Por tanto, ruego a la bienaventurada siempre Virgen María, al bienaventurado San Miguel Arcángel, al bienaventurado San Juan Bautista, a los santos Apóstoles San Pedro y San Pablo, y a todos los Santos, que roguéis por mí a Dios nuestro Señor. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Yo pecador"
+  },
   "Basics/GloriaPatri.html#0": {
    "fuente": {
     "autoridad": "Santa Sede",
@@ -1468,6 +2284,72 @@
     ]
    ],
    "tes": "Gloria al Padre"
+  },
+  "Basics/Mensae.html#0": {
+   "fuente": {
+    "autoridad": "PP. Francisco de Paula Maruri y Cecilio Gómez Rodeles, S. J.",
+    "aviso": "El latín pone el segundo renglón para la comida y trae otro para la cena («Ad cenam vitæ ætérnæ…») que el libro no tiene. El libro manda rezar entre los dos un Padre nuestro y un Ave María. La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "p. 36",
+    "obra": "Devocionario escogido (2.ª edición, Madrid, Viuda e Hijo de Aguado, 1883), p. 36",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/devocionario-1890"
+   },
+   "incipit_la": "BENEDIC, Dómine, nos et hæc tua dona quæ de tua largitáte sumus sumptú",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Enviad, Señor, vuestra santa bendición sobre nosotros, y sobre estos dones que vamos a tomar, recibidos de vuestra largueza."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "El Rey de la gloria eterna nos haga participantes de la mesa celestial. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Bendición de la mesa"
+  },
+  "Basics/Mensae.html#1": {
+   "fuente": {
+    "autoridad": "PP. Francisco de Paula Maruri y Cecilio Gómez Rodeles, S. J.",
+    "aviso": "Entre un renglón y otro el libro añade «Gloria a Dios, paz a los vivos, y descanso a los fieles difuntos» y un Padre nuestro, que no están en el latín. La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "p. 36",
+    "obra": "Devocionario escogido (2.ª edición, Madrid, Viuda e Hijo de Aguado, 1883), p. 36",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/devocionario-1890"
+   },
+   "incipit_la": "AGIMUS tibi grátias, omnípotens Deus, pro univérsis benefíciis tuis, q",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Gracias os damos, Todopoderoso y Sempiterno Dios, por todos los dones y beneficios que de vuestra bondad hemos recibido. Amén."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "El Señor nos dé su paz, y después la vida eterna. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Acción de gracias después de comer"
   },
   "Basics/OraDom.html#0": {
    "fuente": {
@@ -1589,6 +2471,60 @@
     ]
    ],
    "tes": null
+  },
+  "Basics/VSS.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "aviso": "La antífona y la oración son las aprobadas; el versículo es el tradicional, tomado de El Caballero Cristiano, del P. Vilariño (1923).",
+    "donde": "app/datos/horas.json, tiempo/Pascua/7/6/visperas/cantico_evangelico; app/datos/misa.json, VI|6040DESA.html|0, colecta",
+    "obra": "Liturgia de las Horas, edición en uso en México; y Misal Romano, traducción litúrgica aprobada para México",
+    "oficial": true,
+    "que_es": "antífona de Vísperas y colecta de la misa del Espíritu Santo",
+    "territorio": "MX"
+   },
+   "incipit_la": "Veni, Sancte Spíritus, reple tuórum corda fidélium, et tui amóris in e",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Ven, Espíritu Santo, llena los corazones de tus fieles y enciende en ellos el fuego de tu amor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "V. Envía, Señor, tu Espíritu, y vivirán todas las cosas."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Y renovarás la faz de la tierra."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oremos:"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Señor Dios, que has ilustrado los corazones de tus fieles con la luz del Espíritu Santo, concédenos que, bajo su inspiración, sepamos discernir lo que es recto y experimentemos siempre el gozo de su consuelo. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Ven, Espíritu Santo"
   },
   "Basics/Virtutes.html#1": {
    "fuente": {
@@ -2501,6 +3437,189 @@
    ],
    "tes": "Acto de Contrición"
   },
+  "Confessio/OACS.html#0": {
+   "fuente": {
+    "autoridad": "P. Pedro de Ribadeneyra, S. J.",
+    "aviso": "Traduce con libertad y no lleva la conclusión («Qui vivis et regnas…»); el libro sigue con un acto de contrición que no está en el latín y aquí no se pone. La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "pp. 135-137",
+    "obra": "Manual de oraciones para el uso y aprovechamiento de la gente devota (Madrid, Eusebio Aguado, 1835), pp. 135-137",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/manual-de-oraciones-para-el-uso-y-aprovechamiento-de-la-gente-devota-pedro-de-rivadeneira"
+   },
+   "incipit_la": "Súscipe confessiónem meam, piíssime ac clementíssime Dómine Jesu Chris",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Clementísimo y piadosísimo Señor mío Jesucristo, y esperanza única de mi salud; recibid, yo os suplico, esta mi confesión, y dadme verdadera contrición, y una fuente de lágrimas para que de día y de noche llore todas las negligencias y culpas de mi vida con grande humildad y pureza de corazón."
+      ]
+     ],
+     [
+      [
+       0,
+       "Llegue a vos, Señor, mi oración, porque si vos estáis airado contra mí, ¿quién me podrá valer? Acordaos de mí, Señor, pues llamasteis a la pecadora y al Publicano a penitencia, y no menospreciasteis las lágrimas del que os había negado."
+      ]
+     ],
+     [
+      [
+       0,
+       "Vos descendisteis del cielo a la tierra, y subisteis en la cruz por mí, y en ella disteis la vida para salvar a los pecadores: pues oíd al mayor de los pecadores, que soy yo, que os invoca y pide perdón, y no miréis el mal que yo he cometido, sino al bien de vuestra infinita bondad; porque si yo he hecho por donde me podéis condenar, vos no habéis perdido la clemencia con que soléis perdonar."
+      ]
+     ],
+     [
+      [
+       0,
+       "Pues perdonadme, Salvador mío, y habed misericordia de esta alma pecadora; desatad las cadenas de mis culpas, sanad las llagas de mi alma, oh buen Jesús, por vuestras preciosas llagas: a vos deseo, a vos busco, a vos quiero; mostradme vuestra benignísima faz, que con sólo verla seré salvo."
+      ]
+     ],
+     [
+      [
+       0,
+       "Enviad, piadosísimo Señor, vuestra luz y vuestra verdad en mi alma por los merecimientos de vuestra purísima y santísima Virgen y Madre María, nuestra Señora, y de todos los Santos, para que alumbrada con esta luz se conozca y vea todas sus fealdades y faltas, y las llore y confiese enteramente con perfecto dolor y sincero corazón."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Oración para antes de confesarse"
+  },
+  "Confessio/OPACS.html#0": {
+   "fuente": {
+    "autoridad": "P. Pedro de Ribadeneyra, S. J.",
+    "aviso": "La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "pp. 132-135",
+    "obra": "Manual de oraciones para el uso y aprovechamiento de la gente devota (Madrid, Eusebio Aguado, 1835), pp. 132-135",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/manual-de-oraciones-para-el-uso-y-aprovechamiento-de-la-gente-devota-pedro-de-rivadeneira"
+   },
+   "incipit_la": "Cónditor cæli et terræ, Rex regum et Dóminus dominántium, qui me de ní",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Criador del cielo y de la tierra, Rey de los Reyes y Señor de los Señores, que de nada me criasteis a vuestra imagen y semejanza, y me redimisteis con vuestra preciosa sangre; yo confieso que no soy digno de tomaros en mi boca, ni de invocaros ni pensar en vos;"
+      ]
+     ],
+     [
+      [
+       0,
+       "pero confiado en vuestra clemencia humildemente os suplico que miréis con ojos de piedad a este vuestro siervo ingrato, y que tengáis misericordia de mí como la tuvisteis de la Cananea y de la Magdalena, y perdonasteis al Publicano y al Ladrón."
+      ]
+     ],
+     [
+      [
+       0,
+       "Yo os confieso, oh padre piadoso, mis pecados, los cuales aunque quiera no puedo encubrir a vuestra majestad. Perdonadme, oh buen Jesús, a quien yo he ofendido gravemente con pensamientos, palabras y obras, y con todas las otras maneras que un hombre tan flaco y miserable como yo ha podido pecar por mi culpa, por mi culpa, por mi gravísima culpa."
+      ]
+     ],
+     [
+      [
+       0,
+       "Por tanto, Señor mío, viendo yo que bajasteis del cielo a la tierra para salvarme, y que levantasteis al Rey David, caído en adulterio y homicidio, y perdonasteis a Pedro que tres veces os había negado, animado con vuestra benignidad os pido que me perdonéis, pues sois mi Criador, mi Redentor, mi Señor, mi Salvador, mi Rey y mi Dios."
+      ]
+     ],
+     [
+      [
+       0,
+       "Vos sois mi esperanza, mi guía, mi ayudador, mi consuelo y fortaleza, mi defensa y libertador, mi vida, mi salud y mi resurrección, mi lumbre y mi deseo, y el socorro y amparo de mi corazón."
+      ]
+     ],
+     [
+      [
+       0,
+       "Pues ayudadme y seré salvo, gobernadme y defendedme, esforzadme, confirmadme, consoladme, alegradme, alumbradme y visitadme: resucitad este muerto que es obra de vuestras manos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y no le despreciéis, que por más pecador que sea siempre es y será vuestro y debajo de vuestro imperio y jurisdicción. ¿Adónde huiré si no voy a vos? y si vos me desecháis ¿quién me recibirá? y si me volvéis el rostro ¿quién me mirará?"
+      ]
+     ],
+     [
+      [
+       0,
+       "Pues, bien mío, no tengáis asco de mí por más vil y feo que sea, porque si soy inmundo vos me podéis limpiar, si ciego alumbrar, si enfermo sanar, si muerto y sepultado resucitar, porque infinitamente es mayor vuestra misericordia que mi miseria, y vuestra piedad que mi maldad, y más podéis vos perdonar que yo pecar."
+      ]
+     ],
+     [
+      [
+       0,
+       "Y así humildemente os suplico que no me despreciéis ni miréis a la muchedumbre de mis maldades, sino a la infinidad de vuestras misericordias,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y con ella os apiadéis de mi alma y le digáis: yo soy tu salud. Y pues vos, Señor, dijisteis que no queríais la muerte del pecador, sino que se convirtiese y viviese, convertidme a vos y no os enojéis contra mí,"
+      ]
+     ],
+     [
+      [
+       0,
+       "antes como padre suavísimo otorgadme verdadera penitencia, pura confesión y digna satisfacción de todos mis pecados, y un fin de esta triste vida quieto y santo, para que muera en vos y goce de vos que vivís y reináis en los siglos de los siglos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Oración para disponerse a la confesión"
+  },
+  "Confessio/SitTibi.html#0": {
+   "fuente": {
+    "autoridad": "P. Pedro de Ribadeneyra, S. J.",
+    "aviso": "La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "pp. 137-138",
+    "obra": "Manual de oraciones para el uso y aprovechamiento de la gente devota (Madrid, Eusebio Aguado, 1835), pp. 137-138",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/manual-de-oraciones-para-el-uso-y-aprovechamiento-de-la-gente-devota-pedro-de-rivadeneira"
+   },
+   "incipit_la": "Sit tibi, Dómine, óbsecro, méritis beátæ semper Vírginis Genetrícis tu",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Por los merecimientos de la bienaventurada siempre Virgen María, vuestra Madre, y de todos los Santos, humildemente os suplico, Señor mío Jesucristo, que os sea acepta y agradable esta mi confesión que acabo de hacer, y que vuestra infinita piedad y misericordia supla lo que en ella y en las demás me ha faltado de la suficiente contrición y pureza y entereza de confesión que debía tener, para que por vuestra sangre alcance yo la perfecta y plenaria absolución de mis pecados, que vivís y reináis con el Padre y Espíritu Santo, Dios verdadero, en los siglos de los siglos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Oración para después de la confesión"
+  },
+  "Cotidiana/ActionesNostras.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "aviso": "Es la colecta del Misal, y termina con la conclusión larga con que se dice en la misa.",
+    "donde": "app/datos/misa.json, VII|7042TFJUDC.html|0, colecta",
+    "obra": "Misal Romano, traducción litúrgica aprobada para México",
+    "oficial": true,
+    "que_es": "colecta del jueves después de Ceniza",
+    "territorio": "MX"
+   },
+   "incipit_la": "Actiónes nostras, quǽsumus Dómine, aspirándo prævéni et adjuvándo pros",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Te rogamos, Señor, que inspires con tu gracia nuestras acciones y las acompañes con tu ayuda, para que todas nuestras obras tengan siempre en ti su principio y por ti lleguen a buen término. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Te rogamos, Señor, que inspires"
+  },
   "Cotidiana/Angelus.html#0": {
    "fuente": {
     "autoridad": "Santa Sede",
@@ -2678,10 +3797,80 @@
    ],
    "tes": "Ángelus"
   },
+  "Cotidiana/DDO.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "donde": "app/datos/horas.json, tiempo/Ordinario/10/1/laudes/oracion",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "oración de Laudes",
+    "territorio": "MX"
+   },
+   "incipit_la": "Dómine Deus omnípotens, qui ad princípium hujus diéi nos perveníre fec",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Señor, Dios todopoderoso, que nos has hecho llegar al comienzo de este día: danos tu ayuda para que no caigamos hoy en pecado, sino que nuestras palabras, pensamientos y acciones sigan el camino de tus mandatos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": null
+  },
+  "Cotidiana/DeusO.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "donde": "app/datos/horas.json, tiempo/Ordinario/11/2/laudes/oracion",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "oración de Laudes",
+    "territorio": "MX"
+   },
+   "incipit_la": "Deus omnípotens, cujus est bona rerum et speciósa creátio, da nobis hu",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Dios todopoderoso, de quien dimana la bondad y hermosura de todo lo creado; haz que comencemos este día con ánimo alegre, y que realicemos nuestras obras movidos por el amor a ti y a los hermanos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": null
+  },
+  "Cotidiana/Dirigere.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "aviso": "El oficio la termina de otra manera que el latín de aquí.",
+    "donde": "app/datos/horas.json, tiempo/Ordinario/11/1/laudes/oracion",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "oración de Laudes",
+    "territorio": "MX"
+   },
+   "incipit_la": "Dirígere et sanctificáre, régere et gubernáre dignáre, Dómine Deus, Re",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Señor Dios, rey de cielos y tierra, dirige y santifica en este día nuestros cuerpos y nuestros corazones, nuestros sentidos, palabras y acciones, según tu ley y tus mandatos; para que, con tu auxilio, podamos ofrecerte hoy en todas nuestras actividades un sacrificio de alabanza grato a tus ojos. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios, por los siglos de los siglos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": null
+  },
   "Cotidiana/Visita.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
-    "donde": "app/datos/horas.json, tiempo/Cuaresma/@/jueves santo/completas/oracion",
+    "donde": "app/datos/horas.json, ordinario/@/completas/oracion_solemnidad",
     "obra": "Liturgia de las Horas, edición en uso en México",
     "oficial": true,
     "que_es": "la oración de Completas",
@@ -2706,6 +3895,1233 @@
     ]
    ],
    "tes": null
+  },
+  "Euch/Caietani.html#0": {
+   "fuente": {
+    "autoridad": "San Antonio María Claret",
+    "aviso": "Traduce con alguna libertad («desde esta sagrada Hostia», donde el latín dice «de Cruce»). Falta la petición final por la ciudad («Ut civitátem istam…»). La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "pp. 181-182",
+    "obra": "Camino recto y seguro para llegar al cielo (siglo XIX), pp. 181-182",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/ilustraciones-claras-camino-recto-y-seguro-para-llegar-al-cie"
+   },
+   "incipit_la": "Réspice, Dómine, Sancte Pater, de sanctuário tuo et de excélso cælórum",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Oh Señor y Dios mío; desde el excelso trono y santuario en que habitáis en los cielos dad una mirada, y ved esta sacrosanta Víctima que os ofrece nuestro gran Pontífice e Hijo vuestro, Jesucristo, por los pecados de sus hermanos, y para que se nos borre la muchedumbre de nuestras iniquidades. La voz de la sangre de nuestro hermano Jesucristo clama a Vos desde esta sagrada Hostia. Escuchad, Señor; aplacad vuestro justo enojo; echad sobre nosotros una mirada de compasión y de ternura, y perdonadnos. Por vuestro mismo amor, oh Dios mío, no tardéis en concedernos esta gracia, ya que vuestro nombre ha sido invocado sobre esta ciudad y sobre vuestro pueblo, y usad para con nosotros de vuestra grande misericordia. Así sea."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Oración de san Cayetano"
+  },
+  "Euch/Laudes.html#0": {
+   "fuente": {
+    "autoridad": "Traducción de la 13.ª edición romana, con licencia eclesiástica",
+    "aviso": "Son las ocho alabanzas que se rezaban en 1860. Las otras seis del latín se fueron añadiendo después y no están en el libro: la del Sagrado Corazón, la de la preciosísima Sangre, la del Espíritu Santo, la de la Inmaculada Concepción, la de la Asunción y la de san José. La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "p. 38",
+    "obra": "Colección de oraciones y obras piadosas con indulgencias (Barcelona, Pablo Riera, 1860), p. 38",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/coleccion-de-oraciones-y-obras-piadosas-con-indulegncias"
+   },
+   "incipit_la": "Benedíctus Deus. Benedíctum Nomen Sanctum ejus. Benedíctus Jesus Chris",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Bendito sea Dios."
+      ]
+     ],
+     [
+      [
+       0,
+       "Bendito sea su santo nombre."
+      ]
+     ],
+     [
+      [
+       0,
+       "Bendito sea Jesucristo, Dios y hombre verdadero."
+      ]
+     ],
+     [
+      [
+       0,
+       "Bendito sea el nombre de Jesús."
+      ]
+     ],
+     [
+      [
+       0,
+       "Bendito sea Jesús en el santísimo Sacramento del altar."
+      ]
+     ],
+     [
+      [
+       0,
+       "Bendita sea la gran Madre de Dios, María santísima."
+      ]
+     ],
+     [
+      [
+       0,
+       "Bendito sea el nombre de María, virgen y madre."
+      ]
+     ],
+     [
+      [
+       0,
+       "Bendito sea Dios en sus Ángeles y en sus Santos."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Alabanzas a Dios"
+  },
+  "Euch/LitDeSS.html#0": {
+   "fuente": {
+    "autoridad": "Recopilado con licencia eclesiástica",
+    "aviso": "El libro mezcla el tú y el vos, y así se deja. Faltan el versículo y la oración del final, que el libro no trae: son los de «¡Oh sagrado banquete!». La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "pp. 309-323",
+    "obra": "Nuevo devocionario (2.ª edición, Madrid, Imprenta que fue de Fuentenebro, 1828), pp. 309-323",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/devocionario-1890"
+   },
+   "incipit_la": "Kýrie, eléison R. Kýrie, eléison Christe, eléison R. Christe, eléison.",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oh Cristo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oh Cristo, óyenos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oh Cristo, escúchanos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Padre celestial,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Dios Hijo, Redentor del mundo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Dios Espíritu Santo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Santísima Trinidad, un solo Dios,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Pan vivo que bajaste del Cielo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Dios escondido y Salvador,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Comida de los escogidos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Vino que engendras Vírgenes,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Pan sustancioso y de los Reyes regalo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sacrificio continuo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ofrenda pura,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Cordero sin mancha,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Mesa purísima,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Comida de Ángeles,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Maná escondido,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Memoria de las maravillas de Dios,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Pan sobresustancial,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Verbo hecho carne, que habitas con nosotros,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Hostia santa,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Cáliz de bendición,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Misterio de fe,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Preexcelso y venerable Sacramento,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sacrificio el más santo de todos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Verdaderamente propiciatorio por los vivos y difuntos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Remedio celestial, con el que nos preservamos de los pecados,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Milagro asombroso sobre todos los milagros,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Memoria sacratísima de la Pasión del Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Don que excedes a toda riqueza,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Memorial principal del amor divino,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Abundancia de liberalidad divina,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sacrosanto y augustísimo misterio,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Bebida de inmortalidad,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sacramento vivífico y digno de todo respeto,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Pan hecho carne por el Todopoderoso,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sacrificio incruento,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Comida y convidado,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Convite dulcísimo en el que sirven los Ángeles,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sacramento de piedad,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Vínculo de caridad,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oferente y ofrecido,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Espiritual dulzura, gustada en la misma fuente,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sustento de las almas santas,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Viático de los que mueren en el Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Prenda de la gloria que esperamos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sednos propicio,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. perdónanos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sednos propicio,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. escúchanos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "De la comunión sacrílega,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. líbranos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "De la concupiscencia de la carne,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. líbranos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Del deseo desordenado de los ojos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. líbranos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "De la soberbia de la vida,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. líbranos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "De toda ocasión de pecar,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. líbranos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Por aquel deseo con que deseaste comer esta Pascua con tus discípulos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. líbranos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Por la grande humildad con que lavaste los pies de tus discípulos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. líbranos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Por la encendida caridad con que instituiste este divino Sacramento,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. líbranos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Por tu sangre preciosa que nos dejaste en el Altar,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. líbranos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Por las cinco llagas de tu cuerpo sacratísimo que por nosotros recibiste,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. líbranos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Nosotros pecadores,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. te rogamos, óyenos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Que te dignes aumentar y conservar en nosotros la fe, reverencia y devoción de este admirable Sacramento,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. te rogamos, óyenos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Que te dignes guiarnos por la verdadera confesión de los pecados, a la frecuente comunión,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. te rogamos, óyenos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Que te dignes librarnos de toda herejía, perfidia y ceguedad de corazón,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. te rogamos, óyenos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Que te dignes hacernos participantes de los frutos preciosos y celestiales de este Santísimo Sacramento,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. te rogamos, óyenos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Que te dignes confortarnos y fortalecernos en la hora de nuestra muerte con este Viático celestial,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. te rogamos, óyenos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oh Hijo de Dios,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. te rogamos, óyenos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Cordero de Dios, que quitas los pecados del mundo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. perdónanos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Cordero de Dios, que quitas los pecados del mundo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. escúchanos, Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Cordero de Dios, que quitas los pecados del mundo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oh Cristo, óyenos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oh Cristo, escúchanos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oh Cristo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Padre nuestro…"
+      ]
+     ]
+    ]
+   ],
+   "tes": "Letanía del Santísimo Sacramento"
+  },
+  "Euch/SacrumConv.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "aviso": "El versículo es el del Misal, en la antífona de comunión del domingo XVIII del tiempo ordinario; la oración del tiempo pascual, la de después de la comunión de la Vigilia pascual.",
+    "donde": "app/datos/horas.json, santoral/06-23/el santisimo cuerpo y sangre de cristo/visperas/cantico_evangelico; app/datos/misa.json, III|3033CFCORP.html|0, colecta; app/datos/misa.json, III|3022AVIPAS.html|0, poscomunion",
+    "obra": "Liturgia de las Horas, edición en uso en México; y Misal Romano, traducción litúrgica aprobada para México",
+    "oficial": true,
+    "que_es": "antífona del Magníficat y colecta del Santísimo Cuerpo y Sangre de Cristo",
+    "territorio": "MX"
+   },
+   "incipit_la": "O sacrum convívium, in quo Christus súmitur: recólitur memória passión",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "¡Oh sagrado banquete en que Cristo se da como alimento! En él se renueva la memoria de su pasión, el alma se llena de gracia y se nos da una prenda de la futura gloria."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "V. Nos has enviado, Señor, pan del cielo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "R. que encierra en sí toda delicia."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oremos:"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Señor nuestro Jesucristo, que en este admirable sacramento nos dejaste el memorial de tu pasión, concédenos venerar de tal modo los sagrados misterios de tu Cuerpo y de tu Sangre, que experimentemos continuamente en nosotros el fruto de tu redención. Tú que vives y reinas con el Padre en la unidad del Espíritu Santo y eres Dios por los siglos de los siglos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "En tiempo pascual se dice esta oración:"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Infúndenos, Señor, el espíritu de tu caridad, para que, saciados con los sacramentos pascuales, vivamos siempre unidos en tu amor. Por Jesucristo, nuestro Señor."
+      ]
+     ]
+    ]
+   ],
+   "tes": "¡Oh sagrado banquete!"
   },
   "Euch/Tantum.html#0": {
    "fuente": {
@@ -2795,6 +5211,655 @@
     ]
    ],
    "tes": "Veneremos, pues, postrados"
+  },
+  "Filius/Aufer.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "aviso": "El oficio no trae la frase «da mihi cor novum, cor cárneum, cor mundum».",
+    "donde": "app/datos/horas.json, tiempo/Ordinario/18/4/oficio/lectura2",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "segunda lectura del Oficio, tiempo ordinario",
+    "territorio": "MX"
+   },
+   "incipit_la": "Aufer a me, Dómine, cor lapídeum, aufer cor coagulátum, aufer cor inci",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Quita de mí, Señor, este corazón de piedra, quita de mí este corazón endurecido, incircunciso. Tú que purificas los corazones y amas los corazones puros, toma posesión de mi corazón y habita en él, llénalo con tu presencia, tú que eres superior a lo más grande que hay en mí y que estás más dentro de mí que mi propia intimidad. Tú que eres el modelo perfecto de la belleza y el sello de la santidad, sella mi corazón con la impronta de tu imagen; sella mi corazón, con tu misericordia, tú, Dios por quien se consume mi corazón, mi herencia eterna. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Quita de mí, Señor, el corazón de piedra"
+  },
+  "Filius/DIC.html#0": {
+   "fuente": {
+    "autoridad": "Recopilado con licencia eclesiástica",
+    "aviso": "El libro mezcla el tú y el vos, y así se deja. La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "p. 359",
+    "obra": "Nuevo devocionario (2.ª edición, Madrid, Imprenta que fue de Fuentenebro, 1828), p. 359",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/devocionario-1890"
+   },
+   "incipit_la": "Dómine Jesu Christe, qui de cælis ad terram de sinu Patris descendísti",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Señor mío Jesucristo, que del cielo a la tierra, del seno del Padre, descendiste, y tu preciosa sangre derramaste para la remisión de nuestros pecados; humildemente os pedimos que en el día del juicio, colocados a vuestra diestra, merezcamos oír: Venid, benditos. Que vives y reinas por los siglos de los siglos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Señor mío Jesucristo"
+  },
+  "Filius/DeusQPN.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "aviso": "Es la colecta del Misal, y termina con la conclusión larga con que se dice en la misa.",
+    "donde": "app/datos/misa.json, VII|7080TXSESA.html|0, colecta",
+    "obra": "Misal Romano, traducción litúrgica aprobada para México",
+    "oficial": true,
+    "que_es": "colecta del Miércoles Santo",
+    "territorio": "MX"
+   },
+   "incipit_la": "Deus, qui pro nobis Fílium tuum Crucis patíbulum subíre voluísti, ut i",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Padre misericordioso, que para librarnos del poder del enemigo, quisiste que tu Hijo sufriera por nosotros el suplicio de la cruz, concédenos alcanzar la gracia de la resurrección. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos."
+      ]
+     ]
+    ]
+   ],
+   "tes": null
+  },
+  "Filius/IesuDRedempt.html#0": {
+   "fuente": {
+    "autoridad": "P. Remigio Vilariño, S. J.",
+    "aviso": "Es la consagración de León XIII en su primera forma. El libro trae además, antes del último párrafo, la petición «Reina, finalmente, sobre todos aquellos que están sumidos en las antiguas supersticiones paganas…», que el latín de aquí ya no lleva y por eso no se pone.",
+    "donde": "pp. 358-359",
+    "obra": "El Caballero Cristiano, devocionario (1923), pp. 358-359",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/el-caballero-cristiano-devocionario_compress"
+   },
+   "incipit_la": "Jesu dulcíssime, Redémptor humáni géneris, réspice nos ante conspéctum",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Dulcísimo Jesús, Redentor del género humano, míranos humildemente postrados delante de tu altar. Tuyos somos, tuyos queremos ser, y a fin de poder estar más estrechamente unidos contigo, hoy cada uno de nosotros se consagra voluntariamente a tu sacratísimo Corazón. Muchos no te han conocido todavía: muchos después de haber despreciado tus mandamientos, han renegado de ti. Ten misericordia de los unos y de los otros, benignísimo Jesús, y atráelos a todos a tu santísimo Corazón."
+      ]
+     ],
+     [
+      [
+       0,
+       "Reina, Señor, no solamente en los que siempre fieles nunca se han separado de ti, sino también en los hijos pródigos que te han abandonado; y haz que vuelvan pronto a la casa paterna para que no perezcan de hambre y de miseria."
+      ]
+     ],
+     [
+      [
+       0,
+       "Reina también sobre los que el error mantiene engañados con falsas opiniones, o la discordia separados: condúcelos al puerto de la verdad y a la unidad de la fe, para que pronto no haya más que un solo redil y un solo pastor."
+      ]
+     ],
+     [
+      [
+       0,
+       "Concede, Señor, a tu Iglesia segura y estable libertad, y a los pueblos el orden y la paz; haz que del uno al otro polo resuene esta sola exclamación: Alabado sea el divino Corazón, por quien hemos conseguido la salvación. A él sea el honor y la gloria por los siglos de los siglos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Consagración al Corazón de Jesús"
+  },
+  "Filius/IesuInfans.html#0": {
+   "fuente": {
+    "autoridad": "Traducción de la 13.ª edición romana, con licencia eclesiástica",
+    "aviso": "El libro la llama «paráfrasis de dichos misterios», y en algunos se aparta del latín: en el IX añade los siete años y las palabras del Niño. El libro deja en latín el versículo del principio, que aquí es el de la Liturgia de las Horas, y la respuesta «Miserére nostri», que es la de las letanías castellanas. Faltan los versículos finales y la oración, que sólo da en latín. Mezcla el tú y el vos, y así se deja. La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "pp. 81-85",
+    "obra": "Colección de oraciones y obras piadosas con indulgencias (Barcelona, Pablo Riera, 1860), pp. 81-85",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/coleccion-de-oraciones-y-obras-piadosas-con-indulegncias"
+   },
+   "incipit_la": "V. Deus in adjutórium meum inténde. R. Dómine, ad adjuvándum me festín",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "V. Dios mío, ven en mi auxilio."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Señor, date prisa en socorrerme."
+      ]
+     ],
+     [
+      [
+       0,
+       "Gloria al Padre, y al Hijo, y al Espíritu Santo."
+      ]
+     ],
+     [
+      [
+       0,
+       "Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Padre nuestro…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "I"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! que para nuestra salvación descendiste del seno del Padre a las entrañas de la Virgen María, donde concebido por obra del Espíritu Santo, tomaste la forma de siervo, siendo Verbo encarnado, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "II"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! que por medio de vuestra Virgen Madre visitasteis a santa Isabel, y llenando del Espíritu Santo a vuestro precursor san Juan Bautista, lo santificasteis desde el vientre de su Madre, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "III"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! que esperasteis, encerrado por nueve meses en el seno materno, el tiempo de nacer, e inflamasteis en ardentísimos deseos los corazones de la Virgen María y de san José, y os ofrecisteis a Dios Padre por la salvación del mundo, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "IV"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! nacido de la Virgen María en Belén, envuelto en pobres pañales, reclinado en el pesebre, glorificado por los Ángeles y visitado por los pastores, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "A Vos, nacido de Virgen,"
+      ]
+     ],
+     [
+      [
+       0,
+       "sea la gloria, Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "para siempre con el Padre,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y el Espíritu de amor. Amén."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "V. Jesús está cerca de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Venid y adorémosle."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Padre nuestro…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "V"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! circuncidado a los ocho días, llamado con el glorioso nombre de Jesús, y en el nombre y en la sangre juntamente preconizado Salvador del mundo, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "VI"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! manifestado por una estrella a los tres Magos, adorado en el regazo de María, y regalado místicamente con oro, incienso y mirra, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "VII"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! presentado en el templo por la Virgen María, abrazado por el santo viejo Simeón, y revelado a los judíos por la profetisa Ana, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "VIII"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! perseguido de muerte por Herodes, llevado a Egipto por san José con vuestra Madre, librado de la muerte con la huida, y glorificado por la sangre de los Inocentes, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "A Vos, nacido de Virgen,"
+      ]
+     ],
+     [
+      [
+       0,
+       "sea la gloria, Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "para siempre con el Padre,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y el Espíritu de amor. Amén."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "V. Jesús está cerca de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Venid y adorémosle."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Padre nuestro…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "IX"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! que vivisteis siete años en Egipto como en un destierro, donde pronunciasteis las primeras palabras, y dejados ya los pañales, disteis los primeros pasos, y obrasteis ocultamente las primeras maravillas en ruina de los ídolos, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "X"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! que después de la muerte de Herodes fuisteis llamado otra vez de Egipto a la tierra de Israel; padeciendo en el camino muchos trabajos, y restituido por María santísima y san José a la ciudad de Nazaret, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "XI"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! que conversasteis santamente en la pobre casa de Nazaret, pasasteis la vida en la sumisión, en la pobreza y en las fatigas, y creciendo en edad, disteis a Dios y a los hombres muestras de sabiduría y de gracia, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       1,
+       "XII"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh dulcísimo niño Jesús! conducido a Jerusalén a la edad de doce años, perdido y buscado con dolor por vuestros Padres, y después de tres días encontrado con sumo gozo en el templo disputando con los doctores, tened misericordia de nosotros."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Tened misericordia de nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ave María…"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "A Vos, nacido de Virgen,"
+      ]
+     ],
+     [
+      [
+       0,
+       "sea la gloria, Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "para siempre con el Padre,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y el Espíritu de amor. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Dulcísimo Niño Jesús (los doce misterios de la santa Infancia)"
   },
   "Filius/LitSCI.html#0": {
    "fuente": {
@@ -3124,6 +6189,180 @@
    ],
    "tes": "Letanías del Sagrado Corazón de Jesús"
   },
+  "Filius/OBoneIesu.html#0": {
+   "fuente": {
+    "autoridad": "Clemente de Santocildes",
+    "aviso": "Sale de una oración más larga del mismo libro, «Invocación del santo Nombre de Jesús»: se toman sólo las frases que responden a este latín, en su orden, y se dejan fuera las que no están en él. La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "pp. 172-173",
+    "obra": "Nuevo devocionario del cristiano (Valencia, Imprenta de Cabrerizo, 1833), pp. 172-173",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/devocionario-1890"
+   },
+   "incipit_la": "O bone Jesu, secúndum magnam misericórdiam tuam miserére mei. O clemen",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Oh buen Jesús, tened lástima de mí según vuestra grande misericordia; os suplico por la Sangre preciosa que habéis derramado por los pecadores, que borréis todas mis maldades, echando una mirada sobre mí, miserable e indigno, que os pido humildemente perdón de mis culpas, invocando vuestro Santo Nombre de Jesús."
+      ]
+     ],
+     [
+      [
+       0,
+       "Oh Jesús, a causa de vuestro santo Nombre, sedme Jesús y me salvaréis."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Oh buen Jesús"
+  },
+  "Filius/OIneffabilis.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "aviso": "El oficio trae una frase que no está en el latín de aquí: «Recrea con el agua…».",
+    "donde": "app/datos/horas.json, santoral/06-28/el sagrado corazon de jesus/oficio/lectura2",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "segunda lectura del Sagrado Corazón de Jesús",
+    "territorio": "MX"
+   },
+   "incipit_la": "O ineffábilis decor Dei excélsi et puríssima cláritas lucis ætérnæ, vi",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "¡Oh hermosura inefable del Dios altísimo, resplandor purísimo de la eterna luz! ¡Vida que vivificas toda vida, luz que iluminas toda luz y conservas en perpetuo resplandor millares de luces, que desde la primera aurora fulguran ante el trono de tu divinidad!"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh eterno e inaccesible, claro y dulce manantial de la fuente oculta a los ojos mortales, cuya profundidad es sin fondo, cuya altura es sin término, su anchura ilimitada y su pureza imperturbable!"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "De ti procede el río que alegra a la ciudad de Dios. Recrea con el agua de este deseable torrente los resecos labios de los sedientos de amor, para que con voz de regocijo y gratitud te cantemos himnos de alabanza, probando por experiencia que en ti está la fuente de la vida y tu luz nos hace ver la luz."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Oh hermosura inefable"
+  },
+  "Filius/OSacratissimum.html#0": {
+   "fuente": {
+    "autoridad": "P. Remigio Vilariño, S. J.",
+    "donde": "pp. 369-370",
+    "obra": "El Caballero Cristiano, devocionario (1923), pp. 369-370",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/el-caballero-cristiano-devocionario_compress"
+   },
+   "incipit_la": "O sacratíssimum Cor Jesu, Tu beátæ Margarítæ Maríæ desidérium regnándi",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "¡Oh Sacratísimo Corazón de Jesús! vos manifestasteis a Santa Margarita María el deseo de reinar sobre las familias cristianas; deseando agradaros, venimos hoy a proclamar vuestro absoluto dominio sobre la nuestra. De hoy en adelante, queremos vivir vuestra vida; queremos que en el seno de nuestras familias florezcan las virtudes a que prometisteis la paz en la tierra, y queremos desterrar lejos de nosotros el espíritu mundano que vos condenasteis. Vos habéis de reinar en nuestros entendimientos por la sencillez de nuestra fe, y en nuestros corazones por el amor de vos sólo, en el cual arderán para vos, procurando mantener viva esta llama con la frecuente comunión de la divina Eucaristía."
+      ]
+     ],
+     [
+      [
+       0,
+       "Dignaos, ¡oh Corazón divino! presidir nuestras reuniones, bendecir nuestras empresas espirituales y temporales, apartar nuestras inquietudes, santificar nuestras alegrías, consolar nuestras penas. Si alguna vez alguno de nosotros tiene la triste desgracia de ofenderos, recordadle, oh Corazón de Jesús, que sois bueno y misericordioso para con los pecadores arrepentidos."
+      ]
+     ],
+     [
+      [
+       0,
+       "Y cuando suene la hora de la separación, cuando venga la muerte a lanzar el duelo en medio de nosotros, todos, así los que se vayan como los que se queden, estaremos conformes con vuestros eternos decretos. Nos consolaremos pensando que ha de venir un día en que toda la familia, reunida en el cielo, podrá cantar eternamente vuestras glorias y beneficios."
+      ]
+     ],
+     [
+      [
+       0,
+       "Dígnese el Corazón inmaculado de María, dígnese el glorioso Patriarca San José presentaros esta consagración y mantener en nosotros viva su memoria todos los días de nuestra vida. Amén."
+      ]
+     ],
+     [
+      [
+       0,
+       "Viva el Corazón de Jesús, nuestro Rey y nuestro Padre."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Consagración de la familia al Sagrado Corazón de Jesús"
+  },
+  "Filius/OratioAdSCI.html#0": {
+   "fuente": {
+    "autoridad": "P. Remigio Vilariño, S. J.",
+    "donde": "Oraciones para después de la comunión",
+    "obra": "El Caballero Cristiano, devocionario (1923), Oraciones para después de la comunión",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/el-caballero-cristiano-devocionario_compress"
+   },
+   "incipit_la": "Cor Jesu sanctíssimum, large, quǽsumus, effúnde tuas benedictiónes sup",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Oh Corazón santísimo de Jesús, derramad copiosamente vuestras bendiciones sobre la Iglesia, sobre el Soberano Pontífice y sobre el clero; dad a los justos la perseverancia, convertid a los pecadores, iluminad a los infieles, bendecid a nuestros padres, amigos y bienhechores; asistid a los moribundos, librad a las almas del purgatorio y extended sobre todos los corazones el dulce imperio de vuestro amor."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Al Corazón de Jesús por todos"
+  },
+  "Filius/PerSignum.html#0": {
+   "fuente": {
+    "autoridad": "P. Remigio Vilariño, S. J.",
+    "aviso": "Es la fórmula que todavía se reza en México.",
+    "donde": "Oraciones al levantarse",
+    "obra": "El Caballero Cristiano, devocionario (1923), Oraciones al levantarse",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/el-caballero-cristiano-devocionario_compress"
+   },
+   "incipit_la": "Per signum Crucis de inimícis nostris líbera nos, Deus noster. In nómi",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Por la señal de la santa Cruz, de nuestros enemigos líbranos, Señor, Dios nuestro."
+      ]
+     ],
+     [
+      [
+       0,
+       "En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Por la señal de la santa Cruz"
+  },
   "Filius/SanctiNominis.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
@@ -3142,6 +6381,53 @@
       [
        0,
        "Señor, concédenos vivir siempre en el amor y respeto a tu santo nombre, ya que jamás dejas de proteger a quienes estableces en el sólido fundamento de tu amor. Por nuestro Señor Jesucristo, tu Hijo, que vive y reina contigo en la unidad del Espíritu Santo y es Dios por los siglos de los siglos."
+      ]
+     ]
+    ]
+   ],
+   "tes": null
+  },
+  "Filius/TuEsDeus.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "donde": "app/datos/horas.json, tiempo/Ordinario/21/4/oficio/lectura2",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "segunda lectura del Oficio, tiempo ordinario",
+    "territorio": "MX"
+   },
+   "incipit_la": "Útinam me illuc dignáres adscíscere ad illum fontem, Deus miséricors, ",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Ojalá te dignaras, Dios de misericordia y Señor de todo consuelo, hacerme llegar hasta aquella fuente, para que en ella pudiera, junto con todos los sedientos, beber del agua viva en la fuente viva y, saciado con su abundante suavidad, me adhiriera con fuerza cada vez mayor a un tal manantial y pudiera decir: «¡Cuán dulce es la fuente del agua viva, cuyo manantial brota para comunicar vida eterna!»"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oh Señor, tú mismo eres aquella fuente que, aunque siempre bebamos de ella, siempre debemos estar deseando. Señor Jesucristo, danos sin cesar de ese agua para que brote en nuestro interior una fuente de agua viva que nos comunique la vida eterna. Pido cosas ciertamente grandes, ¿quién lo negará? Pero tú, Rey de la gloria, nos prometes dones excelsos y te complaces en dárnoslos: nada hay más excelso que tú mismo, y tú has querido darte y entregarte a nosotros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Por eso te pedimos que nos enseñes a valorar lo que amamos, que eres tú mismo, pues nuestro amor no desea bien alguno fuera de ti. Tú eres, Señor, todo nuestro bien, nuestra vida y nuestra luz, nuestra salvación, nuestro alimento y nuestra bebida. Infunde en nuestro corazón, Señor Jesús, la suavidad de tu Espíritu y hiere nuestra alma con tu amor para que cada uno de nosotros pueda decir con toda verdad: «Muéstrame dónde está el amor de mi alma, porque desfallezco, herido de amor.»"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Deseo, Señor, desfallecer herido de esta forma. Dichosa el alma a quien de esta manera ha herido el amor: esta alma busca la fuente y bebe, siempre, sin embargo, bebiendo tiene sed, deseando encuentra agua, teniendo sed siempre bebe; así, amando siempre busca y cuando es herida es sanada. Ojalá se digne herirnos de este modo nuestro Dios y Señor Jesucristo, el piadoso y poderoso médico de nuestras almas, que es uno con el Padre y el Espíritu Santo por los siglos de los siglos. Amén."
       ]
      ]
     ]
@@ -3286,6 +6572,1271 @@
     ]
    ],
    "tes": "Te adoro con devoción"
+  },
+  "Hymni/CorpusChristi/LaudaSion.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "donde": "misalito mensual, junio de 2023, 2025 y 2026",
+    "obra": "Leccionario en uso en México",
+    "oficial": true,
+    "que_es": "la secuencia del Santísimo Cuerpo y Sangre de Cristo",
+    "territorio": "MX"
+   },
+   "incipit_la": "Lauda Sion Salvatórem, lauda ducem et pastórem, in hymnis et cánticis.",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Al Salvador alabemos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "que es nuestro pastor y guía."
+      ]
+     ],
+     [
+      [
+       0,
+       "Alabémoslo con himnos"
+      ]
+     ],
+     [
+      [
+       0,
+       "y canciones de alegría."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Alabémoslo sin límites"
+      ]
+     ],
+     [
+      [
+       0,
+       "y con nuestras fuerzas todas;"
+      ]
+     ],
+     [
+      [
+       0,
+       "pues tan grande es el Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "que nuestra alabanza es poca."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Gustosos hoy aclamamos"
+      ]
+     ],
+     [
+      [
+       0,
+       "a Cristo, que es nuestro pan,"
+      ]
+     ],
+     [
+      [
+       0,
+       "pues él es el pan de vida,"
+      ]
+     ],
+     [
+      [
+       0,
+       "que nos da vida inmortal."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Doce eran los que cenaban"
+      ]
+     ],
+     [
+      [
+       0,
+       "y les dio pan a los doce."
+      ]
+     ],
+     [
+      [
+       0,
+       "Doce entonces lo comieron,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y, después, todos los hombres."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sea plena la alabanza"
+      ]
+     ],
+     [
+      [
+       0,
+       "y llena de alegres cantos;"
+      ]
+     ],
+     [
+      [
+       0,
+       "que nuestra alma se desborde"
+      ]
+     ],
+     [
+      [
+       0,
+       "en todo un concierto santo."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Hoy celebramos con gozo"
+      ]
+     ],
+     [
+      [
+       0,
+       "la gloriosa institución"
+      ]
+     ],
+     [
+      [
+       0,
+       "de este banquete divino,"
+      ]
+     ],
+     [
+      [
+       0,
+       "el banquete del Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Esta es la nueva Pascua,"
+      ]
+     ],
+     [
+      [
+       0,
+       "Pascua del único Rey,"
+      ]
+     ],
+     [
+      [
+       0,
+       "que termina con la alianza"
+      ]
+     ],
+     [
+      [
+       0,
+       "tan pesada de la ley."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Esto nuevo, siempre nuevo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "es la luz de la verdad,"
+      ]
+     ],
+     [
+      [
+       0,
+       "que sustituye a lo viejo"
+      ]
+     ],
+     [
+      [
+       0,
+       "con reciente claridad."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "En aquella última cena"
+      ]
+     ],
+     [
+      [
+       0,
+       "Cristo hizo la maravilla"
+      ]
+     ],
+     [
+      [
+       0,
+       "de dejar a sus amigos"
+      ]
+     ],
+     [
+      [
+       0,
+       "el memorial de su vida."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Enseñados por la Iglesia,"
+      ]
+     ],
+     [
+      [
+       0,
+       "consagramos pan y vino,"
+      ]
+     ],
+     [
+      [
+       0,
+       "que a los hombres nos redimen,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y dan fuerza en el camino."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Es un dogma del cristiano"
+      ]
+     ],
+     [
+      [
+       0,
+       "que el pan se convierte en carne,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y lo que antes era vino"
+      ]
+     ],
+     [
+      [
+       0,
+       "queda convertido en sangre."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Hay cosas que no entendemos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "pues no alcanza la razón;"
+      ]
+     ],
+     [
+      [
+       0,
+       "mas si las vemos con fe,"
+      ]
+     ],
+     [
+      [
+       0,
+       "entrarán al corazón."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Bajo símbolos diversos"
+      ]
+     ],
+     [
+      [
+       0,
+       "y en diferentes figuras,"
+      ]
+     ],
+     [
+      [
+       0,
+       "se esconden ciertas verdades"
+      ]
+     ],
+     [
+      [
+       0,
+       "maravillosas, profundas."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Su sangre es nuestra bebida;"
+      ]
+     ],
+     [
+      [
+       0,
+       "su carne, nuestro alimento;"
+      ]
+     ],
+     [
+      [
+       0,
+       "pero en el pan o en el vino"
+      ]
+     ],
+     [
+      [
+       0,
+       "Cristo está todo completo."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Quien lo come, no lo rompe,"
+      ]
+     ],
+     [
+      [
+       0,
+       "no lo parte ni divide;"
+      ]
+     ],
+     [
+      [
+       0,
+       "él es el todo y la parte;"
+      ]
+     ],
+     [
+      [
+       0,
+       "vivo está en quien lo recibe."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Puede ser tan sólo uno"
+      ]
+     ],
+     [
+      [
+       0,
+       "el que se acerca al altar,"
+      ]
+     ],
+     [
+      [
+       0,
+       "o pueden ser multitudes:"
+      ]
+     ],
+     [
+      [
+       0,
+       "Cristo no se acabará."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Lo comen buenos y malos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "con provecho diferente;"
+      ]
+     ],
+     [
+      [
+       0,
+       "no es lo mismo tener vida"
+      ]
+     ],
+     [
+      [
+       0,
+       "que ser condenado a muerte."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "A los malos les da muerte"
+      ]
+     ],
+     [
+      [
+       0,
+       "y a los buenos les da vida."
+      ]
+     ],
+     [
+      [
+       0,
+       "¡Qué efecto tan diferente"
+      ]
+     ],
+     [
+      [
+       0,
+       "tiene la misma comida!"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Si lo parten, no te apures;"
+      ]
+     ],
+     [
+      [
+       0,
+       "sólo parten lo exterior;"
+      ]
+     ],
+     [
+      [
+       0,
+       "en el mínimo fragmento"
+      ]
+     ],
+     [
+      [
+       0,
+       "entero late el Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Cuando parten lo exterior,"
+      ]
+     ],
+     [
+      [
+       0,
+       "sólo parten lo que has visto;"
+      ]
+     ],
+     [
+      [
+       0,
+       "no es una disminución"
+      ]
+     ],
+     [
+      [
+       0,
+       "de la persona de Cristo."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "El pan que del cielo baja"
+      ]
+     ],
+     [
+      [
+       0,
+       "es comida de viajeros."
+      ]
+     ],
+     [
+      [
+       0,
+       "Es un pan para los hijos."
+      ]
+     ],
+     [
+      [
+       0,
+       "¡No hay que tirarlo a los perros!"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Isaac, el inocente,"
+      ]
+     ],
+     [
+      [
+       0,
+       "es figura de este pan,"
+      ]
+     ],
+     [
+      [
+       0,
+       "con el cordero de Pascua"
+      ]
+     ],
+     [
+      [
+       0,
+       "y el misterioso maná."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ten compasión de nosotros,"
+      ]
+     ],
+     [
+      [
+       0,
+       "buen pastor, pan verdadero."
+      ]
+     ],
+     [
+      [
+       0,
+       "Apaciéntanos y cuídanos"
+      ]
+     ],
+     [
+      [
+       0,
+       "y condúcenos al cielo."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Todo lo puedes y sabes,"
+      ]
+     ],
+     [
+      [
+       0,
+       "pastor de ovejas, divino."
+      ]
+     ],
+     [
+      [
+       0,
+       "Concédenos en el cielo"
+      ]
+     ],
+     [
+      [
+       0,
+       "gozar la herencia contigo."
+      ]
+     ],
+     [
+      [
+       0,
+       "Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Al Salvador alabemos"
+  },
+  "Hymni/OmnesSancti/DiesIrae.html#0": {
+   "fuente": {
+    "autoridad": "P. Remigio Vilariño, S. J.",
+    "donde": "Día de Ánimas, pp. 310-312",
+    "obra": "El Caballero Cristiano, devocionario (1923), Día de Ánimas, pp. 310-312",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/el-caballero-cristiano-devocionario_compress"
+   },
+   "incipit_la": "Dies iræ, dies illa, solvet sǽculum in favílla, teste David cum Sibýll",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "¡Día de ira aquel día!"
+      ]
+     ],
+     [
+      [
+       0,
+       "reducirá el mundo a cenizas:"
+      ]
+     ],
+     [
+      [
+       0,
+       "testigo, David con la Sibila."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Cuánto temblor ha de haber"
+      ]
+     ],
+     [
+      [
+       0,
+       "cuando el juez ha de venir"
+      ]
+     ],
+     [
+      [
+       0,
+       "a examinarlo todo estrechamente!"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Una trompeta esparciendo son maravilloso"
+      ]
+     ],
+     [
+      [
+       0,
+       "por los sepulcros de las regiones,"
+      ]
+     ],
+     [
+      [
+       0,
+       "los reunirá a todos delante del trono."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "La muerte y la naturaleza quedarán estupefactas"
+      ]
+     ],
+     [
+      [
+       0,
+       "cuando resuciten las criaturas"
+      ]
+     ],
+     [
+      [
+       0,
+       "para responder al juez."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Se presentará el libro escrito"
+      ]
+     ],
+     [
+      [
+       0,
+       "en el que se contiene todo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "por el que se ha de juzgar al mundo."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Así, pues, que el juez se siente,"
+      ]
+     ],
+     [
+      [
+       0,
+       "todo lo que está latente aparecerá;"
+      ]
+     ],
+     [
+      [
+       0,
+       "nada permanecerá sin castigo."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¿Qué voy a decir yo entonces, miserable?"
+      ]
+     ],
+     [
+      [
+       0,
+       "¿a qué patrón he de rogar,"
+      ]
+     ],
+     [
+      [
+       0,
+       "cuando apenas el justo estará seguro?"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Rey de tremenda majestad,"
+      ]
+     ],
+     [
+      [
+       0,
+       "que a los que se han de salvar los salvas gratis,"
+      ]
+     ],
+     [
+      [
+       0,
+       "sálvame, fuente de piedad."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Acuérdate, Jesús piadoso,"
+      ]
+     ],
+     [
+      [
+       0,
+       "que yo soy la causa de tu viaje;"
+      ]
+     ],
+     [
+      [
+       0,
+       "no me pierdas en aquel día."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Buscándome te sentaste cansado:"
+      ]
+     ],
+     [
+      [
+       0,
+       "me redimiste, padeciendo cruz:"
+      ]
+     ],
+     [
+      [
+       0,
+       "tanto trabajo no sea inútil."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Justo juez de la venganza,"
+      ]
+     ],
+     [
+      [
+       0,
+       "hazme merced del perdón"
+      ]
+     ],
+     [
+      [
+       0,
+       "antes del día de la cuenta."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Gimo como reo:"
+      ]
+     ],
+     [
+      [
+       0,
+       "por la culpa se ruboriza mi rostro:"
+      ]
+     ],
+     [
+      [
+       0,
+       "ya que suplico, perdóname, Dios."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Tú, que a María absolviste"
+      ]
+     ],
+     [
+      [
+       0,
+       "y al ladrón le oíste,"
+      ]
+     ],
+     [
+      [
+       0,
+       "a mí también esperanza me diste."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Mis preces no son dignas;"
+      ]
+     ],
+     [
+      [
+       0,
+       "pero tú, bueno, haz benignamente"
+      ]
+     ],
+     [
+      [
+       0,
+       "que no arda en el fuego perenne."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Entre las ovejas dame lugar,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y de los cabritos apártame,"
+      ]
+     ],
+     [
+      [
+       0,
+       "colocándome en la parte derecha."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Rechazados los malditos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y a las llamas dolorosas destinados,"
+      ]
+     ],
+     [
+      [
+       0,
+       "llámame con los benditos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ruégote suplicante e inclinado,"
+      ]
+     ],
+     [
+      [
+       0,
+       "deshecho el corazón como ceniza:"
+      ]
+     ],
+     [
+      [
+       0,
+       "ten cuidado de mi fin."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Lacrimoso día aquel"
+      ]
+     ],
+     [
+      [
+       0,
+       "en que resucitará del polvo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "para ser juzgado, el hombre reo."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Perdónale, pues, oh Dios."
+      ]
+     ],
+     [
+      [
+       0,
+       "Piadoso Jesús, Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "dales el descanso. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Día de ira"
+  },
+  "Hymni/Paschale/VictimaePaschali.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "aviso": "El oficio la reparte entre dos días de la octava, y aquí va junta.",
+    "donde": "app/datos/horas.json, tiempo/Pascua/@/miercoles de la octava de pascua/oficio/himno; app/datos/horas.json, tiempo/Pascua/@/viernes de la octava de pascua/oficio/himno",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "himno del Oficio en la octava de Pascua",
+    "territorio": "MX"
+   },
+   "incipit_la": "Víctimæ Pascháli laudes ímmolent Christiáni. Agnus redémit oves: Chris",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Ofrezcan los cristianos"
+      ]
+     ],
+     [
+      [
+       0,
+       "ofrendas de alabanza"
+      ]
+     ],
+     [
+      [
+       0,
+       "a gloria de la Víctima"
+      ]
+     ],
+     [
+      [
+       0,
+       "propicia de la Pascua."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Cordero sin pecado"
+      ]
+     ],
+     [
+      [
+       0,
+       "que a las ovejas salva,"
+      ]
+     ],
+     [
+      [
+       0,
+       "a Dios y a los culpables"
+      ]
+     ],
+     [
+      [
+       0,
+       "unió con nueva alianza."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Lucharon vida y muerte"
+      ]
+     ],
+     [
+      [
+       0,
+       "en singular batalla,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y, muerto el que es la Vida,"
+      ]
+     ],
+     [
+      [
+       0,
+       "triunfante se levanta."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¿Qué has visto de camino,"
+      ]
+     ],
+     [
+      [
+       0,
+       "María, en la mañana?"
+      ]
+     ],
+     [
+      [
+       0,
+       "A mi Señor glorioso,"
+      ]
+     ],
+     [
+      [
+       0,
+       "la tumba abandonada,"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "los ángeles testigos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "sudarios y mortaja."
+      ]
+     ],
+     [
+      [
+       0,
+       "¡Resucitó de veras"
+      ]
+     ],
+     [
+      [
+       0,
+       "mi amor y mi esperanza!"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Venid a Galilea,"
+      ]
+     ],
+     [
+      [
+       0,
+       "allí el Señor aguarda;"
+      ]
+     ],
+     [
+      [
+       0,
+       "allí veréis los suyos"
+      ]
+     ],
+     [
+      [
+       0,
+       "la gloria de la Pascua."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Primicia de los muertos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "sabemos por tu gracia"
+      ]
+     ],
+     [
+      [
+       0,
+       "que estás resucitado;"
+      ]
+     ],
+     [
+      [
+       0,
+       "la muerte en ti no manda."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Rey vencedor, apiádate"
+      ]
+     ],
+     [
+      [
+       0,
+       "de la miseria humana"
+      ]
+     ],
+     [
+      [
+       0,
+       "y da a tus fieles parte"
+      ]
+     ],
+     [
+      [
+       0,
+       "en tu victoria santa. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": null
   },
   "Hymni/Pentecoste/VSS-2.html#0": {
    "fuente": {
@@ -3693,6 +8244,977 @@
    ],
    "tes": "Veni Creator"
   },
+  "Hymni/Quadragesimae/AudiBC.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "donde": "app/datos/horas.json, tiempo/Cuaresma/1/0/visperas/himno",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "himno de Vísperas en Cuaresma",
+    "territorio": "MX"
+   },
+   "incipit_la": "Audi, benígne Cónditor, nostras preces cum flétibus, sacráta in abstin",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Oh bondadoso Creador, escucha"
+      ]
+     ],
+     [
+      [
+       0,
+       "la voz de nuestras súplicas y el llanto"
+      ]
+     ],
+     [
+      [
+       0,
+       "que, mientras dura el sacrosanto ayuno"
+      ]
+     ],
+     [
+      [
+       0,
+       "de estos cuarenta días, derramamos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "A ti, que escrutas nuestros corazones"
+      ]
+     ],
+     [
+      [
+       0,
+       "y que conoces todas sus flaquezas,"
+      ]
+     ],
+     [
+      [
+       0,
+       "nos dirigimos para suplicarte"
+      ]
+     ],
+     [
+      [
+       0,
+       "la gracia celestial de tu indulgencia."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Mucho ha sido, en verdad, lo que pecamos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "pero estamos, al fin, arrepentidos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y te pedimos, por tu excelso nombre,"
+      ]
+     ],
+     [
+      [
+       0,
+       "que nos cures los males que sufrimos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Haz que, contigo ya reconciliados,"
+      ]
+     ],
+     [
+      [
+       0,
+       "podamos dominar a nuestros cuerpos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y, llenos de tu amor y de tu gracia,"
+      ]
+     ],
+     [
+      [
+       0,
+       "no pequen más los corazones nuestros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oh Trinidad Santísima, concédenos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "oh simplicísima Unidad, otórganos"
+      ]
+     ],
+     [
+      [
+       0,
+       "que los efectos de la penitencia"
+      ]
+     ],
+     [
+      [
+       0,
+       "de estos días nos sean provechosos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": null
+  },
+  "Hymni/Quadragesimae/GloriaLaus.html#0": {
+   "fuente": {
+    "autoridad": "Traducción de 1792",
+    "aviso": "La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "Domingo de Ramos, p. 28",
+    "obra": "Oficio de la Semana Santa, traducido al castellano e ilustrado con notas (1792), Domingo de Ramos, p. 28",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/HBan0089"
+   },
+   "incipit_la": "Glória, laus et honor tibi sit, Rex Christe, Redémptor: Cui pueríle de",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Gloria, alabanza y honor sea a ti, oh Rey y Redentor Jesucristo, a quien consagró píos loores la graciosa devoción de los niños."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Gloria, alabanza, etc."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Tú eres Rey de Israel, e Hijo esclarecido de David, bendito Rey, que vienes en nombre del Señor."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Gloria, alabanza, etc."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "En las alturas te alaban todas las celestiales jerarquías: y en la tierra el hombre mortal con todas las demás criaturas."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Gloria, alabanza, etc."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "La plebe Hebrea te sale a recibir con palmas; y nosotros aquí nos presentamos a ti con ruegos, votos e himnos."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Gloria, alabanza, etc."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Aquéllos te tributaban loores, cuando ibas a padecer: nosotros te cantamos con dulces versos, Rey inmortal."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Gloria, alabanza, etc."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Aquéllos te agradaron: agrádete también nuestra devoción, oh Rey bueno, Rey benigno, a quien todo lo bueno agrada."
+      ]
+     ],
+     [
+      [
+       0,
+       "R. Gloria, alabanza, etc."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Gloria, alabanza y honor"
+  },
+  "Hymni/Quadragesimae/PangeF.html#0": {
+   "fuente": {
+    "autoridad": "Traducción de 1792",
+    "aviso": "Traduce el texto del Misal de entonces, que en dos sitios no es el del latín de aquí: en la séptima estrofa («Abrevado con hiel…») y en la última. El libro pone «Oh cruz fiel» al principio, como estribillo; aquí va en el lugar que tiene en el himno. La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "Viernes Santo, pp. 343-346",
+    "obra": "Oficio de la Semana Santa, traducido al castellano e ilustrado con notas (1792), Viernes Santo, pp. 343-346",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/HBan0089"
+   },
+   "incipit_la": "Pange, lingua, gloriósi prǿlium certáminis, et super Crucis trophǽo di",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Canta, oh lengua, las victorias del más glorioso combate: di el ilustre triunfo que el Salvador del mundo alcanzó sobre la cruz, y cómo venció siendo crucificado."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Compadecido el Criador del engaño con que nuestro primer padre incurrió en la muerte por el bocado de la dañosa fruta, escogió desde entonces este árbol para reparar los daños del primero."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "El orden de nuestra salud pedía que así se hiciese, para que la sabiduría eterna confundiese con arte la astucia del engañoso impostor, y sacase medicina de donde el enemigo había sacado el daño."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Llegada, pues, la plenitud del tiempo establecido, fue enviado desde el trono del Padre el Hijo, Criador del mundo, y nació hecho carne en las entrañas de una Virgen."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Llora en su infancia entre las estrechuras de un pesebre: la Virgen Madre envuelve su cuerpecito con unos pobres pañales, y con una apretada faja ciñe las manos y los pies de Dios."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Cumplidos ya los treinta años, y en ellos el tiempo de su vida mortal, entregándose voluntariamente a padecer el Salvador, subió como cordero al árbol de la cruz para ser crucificado."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Abrevado con hiel ¡cómo desfallece! Las espinas, los clavos y la lanza traspasaron su delicado cuerpo: corre sangre y agua; ¡oh, con qué raudal son lavados la tierra, el mar, los astros y el mundo todo!"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oh cruz fiel, tú eres entre todos los árboles el más ilustre. Ningún bosque ha producido otro semejante en la hoja, en la flor, ni en el fruto. Dulce leño, que con dulces clavos sostienes dulce peso."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Oh árbol elevado, inclina tus ramas, ablanda tus entrañas duras, suavícese aquella rigidez que te dio naturaleza, y extiende dulcemente en ti los miembros del Rey Soberano."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sólo tú fuiste digno de llevar la víctima de todo el mundo, y de ser el arca que preparase puerto al mundo, que había naufragado: tú fuiste bañado con la sagrada sangre, que derramó el cuerpo del cordero."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Gloria eterna sea dada a la Santísima Trinidad, igualmente al Padre que al Hijo, y al Espíritu Santo: el nombre del Uno y Trino sea alabado en todo el universo. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Canta, oh lengua (Venancio Fortunato)"
+  },
+  "Hymni/Quadragesimae/Vexilla.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "aviso": "El oficio no trae tres estrofas del latín: «Confíxa clavis», «Fundis aróma» y «Salve, ara».",
+    "donde": "app/datos/horas.json, tiempo/Cuaresma/5/6/visperas/himno",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "himno de Vísperas en Semana Santa",
+    "territorio": "MX"
+   },
+   "incipit_la": "Vexílla Regis pródeunt; fulget Crucis mystérium, quo carne carnis cónd",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Las banderas reales se adelantan"
+      ]
+     ],
+     [
+      [
+       0,
+       "y la cruz misteriosa en ellas brilla:"
+      ]
+     ],
+     [
+      [
+       0,
+       "la cruz en que la vida sufrió muerte"
+      ]
+     ],
+     [
+      [
+       0,
+       "y en que, sufriendo muerte, nos dio vida."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ella sostuvo el sacrosanto cuerpo"
+      ]
+     ],
+     [
+      [
+       0,
+       "que, al ser herido por la lanza dura,"
+      ]
+     ],
+     [
+      [
+       0,
+       "derramó sangre y agua en abundancia"
+      ]
+     ],
+     [
+      [
+       0,
+       "para lavar con ellas nuestras culpas."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "En ella se cumplió perfectamente"
+      ]
+     ],
+     [
+      [
+       0,
+       "lo que David profetizó en su verso,"
+      ]
+     ],
+     [
+      [
+       0,
+       "cuando dijo a los pueblos de la tierra:"
+      ]
+     ],
+     [
+      [
+       0,
+       "«Nuestro Dios reinará desde un madero.»"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Árbol lleno de luz, árbol hermoso,"
+      ]
+     ],
+     [
+      [
+       0,
+       "árbol ornado con la regia púrpura,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y destinado a que su tronco digno"
+      ]
+     ],
+     [
+      [
+       0,
+       "sintiera el roce de la carne pura!"
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Dichosa cruz que con tus brazos firmes,"
+      ]
+     ],
+     [
+      [
+       0,
+       "en que estuvo colgado nuestro precio,"
+      ]
+     ],
+     [
+      [
+       0,
+       "fuiste balanza para el cuerpo santo"
+      ]
+     ],
+     [
+      [
+       0,
+       "que arrebató su presa a los infiernos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "A ti, que eres la única esperanza,"
+      ]
+     ],
+     [
+      [
+       0,
+       "te ensalzamos, oh cruz, y te rogamos"
+      ]
+     ],
+     [
+      [
+       0,
+       "que acrecientes la gracia de los justos"
+      ]
+     ],
+     [
+      [
+       0,
+       "y borres los delitos de los malos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Recibe, oh Trinidad, fuente salubre,"
+      ]
+     ],
+     [
+      [
+       0,
+       "la alabanza de todos los espíritus,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y tú que con tu cruz nos das triunfo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "añádenos el premio, oh Jesucristo. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": null
+  },
+  "Hymni/Triduum/Pange.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "donde": "app/datos/horas.json, santoral/06-23/el santisimo cuerpo y sangre de cristo/visperas/himno",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "himno de Vísperas del Santísimo Cuerpo y Sangre de Cristo",
+    "territorio": "MX"
+   },
+   "incipit_la": "Pange, lingua, gloriósi Córporis mystérium, Sanguinísque pretiósi, que",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Publica, lengua, y canta"
+      ]
+     ],
+     [
+      [
+       0,
+       "el misterio del cuerpo glorioso"
+      ]
+     ],
+     [
+      [
+       0,
+       "y de la sangre santa"
+      ]
+     ],
+     [
+      [
+       0,
+       "que dio por mi reposo"
+      ]
+     ],
+     [
+      [
+       0,
+       "el fruto de aquel vientre generoso."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "A todos nos fue dado,"
+      ]
+     ],
+     [
+      [
+       0,
+       "de la Virgen purísima María"
+      ]
+     ],
+     [
+      [
+       0,
+       "por todos engendrado;"
+      ]
+     ],
+     [
+      [
+       0,
+       "y mientras acá vivía"
+      ]
+     ],
+     [
+      [
+       0,
+       "su celestial doctrina esparcía."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "De allí en nueva manera"
+      ]
+     ],
+     [
+      [
+       0,
+       "dio fin maravilloso a su jornada"
+      ]
+     ],
+     [
+      [
+       0,
+       "la noche ya postrera,"
+      ]
+     ],
+     [
+      [
+       0,
+       "la noche deseada,"
+      ]
+     ],
+     [
+      [
+       0,
+       "estando ya la cena aparejada."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Convida a sus hermanos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y, cumplida la sombra y ley primero,"
+      ]
+     ],
+     [
+      [
+       0,
+       "con sus sagradas manos"
+      ]
+     ],
+     [
+      [
+       0,
+       "por el legal cordero"
+      ]
+     ],
+     [
+      [
+       0,
+       "les da a comer su cuerpo verdadero."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Aquella criadora"
+      ]
+     ],
+     [
+      [
+       0,
+       "Palabra, con palabra, sin mudarse,"
+      ]
+     ],
+     [
+      [
+       0,
+       "lo que era pan agora"
+      ]
+     ],
+     [
+      [
+       0,
+       "en carne hace tornarse"
+      ]
+     ],
+     [
+      [
+       0,
+       "y el vino en propia sangre trastornarse."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Y puesto que el grosero"
+      ]
+     ],
+     [
+      [
+       0,
+       "sentido se acobarda y desfallece,"
+      ]
+     ],
+     [
+      [
+       0,
+       "el corazón insano"
+      ]
+     ],
+     [
+      [
+       0,
+       "por eso no enflaquece,"
+      ]
+     ],
+     [
+      [
+       0,
+       "porque la fe le anima y favorece."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Honremos pues, echados"
+      ]
+     ],
+     [
+      [
+       0,
+       "por tierra, tan divino sacramento,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y queden desechados,"
+      ]
+     ],
+     [
+      [
+       0,
+       "pues vino el cumplimiento,"
+      ]
+     ],
+     [
+      [
+       0,
+       "los ritos del antiguo Testamento."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Y si el sentido queda"
+      ]
+     ],
+     [
+      [
+       0,
+       "pasmado de tan alta y nueva cosa,"
+      ]
+     ],
+     [
+      [
+       0,
+       "lo que él no puede pueda,"
+      ]
+     ],
+     [
+      [
+       0,
+       "ose lo que él no osa,"
+      ]
+     ],
+     [
+      [
+       0,
+       "la fe determinada y animosa."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Gloria al Omnipotente,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y al gran Engendrador y al Engendrado,"
+      ]
+     ],
+     [
+      [
+       0,
+       "y al inefablemente"
+      ]
+     ],
+     [
+      [
+       0,
+       "de entrambos inspirado"
+      ]
+     ],
+     [
+      [
+       0,
+       "igual loor, igual honor sea dado! Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": null
+  },
+  "Hymni/Triduum/UbiCaritas.html#0": {
+   "fuente": {
+    "autoridad": "Traducción de 1792",
+    "aviso": "La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "Jueves Santo, en el lavatorio, pp. 246-247",
+    "obra": "Oficio de la Semana Santa, traducido al castellano e ilustrado con notas (1792), Jueves Santo, en el lavatorio, pp. 246-247",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/HBan0089"
+   },
+   "incipit_la": "Ubi cáritas et amor, Deus ibi est. Congregávit nos in unum Christi amo",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Donde hay caridad y amor, allí está Dios."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "El amor de Cristo nos unió."
+      ]
+     ],
+     [
+      [
+       0,
+       "Alegrémonos y gocémonos en él."
+      ]
+     ],
+     [
+      [
+       0,
+       "Temamos y amemos al Dios vivo."
+      ]
+     ],
+     [
+      [
+       0,
+       "Y amémonos con corazón sencillo."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Donde hay caridad y amor, allí está Dios."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Así que cuando nos unimos,"
+      ]
+     ],
+     [
+      [
+       0,
+       "procuremos no separarnos en el espíritu."
+      ]
+     ],
+     [
+      [
+       0,
+       "Acábense las contiendas maliciosas, acábense las discordias."
+      ]
+     ],
+     [
+      [
+       0,
+       "Y esté en medio de nosotros Cristo Dios nuestro."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Donde hay caridad y amor, allí está Dios."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Veamos también junto con los bienaventurados"
+      ]
+     ],
+     [
+      [
+       0,
+       "tu rostro en la gloria, oh Cristo Dios nuestro."
+      ]
+     ],
+     [
+      [
+       0,
+       "¡Gozo santo que no cabe en humano sentido!"
+      ]
+     ],
+     [
+      [
+       0,
+       "Por infinitos siglos de siglos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Donde hay caridad y amor"
+  },
   "Ioseph/AdTe.html#0": {
    "fuente": {
     "autoridad": "EWTN (Eternal Word Television Network)",
@@ -3836,6 +9358,97 @@
     ]
    ],
    "tes": "Alma de Cristo"
+  },
+  "PostMissam/DNIC.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "aviso": "Es la forma del Misal de hoy, que nombra también la Sangre y no lleva la frase «quod ego indígnus súmere præsúmpsi».",
+    "donde": "app/datos/ordinario.json, rúbrica 131",
+    "obra": "Misal Romano, traducción litúrgica aprobada para México",
+    "oficial": true,
+    "que_es": "oración del sacerdote antes de comulgar",
+    "territorio": "MX"
+   },
+   "incipit_la": "Dómine Jesu Christe, Fili Dei vivi, qui ex voluntáte Patris, cooperánt",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Señor Jesucristo, Hijo de Dios vivo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "que por voluntad del Padre,"
+      ]
+     ],
+     [
+      [
+       0,
+       "cooperando el Espíritu Santo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "diste con tu muerte la vida al mundo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "líbrame, por la recepción de tu Cuerpo y de tu Sangre,"
+      ]
+     ],
+     [
+      [
+       0,
+       "de todas mis culpas y de todo mal."
+      ]
+     ],
+     [
+      [
+       0,
+       "Concédeme cumplir siempre tus mandamientos"
+      ]
+     ],
+     [
+      [
+       0,
+       "y jamás permitas que me separe de ti."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Señor Jesucristo, Hijo de Dios vivo"
+  },
+  "PostMissam/EnEgo.html#0": {
+   "fuente": {
+    "autoridad": "Traducción de la 13.ª edición romana, con licencia eclesiástica",
+    "aviso": "La ortografía y las formas del verbo («criastes») están puestas al uso de hoy; las palabras son las del libro.",
+    "donde": "pp. 117-118",
+    "obra": "Colección de oraciones y obras piadosas con indulgencias (Barcelona, Pablo Riera, 1860), pp. 117-118",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/coleccion-de-oraciones-y-obras-piadosas-con-indulegncias"
+   },
+   "incipit_la": "En ego, o bone et dulcíssime Jesu, ante conspéctum tuum génibus me pro",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "¡Oh bondadoso y dulcísimo Jesús! yo me postro a vuestra divina presencia, y con todo el fervor de mi alma os ruego y suplico que os dignéis grabar en mi corazón los más vivos sentimientos de fe, esperanza y caridad, un verdadero dolor de mis pecados y un firme propósito de nunca más ofenderos; mientras con el mayor afecto de mi alma y con toda la compasión de que soy capaz voy considerando vuestras cinco llagas, teniendo presente lo que ya de Vos, oh buen Jesús, decía el santo profeta David: «Han taladrado mis manos y mis pies; y han contado todos mis huesos.»"
+      ]
+     ]
+    ]
+   ],
+   "tes": "Oración a Jesús crucificado"
   },
   "PostMissam/Thomae.html#0": {
    "fuente": {
@@ -4673,7 +10286,7 @@
   "Psalmi/NovaVulgata/PsalmCXV.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
-    "donde": "app/datos/horas.json, salterio/Cuaresma/2/6/visperas",
+    "donde": "app/datos/horas.json, tiempo/Cuaresma/2/6/visperas/salmodia",
     "obra": "Liturgia de las Horas, edición en uso en México",
     "oficial": true,
     "que_es": "el salmo 115 del salterio",
@@ -4822,7 +10435,7 @@
   "Psalmi/NovaVulgata/PsalmCXXIX.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
-    "donde": "app/datos/horas.json, salterio/Ordinario/3/6/visperas",
+    "donde": "app/datos/horas.json, salterio/Cuaresma/1/3/completas",
     "obra": "Liturgia de las Horas, edición en uso en México",
     "oficial": true,
     "que_es": "el salmo 129 del salterio",
@@ -4953,7 +10566,7 @@
   "Psalmi/NovaVulgata/PsalmI.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
-    "donde": "app/datos/horas.json, salterio/Cuaresma/1/0/oficio",
+    "donde": "app/datos/horas.json, salterio/Ordinario/1/0/oficio",
     "obra": "Liturgia de las Horas, edición en uso en México",
     "oficial": true,
     "que_es": "el salmo 1 del salterio",
@@ -7493,7 +13106,7 @@
   "Psalmi/SixtoClementine/PsalmCXV.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
-    "donde": "app/datos/horas.json, salterio/Cuaresma/2/6/visperas",
+    "donde": "app/datos/horas.json, tiempo/Cuaresma/2/6/visperas/salmodia",
     "obra": "Liturgia de las Horas, edición en uso en México",
     "oficial": true,
     "que_es": "el salmo 115 del salterio",
@@ -7642,7 +13255,7 @@
   "Psalmi/SixtoClementine/PsalmCXXIX.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
-    "donde": "app/datos/horas.json, salterio/Ordinario/3/6/visperas",
+    "donde": "app/datos/horas.json, salterio/Cuaresma/1/3/completas",
     "obra": "Liturgia de las Horas, edición en uso en México",
     "oficial": true,
     "que_es": "el salmo 129 del salterio",
@@ -7773,7 +13386,7 @@
   "Psalmi/SixtoClementine/PsalmI.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
-    "donde": "app/datos/horas.json, salterio/Cuaresma/1/0/oficio",
+    "donde": "app/datos/horas.json, salterio/Ordinario/1/0/oficio",
     "obra": "Liturgia de las Horas, edición en uso en México",
     "oficial": true,
     "que_es": "el salmo 1 del salterio",
@@ -9591,6 +15204,53 @@
    ],
    "tes": null
   },
+  "Spiritus/VSS-3.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia Episcopal Española",
+    "donde": "app/datos/horas.json, santoral/05-25/santa maria magdalena de pazzi virgen/oficio/lectura2",
+    "obra": "Liturgia de las Horas, edición española",
+    "oficial": true,
+    "que_es": "segunda lectura de santa María Magdalena de Pazzi, 25 de mayo",
+    "territorio": "ES"
+   },
+   "incipit_la": "Veni, Sancte Spíritus. Véniat únio Patris, beneplácitum Verbi. Tu, Spí",
+   "paso": 3,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Ven, Espíritu Santo. Que venga la unión del Padre, el beneplácito del Verbo. Tú, Espíritu de la verdad, eres el premio de los santos, el refrigerio de las almas, la luz en las tinieblas, la riqueza de los pobres, el tesoro de los amantes, la hartura de los hambrientos; el consuelo de los peregrinos; eres, por fin, aquel en el que se contienen todos los tesoros."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ven, tú, el que, descendiendo sobre María, hiciste que el Verbo tomara carne; realiza en nosotros por la gracia lo mismo que realizaste en ella por la gracia y la naturaleza."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ven, tú, alimento de los pensamientos castos, fuente de toda misericordia, cúmulo de toda pureza."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ven, y llévate de nosotros todo aquello que nos impide el ser llevados por ti."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Ven, Espíritu Santo (santa María Magdalena de Pazzi)"
+  },
   "Symbola/Nicaenum.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
@@ -9819,6 +15479,301 @@
    ],
    "tes": null
   },
+  "Trinitas/Benedicite.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "donde": "app/datos/horas.json, salterio/Ordinario/3/0/laudes",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "cántico de Laudes del domingo",
+    "territorio": "MX"
+   },
+   "incipit_la": "Benedícite, ómnia ópera Dómini, Dómino; laudáte et superexaltáte eum i",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Creaturas todas del Señor, bendecid al Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "ensalzadlo con himnos por los siglos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ángeles del Señor, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "cielos, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Aguas del espacio, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "ejércitos del Señor, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sol y luna, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "astros del cielo, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Lluvia y rocío, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "vientos todos, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Fuego y calor, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "fríos y heladas, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Rocíos y nevadas, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "témpanos y hielos, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Escarchas y nieves, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "noche y día, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Luz y tinieblas, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "rayos y nubes, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Bendiga la tierra al Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "ensálcelo con himnos por los siglos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Montes y cumbres, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "cuanto germina en la tierra, bendiga al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Manantiales, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "mares y ríos, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Cetáceos y peces, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "aves del cielo, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Fieras y ganados, bendecid al Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "ensalzadlo con himnos por los siglos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Hijos de los hombres, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "bendiga Israel al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Sacerdotes del Señor, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "siervos del Señor, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Almas y espíritus justos, bendecid al Señor;"
+      ]
+     ],
+     [
+      [
+       0,
+       "santos y humildes de corazón, bendecid al Señor."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Ananías, Azarías y Misael, bendecid al Señor,"
+      ]
+     ],
+     [
+      [
+       0,
+       "ensalzadlo con himnos por los siglos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Bendigamos al Padre, al Hijo y al Espíritu Santo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "ensalcémoslo con himnos por los siglos."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Bendito el Señor en la bóveda del cielo,"
+      ]
+     ],
+     [
+      [
+       0,
+       "alabado y glorioso y ensalzado por los siglos."
+      ]
+     ]
+    ]
+   ],
+   "tes": null
+  },
   "Trinitas/Gloria.html#0": {
    "fuente": {
     "autoridad": "Conferencia del Episcopado Mexicano",
@@ -9962,6 +15917,69 @@
     ]
    ],
    "tes": null
+  },
+  "Trinitas/GratiarumActio.html#0": {
+   "fuente": {
+    "autoridad": "Conferencia del Episcopado Mexicano",
+    "donde": "app/datos/horas.json, santoral/04-29/santa catalina de siena virgen y doctora de la iglesia/oficio/lectura2",
+    "obra": "Liturgia de las Horas, edición en uso en México",
+    "oficial": true,
+    "que_es": "segunda lectura de santa Catalina de Siena, 29 de abril",
+    "territorio": "MX"
+   },
+   "incipit_la": "O déitas ætérna, o ætérna Trínitas, quæ per uniónem divínæ natúræ fecí",
+   "paso": 2,
+   "t": [
+    [
+     [
+      [
+       0,
+       "¡Oh Divinidad eterna, oh eterna Trinidad, que por la unión con tu divina naturaleza hiciste de tan gran precio la sangre de tu Hijo unigénito! Tú, Trinidad eterna, eres como un mar profundo, en el que cuanto más busco más encuentro, y cuanto más encuentro más te busco. Tú sacias el alma de una manera en cierto modo insaciable, ya que siempre queda con hambre y apetito, deseando con avidez que tu luz nos haga ver la luz, que eres tú misma."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Gusté y vi con la luz de mi inteligencia, ilustrada con tu luz, tu profundidad insondable, Trinidad eterna, y la belleza de tus creaturas: por esto, introduciéndome en ti, vi que era imagen tuya, y esto por un don que tú me has hecho, Padre eterno, don que procede de tu poder y de tu sabiduría, sabiduría que es atribuida por apropiación a tu Unigénito y el Espíritu Santo, que procede de ti, Padre, y de tu Hijo, me dio una voluntad capaz de amar."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Porque tú, Trinidad eterna, eres el hacedor, y yo la hechura: por esto he conocido con la luz que tú me has dado, al contemplar cómo me has creado de nuevo por la sangre del Hijo único, que estás enamorado de la belleza de tu hechura."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "¡Oh abismo, oh Trinidad eterna, oh Divinidad, oh mar profundo!: ¿qué don más grande podías otorgarme que el de ti mismo? Tú eres el fuego que arde constantemente sin consumirse; tú eres quien consumes con tu calor todo amor del alma a sí misma. Tú eres, además, el fuego que aleja toda frialdad, e iluminas las mentes con tu luz, esta luz con la que me has dado a conocer tu verdad."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "En esta luz, como en un espejo, te veo reflejado a ti, sumo bien, bien sobre todo bien, bien dichoso, bien incomprensible, bien inestimable, belleza sobre toda belleza, sabiduría sobre toda sabiduría: porque tú eres la misma sabiduría, tú el manjar de los ángeles, que por tu gran amor te has comunicado a los hombres."
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0,
+       "Tú eres la vestidura que cubre mi desnudez, tú sacias nuestra hambre con tu dulzura, porque eres dulce sin mezcla de amargor, ¡oh Trinidad eterna!"
+      ]
+     ]
+    ]
+   ],
+   "tes": "Acción de gracias a la Trinidad"
   },
   "Trinitas/Sanctus.html#0": {
    "fuente": {
@@ -10391,6 +16409,54 @@
     ]
    ],
    "tes": "Te Deum"
+  },
+  "Varia/CreatorIneff.html#0": {
+   "fuente": {
+    "autoridad": "P. Remigio Vilariño, S. J.",
+    "donde": "Oraciones varias",
+    "obra": "El Caballero Cristiano, devocionario (1923), Oraciones varias",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/el-caballero-cristiano-devocionario_compress"
+   },
+   "incipit_la": "Creátor ineffábilis, qui de thesáuris sapiéntiæ tuæ tres Angelórum hie",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "¡Oh inefable Criador nuestro, que con los tesoros de tu sabiduría formaste tres jerarquías de ángeles y las colocaste con orden admirable en el empíreo cielo, y distribuiste las partes de todo el universo, con suma elegancia! Tú, Señor, que eres la verdadera fuente de luz y de sabiduría y el soberano principio de todo: dígnate infundir sobre las tinieblas de mi entendimiento el rayo de tu claridad, removiendo de mí las dos clases de tinieblas en que he nacido: el pecado y la ignorancia. Tú, que haces elocuentes las lenguas de los infantes, instruye mi lengua y difunde en mis labios la gracia de tu bendición. Dame agudeza para entender, capacidad para retener, método y facultad para aprender, sutileza para interpretar, gracia y abundancia para hablar. Dame acierto al empezar, dirección al progresar y perfección al acabar. ¡Oh Señor! que vives y reinas, verdadero Dios y hombre, por los siglos de los siglos. Amén."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Oración de santo Tomás de Aquino para antes de estudiar"
+  },
+  "Varia/DICRex.html#0": {
+   "fuente": {
+    "autoridad": "P. Remigio Vilariño, S. J.",
+    "donde": "Día de Ánimas, ofertorio, pp. 312-313",
+    "obra": "El Caballero Cristiano, devocionario (1923), Día de Ánimas, ofertorio, pp. 312-313",
+    "oficial": false,
+    "que_es": "versión tradicional, de libro antiguo de dominio público",
+    "territorio": null,
+    "url": "https://archive.org/details/el-caballero-cristiano-devocionario_compress"
+   },
+   "incipit_la": "Dómine Jesu Christe, Rex glóriæ, líbera ánimas ómnium fidélium defunct",
+   "paso": 4,
+   "t": [
+    [
+     [
+      [
+       0,
+       "Señor nuestro Jesucristo, Rey de la gloria, libra a las almas de todos los fieles difuntos de las penas del infierno y de aquel profundo lago; líbralas de la boca del león; no las absorba el abismo, ni caigan en tinieblas; sino condúzcalas el príncipe San Miguel, a la santa luz, que en otro tiempo prometiste a Abrahán y a su descendencia."
+      ]
+     ]
+    ]
+   ],
+   "tes": "Señor nuestro Jesucristo, Rey de la gloria"
   },
   "Varia/Requiem.html#0": {
    "fuente": {

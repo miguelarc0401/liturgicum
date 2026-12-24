@@ -34,6 +34,7 @@ Entradas:
     TRABAJO/piezas_ecl.json                 las piezas, ya en eclesiástico
     app/datos/ordinario.json, horas.json    los libros aprobados de la app
     Enchiridion/datos/castellano_mano.json  lo buscado fuera, a mano
+    Enchiridion/datos/castellano_libros.json  lo copiado de libros antiguos
 
 Salida:
     Enchiridion/datos/castellano.json       todo junto, con su procedencia
@@ -45,6 +46,7 @@ Salida:
 
 import argparse
 import difflib
+import functools
 import io
 import json
 import os
@@ -71,7 +73,7 @@ MISAL = 'Misal Romano, traducción litúrgica aprobada para México'
 DE_LAS_HORAS = [
     ('BVM/SalveRegina.html#0', 'Dios te salve, Reina', None, None,
      'antífona final de la Santísima Virgen'),
-    ('BVM/AlmaRed.html#0', 'Madre del Redentor', None, None,
+    ('BVM/AlmaRed.html#0', 'Madre del Redentor, Virgen fecunda', None, None,
      'antífona final de la Santísima Virgen'),
     ('BVM/AveRegina.html#0', 'Salve, Reina de los cielos', None, None,
      'antífona final de la Santísima Virgen'),
@@ -89,6 +91,143 @@ DE_LAS_HORAS = [
     ('Cantici/Nunc.html#0', 'puedes dejar a tu siervo',
      r'(?i)cántico de simeón', r'(?i)^ant',
      'cántico evangélico de Completas'),
+]
+
+# Las piezas cuyo castellano está dentro de otra cosa: en el himno de un día,
+# en la segunda lectura de un santo que la escribió, en la colecta de una
+# misa. No llevan título que las delate, así que se dice el sitio exacto y la
+# frase por la que empieza y por la que acaba. Se cotejaron una a una con su
+# latín el 2026-12-24; lo que el castellano no trae va dicho en el aviso.
+#
+#   ('horas', ruta, desde, hasta)   un trozo de app/datos/horas.json
+#   ('misa', formulario, pieza)     una oración de app/datos/misa.json
+#   ('ordinario', rúbrica, desde, hasta)  un trozo de app/datos/ordinario.json
+#   'texto' o [[1, 'rúbrica']]      un renglón puesto aquí, y '' separa
+#
+# Si el libro se rehace y la ruta ya no está, el trozo se busca por su frase
+# en todo el oficio. Lo que en horas.json va con f = 'pdf' es la edición
+# española: entra por el paso 3 y diciéndolo.
+LARGA = ('Es la colecta del Misal, y termina con la conclusión larga con que '
+         'se dice en la misa.')
+CORPUS = 'santoral/06-23/el santisimo cuerpo y sangre de cristo/visperas/'
+DOLORES = 'santoral/09-15/nuestra senora de los dolores/'
+PAN = ['V. Nos has enviado, Señor, pan del cielo,',
+       'R. que encierra en sí toda delicia.']
+DE_CASA = [
+    ('Basics/VSS.html#0', 'Ven, Espíritu Santo',
+     'antífona de Vísperas y colecta de la misa del Espíritu Santo',
+     [('horas', 'tiempo/Pascua/7/6/visperas/cantico_evangelico',
+       'Ven, Espíritu Santo', 'fuego de tu amor'), '',
+      'V. Envía, Señor, tu Espíritu, y vivirán todas las cosas.',
+      'R. Y renovarás la faz de la tierra.', '', 'Oremos:', '',
+      ('misa', 'VI|6040DESA.html|0', 'colecta')],
+     'La antífona y la oración son las aprobadas; el versículo es el '
+     'tradicional, tomado de El Caballero Cristiano, del P. Vilariño (1923).'),
+    ('Cotidiana/ActionesNostras.html#0', 'Te rogamos, Señor, que inspires',
+     'colecta del jueves después de Ceniza',
+     [('misa', 'VII|7042TFJUDC.html|0', 'colecta')], LARGA),
+    ('Cotidiana/DeusO.html#0', None, 'oración de Laudes',
+     [('horas', 'tiempo/Ordinario/11/2/laudes/oracion', None, None)], None),
+    ('Cotidiana/Dirigere.html#0', None, 'oración de Laudes',
+     [('horas', 'tiempo/Ordinario/11/1/laudes/oracion', None, None)],
+     'El oficio la termina de otra manera que el latín de aquí.'),
+    ('Cotidiana/DDO.html#0', None, 'oración de Laudes',
+     [('horas', 'tiempo/Ordinario/10/1/laudes/oracion', None, None)], None),
+    ('PostMissam/DNIC.html#0', 'Señor Jesucristo, Hijo de Dios vivo',
+     'oración del sacerdote antes de comulgar',
+     [('ordinario', '131', 'Señor Jesucristo, Hijo de Dios vivo',
+       'me separe de ti.')],
+     'Es la forma del Misal de hoy, que nombra también la Sangre y no '
+     'lleva la frase «quod ego indígnus súmere præsúmpsi».'),
+    ('Hymni/Quadragesimae/AudiBC.html#0', None,
+     'himno de Vísperas en Cuaresma',
+     [('horas', 'tiempo/Cuaresma/1/0/visperas/himno', None, None)], None),
+    ('Hymni/Quadragesimae/Vexilla.html#0', None,
+     'himno de Vísperas en Semana Santa',
+     [('horas', 'tiempo/Cuaresma/5/6/visperas/himno', None, None)],
+     'El oficio no trae tres estrofas del latín: «Confíxa clavis», «Fundis '
+     'aróma» y «Salve, ara».'),
+    ('Hymni/Triduum/Pange.html#0', None,
+     'himno de Vísperas del Santísimo Cuerpo y Sangre de Cristo',
+     [('horas', CORPUS + 'himno', None, None)], None),
+    ('Hymni/Paschale/VictimaePaschali.html#0', None,
+     'himno del Oficio en la octava de Pascua',
+     [('horas', 'tiempo/Pascua/@/miercoles de la octava de pascua/oficio/'
+       'himno', None, 'triunfante se levanta.'), '',
+      ('horas', 'tiempo/Pascua/@/viernes de la octava de pascua/oficio/'
+       'himno', None, None)],
+     'El oficio la reparte entre dos días de la octava, y aquí va junta.'),
+    ('Trinitas/Benedicite.html#0', None, 'cántico de Laudes del domingo',
+     [('horas', 'salterio/Ordinario/3/0/laudes', 'Creaturas todas del Señor',
+       'ensalzado por los siglos.')], None),
+    ('Trinitas/GratiarumActio.html#0', 'Acción de gracias a la Trinidad',
+     'segunda lectura de santa Catalina de Siena, 29 de abril',
+     [('horas', 'santoral/04-29/santa catalina de siena virgen y doctora de '
+       'la iglesia/oficio/lectura2', '¡Oh Divinidad eterna', None)], None),
+    ('Filius/Aufer.html#0', 'Quita de mí, Señor, el corazón de piedra',
+     'segunda lectura del Oficio, tiempo ordinario',
+     [('horas', 'tiempo/Ordinario/18/4/oficio/lectura2',
+       'Quita de mí, Señor', None)],
+     'El oficio no trae la frase «da mihi cor novum, cor cárneum, cor '
+     'mundum».'),
+    ('Filius/DeusQPN.html#0', None, 'colecta del Miércoles Santo',
+     [('misa', 'VII|7080TXSESA.html|0', 'colecta')], LARGA),
+    ('Filius/OIneffabilis.html#0', 'Oh hermosura inefable',
+     'segunda lectura del Sagrado Corazón de Jesús',
+     [('horas', 'santoral/06-28/el sagrado corazon de jesus/oficio/lectura2',
+       '¡Oh hermosura inefable', 'tu luz nos hace ver la luz.')],
+     'El oficio trae una frase que no está en el latín de aquí: «Recrea con '
+     'el agua…».'),
+    ('Filius/TuEsDeus.html#0', None,
+     'segunda lectura del Oficio, tiempo ordinario',
+     [('horas', 'tiempo/Ordinario/21/4/oficio/lectura2',
+       'Ojalá te dignaras', None)], None),
+    ('Spiritus/VSS-3.html#0', 'Ven, Espíritu Santo (santa María Magdalena '
+     'de Pazzi)',
+     'segunda lectura de santa María Magdalena de Pazzi, 25 de mayo',
+     [('horas', 'santoral/05-25/santa maria magdalena de pazzi virgen/'
+       'oficio/lectura2', 'Ven, Espíritu Santo. Que venga',
+       'el ser llevados por ti.')], None),
+    ('Euch/SacrumConv.html#0', '¡Oh sagrado banquete!',
+     'antífona del Magníficat y colecta del Santísimo Cuerpo y Sangre de '
+     'Cristo',
+     [('horas', CORPUS + 'cantico_evangelico', '¡Oh sagrado banquete',
+       'futura gloria.'), ''] + PAN + ['', 'Oremos:', '',
+      ('misa', 'III|3033CFCORP.html|0', 'colecta'), '',
+      [[1, 'En tiempo pascual se dice esta oración:']], '',
+      ('misa', 'III|3022AVIPAS.html|0', 'poscomunion')],
+     'El versículo es el del Misal, en la antífona de comunión del domingo '
+     'XVIII del tiempo ordinario; la oración del tiempo pascual, la de '
+     'después de la comunión de la Vigilia pascual.'),
+    ('BVM/AveMarisStella.html#0', None,
+     'himno de Vísperas de la santísima Virgen',
+     [('horas', 'santoral/01-24/maria reina de la paz/visperas/himno',
+       None, None)], None),
+    ('BVM/SalveANobis.html#0', 'Te saludamos, María, Madre de Dios',
+     'segunda lectura de la Dedicación de Santa María, 5 de agosto',
+     [('horas', 'santoral/08-05/la dedicacion de la basilica de santa maria/'
+       'oficio/lectura2', 'Te saludamos, María, Madre de Dios, tesoro',
+       'a la conversión.'),
+      ('horas', 'santoral/08-05/la dedicacion de la basilica de santa maria/'
+       'oficio/lectura2', 'Por ti, el Hijo unigénito',
+       'por la santísima Trinidad.'),
+      ('horas', 'santoral/08-05/la dedicacion de la basilica de santa maria/'
+       'oficio/lectura2', 'Mirad: hoy todo el mundo se alegra', None)],
+     'De la homilía de san Cirilo de Alejandría se toma lo que está en el '
+     'latín de aquí.'),
+    ('BVM/SMDolorosa.html#0', 'La Madre piadosa estaba',
+     'himno de Nuestra Señora de los Dolores, en el Oficio y en Vísperas',
+     [('horas', DOLORES + 'oficio/himno', None,
+       'mas viva en él que conmigo.'), '',
+      'Y, porque a amarlo me anime,', 'en mi corazón imprime',
+      'las llagas que tuvo en sí.', 'Y de tu Hijo, Señora,',
+      'divide conmigo ahora', 'las que padeció por mí.', '',
+      'Hazme contigo llorar', 'y de veras lastimar',
+      'de sus penas mientras vivo;', 'porque acompañar deseo',
+      'en la cruz, donde lo veo,', 'tu corazón compasivo.', '',
+      ('horas', DOLORES + 'visperas/himno', None, None)],
+     'El oficio la reparte entre dos horas y se salta dos estrofas, que se '
+     'toman de la secuencia del Leccionario mexicano.'),
 ]
 
 # Las piezas que están en el Ordinario y el parecido no alcanza a casar sin
@@ -167,6 +306,7 @@ def pelado(s):
     return re.sub(r'\s+', ' ', PUNT.sub(' ', s)).strip()
 
 
+@functools.lru_cache(maxsize=None)
 def carga(nombre):
     ruta = os.path.join(APP, nombre)
     if not os.path.exists(ruta):
@@ -415,6 +555,82 @@ def indice_del_misal():
     return indice
 
 
+# ------------------------------------------ paso 2e: dentro de otra pieza
+def recorta(lineas, desde, hasta):
+    """Los renglones que van de una frase a otra, las dos incluidas."""
+    fila, dentro = [], desde is None
+    for ln in lineas:
+        # el «Ant.» rojo que abre un renglón no es de la antífona
+        if not isinstance(ln, str) and any(not x[0] for x in ln):
+            while ln[0][0]:
+                ln = ln[1:]
+        rub, t = renglon(ln)
+        if not dentro:
+            i = t.find(desde)
+            if rub or i < 0:
+                continue
+            t, dentro = t[i:], True
+        acaba = False
+        if hasta and not rub and hasta in t:
+            t, acaba = t[:t.find(hasta) + len(hasta)], True
+            if t[-1].isalnum():
+                t += '.'
+        fila.append([[1, t]] if rub and t.strip() else t)
+        if acaba:
+            return fila
+    return fila if dentro and not hasta else None
+
+
+def de_casa(trozos, horas, misa):
+    """Junta los trozos de una pieza de DE_CASA. Devuelve sus renglones, los
+    sitios de donde salieron y si alguno es de la edición española."""
+    fila, sitios, espania = [], [], False
+    for x in trozos:
+        if not isinstance(x, tuple):
+            fila.append(x)
+            continue
+        lineas = None
+        if x[0] == 'horas':
+            _, ruta, desde, hasta = x
+            ob = horas.get(ruta)
+            lineas = recorta(ob['l'], desde, hasta) if ob else None
+            if lineas is None and desde:
+                for otra, ob in horas.items():
+                    lineas = recorta(ob['l'], desde, hasta)
+                    if lineas:
+                        print('¡ojo! «%s» ya no está en %s: tomado de %s'
+                              % (desde, ruta, otra))
+                        ruta = otra
+                        break
+            if lineas:
+                espania = espania or ob.get('f') == 'pdf'
+                sitios.append('app/datos/horas.json, ' + ruta)
+        elif x[0] == 'misa':
+            form = (misa.get('formularios') or {}).get(x[1]) or {}
+            t = ((form.get('p') or {}).get(x[2]) or {}).get('t')
+            if t:
+                lineas = [t]
+                sitios.append('app/datos/misa.json, %s, %s' % (x[1], x[2]))
+        elif x[0] == 'ordinario':
+            lineas = [t for t in castellano_de_rubrica(x[1]) or []
+                      if isinstance(t, str)]
+            lineas = recorta(lineas, x[2], x[3])
+            sitios.append('app/datos/ordinario.json, rúbrica ' + x[1])
+        if not lineas:
+            print('¡ojo! no encuentro %s' % (x,))
+            return None, None, None
+        fila.extend(lineas)
+    # las comillas con que la lectura cita, y el amén que la app no necesita
+    # repetir a mitad de pieza, no son de la oración
+    fila = [t.strip().rstrip('»').lstrip('«') if isinstance(t, str)
+            and (t.count('»') != t.count('«')) else t for t in fila]
+    vistos = []
+    for d in sitios:
+        if d not in vistos:
+            vistos.append(d)
+    return fila, vistos, espania
+
+
 # ------------------------------- paso 3: el Compendio del Catecismo
 def indice_del_compendio():
     """Latín del apéndice del Compendio -> su castellano, emparejados ya."""
@@ -461,8 +677,8 @@ def del_compendio(pieza, indice, casi=None):
 
 
 # --------------------------------------------------------------- lo de mano
-def de_mano():
-    ruta = os.path.join(DATOS, 'castellano_mano.json')
+def de_mano(nombre='castellano_mano.json'):
+    ruta = os.path.join(DATOS, nombre)
     if not os.path.exists(ruta):
         return {}
     with io.open(ruta, encoding='utf-8') as fh:
@@ -674,6 +890,50 @@ def main():
         entrada_mano.pop('texto', None)
         salida[clave] = entrada_mano
         cuenta['a mano, paso %s' % v.get('paso', '?')] += 1
+
+    # paso 2e — lo que está dentro de otra pieza de los libros de la app
+    horas = {'/'.join(r): ob for r, ob in objetos(carga('horas.json') or {})}
+    misa = carga('misa.json') or {}
+    for clave, tes, que, trozos, aviso in DE_CASA:
+        if clave in salida:
+            continue
+        if clave not in piezas:
+            print('¡ojo! no hay pieza %s' % clave)
+            continue
+        fila, sitios, espania = de_casa(trozos, horas, misa)
+        if not fila:
+            continue
+        fuente = {'autoridad': CEM, 'obra': LH, 'territorio': 'MX',
+                  'oficial': True, 'que_es': que, 'donde': '; '.join(sitios)}
+        if not any('horas.json' in d for d in sitios):
+            fuente['obra'] = MISAL
+        elif any('horas.json' not in d for d in sitios):
+            fuente['obra'] = LH + '; y ' + MISAL
+        if espania:
+            fuente.update(autoridad='Conferencia Episcopal Española',
+                          obra='Liturgia de las Horas, edición española',
+                          territorio='ES')
+        if aviso:
+            fuente['aviso'] = aviso
+        salida[clave] = {'paso': 3 if espania else 2, 'fuente': fuente,
+                         't': parrafos(fila)}
+        if tes:
+            salida[clave]['tes'] = tes
+        cuenta['de dentro de otra pieza, paso %d' % (3 if espania else 2)] += 1
+
+    # paso 4 — lo copiado de libros, casi todo de los antiguos. Nunca pisa
+    # nada: lo que ya tenga castellano por otro camino se queda con él.
+    for clave, v in de_mano('castellano_libros.json').items():
+        if clave in salida:
+            continue
+        if clave not in piezas:
+            print('¡ojo! castellano de libro para una pieza que no existe: %s'
+                  % clave)
+            continue
+        de_libro = {k: x for k, x in v.items() if k != 'texto'}
+        de_libro['t'] = parrafos(v['texto'])
+        salida[clave] = de_libro
+        cuenta['de libros, paso %s' % v.get('paso', '?')] += 1
 
     # el íncipit latino se guarda para poder comprobar que, si alguna vez
     # cambian las piezas, el castellano sigue siendo el de esta oración

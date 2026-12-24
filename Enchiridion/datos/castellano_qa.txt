@@ -1,8 +1,12 @@
 piezas con latín ..........  467
-piezas con castellano .....   64
+piezas con castellano .....  114
   a mano, paso 3                        1
   a mano, paso 4                        6
+  de dentro de otra pieza, paso 2      19
+  de dentro de otra pieza, paso 3       2
   de la Liturgia de las Horas           9
+  de libros, paso 2                     1
+  de libros, paso 4                    28
   del Compendio del Catecismo          15
   del Misal                             1
   del Ordinario                         6
@@ -10,20 +14,32 @@ piezas con castellano .....   64
 
 con castellano
   Angeli/SancteMichael.html#0                    paso 4  Biblioteca de devociones de EWTN en español
+  AnteMissam/Aquinas.html#0                      paso 4  El Caballero Cristiano, devocionario (1923), O
   AnteMissam/OraAnte.html#0                      paso 2  Misal Romano, traducción litúrgica aprobada pa
   BVM/AlmaRed.html#0                             paso 2  Liturgia de las Horas, edición en uso en Méxic
+  BVM/AveMarisStella.html#0                      paso 2  Liturgia de las Horas, edición en uso en Méxic
   BVM/AveRegina.html#0                           paso 2  Liturgia de las Horas, edición en uso en Méxic
   BVM/Laurentanae.html#0                         paso 3  El Santo Rosario — Letanías de la Virgen, en e
+  BVM/MariaGratia.html#0                         paso 4  Devocionario escogido (2.ª edición, Madrid, Vi
   BVM/Memorare.html#0                            paso 3  Compendio del Catecismo de la Iglesia Católica
+  BVM/OBeataVM.html#0                            paso 4  Colección de oraciones y obras piadosas con in
+  BVM/ODomMeaMater.html#0                        paso 4  El Caballero Cristiano, devocionario (1923), O
+  BVM/ODominaMea.html#0                          paso 4  El Diamante del católico, completísimo devocio
   BVM/ReginaCaeli.html#0                         paso 2  Liturgia de las Horas, edición en uso en Méxic
+  BVM/SMDolorosa.html#0                          paso 2  Liturgia de las Horas, edición en uso en Méxic
+  BVM/SalveANobis.html#0                         paso 3  Liturgia de las Horas, edición española
   BVM/SalveRegina.html#0                         paso 2  Liturgia de las Horas, edición en uso en Méxic
   BVM/SubTuum.html#0                             paso 2  Liturgia de las Horas, edición en uso en Méxic
   Basics/AngeleDei.html#0                        paso 3  Compendio del Catecismo de la Iglesia Católica
   Basics/Apostolorum.html#0                      paso 2  Misal Romano, traducción litúrgica aprobada pa
   Basics/AveMaria.html#0                         paso 3  Compendio del Catecismo de la Iglesia Católica
+  Basics/Confiteor.html#0                        paso 4  El Caballero Cristiano, devocionario (1923), O
   Basics/GloriaPatri.html#0                      paso 3  Compendio del Catecismo de la Iglesia Católica
+  Basics/Mensae.html#0                           paso 4  Devocionario escogido (2.ª edición, Madrid, Vi
+  Basics/Mensae.html#1                           paso 4  Devocionario escogido (2.ª edición, Madrid, Vi
   Basics/OraDom.html#0                           paso 3  Compendio del Catecismo de la Iglesia Católica
   Basics/SignumC.html#0                          paso 2  Misal Romano, traducción litúrgica aprobada pa
+  Basics/VSS.html#0                              paso 2  Liturgia de las Horas, edición en uso en Méxic
   Basics/Virtutes.html#1                         paso 3  Compendio del Catecismo de la Iglesia Católica
   Basics/Virtutes.html#3                         paso 3  Compendio del Catecismo de la Iglesia Católica
   Basics/Virtutes.html#5                         paso 3  Compendio del Catecismo de la Iglesia Católica
@@ -31,16 +47,49 @@ con castellano
   Cantici/Magnificat.html#0                      paso 2  Liturgia de las Horas, edición en uso en Méxic
   Cantici/Nunc.html#0                            paso 2  Liturgia de las Horas, edición en uso en Méxic
   Confessio/ActusCont.html#0                     paso 3  Compendio del Catecismo de la Iglesia Católica
+  Confessio/OACS.html#0                          paso 4  Manual de oraciones para el uso y aprovechamie
+  Confessio/OPACS.html#0                         paso 4  Manual de oraciones para el uso y aprovechamie
+  Confessio/SitTibi.html#0                       paso 4  Manual de oraciones para el uso y aprovechamie
+  Cotidiana/ActionesNostras.html#0               paso 2  Misal Romano, traducción litúrgica aprobada pa
   Cotidiana/Angelus.html#0                       paso 3  Compendio del Catecismo de la Iglesia Católica
+  Cotidiana/DDO.html#0                           paso 2  Liturgia de las Horas, edición en uso en Méxic
+  Cotidiana/DeusO.html#0                         paso 2  Liturgia de las Horas, edición en uso en Méxic
+  Cotidiana/Dirigere.html#0                      paso 2  Liturgia de las Horas, edición en uso en Méxic
   Cotidiana/Visita.html#0                        paso 2  Liturgia de las Horas, edición en uso en Méxic
+  Euch/Caietani.html#0                           paso 4  Camino recto y seguro para llegar al cielo (si
+  Euch/Laudes.html#0                             paso 4  Colección de oraciones y obras piadosas con in
+  Euch/LitDeSS.html#0                            paso 4  Nuevo devocionario (2.ª edición, Madrid, Impre
+  Euch/SacrumConv.html#0                         paso 2  Liturgia de las Horas, edición en uso en Méxic
   Euch/Tantum.html#0                             paso 4  Biblioteca de devociones de EWTN en español
+  Filius/Aufer.html#0                            paso 2  Liturgia de las Horas, edición en uso en Méxic
+  Filius/DIC.html#0                              paso 4  Nuevo devocionario (2.ª edición, Madrid, Impre
+  Filius/DeusQPN.html#0                          paso 2  Misal Romano, traducción litúrgica aprobada pa
+  Filius/IesuDRedempt.html#0                     paso 4  El Caballero Cristiano, devocionario (1923), p
+  Filius/IesuInfans.html#0                       paso 4  Colección de oraciones y obras piadosas con in
   Filius/LitSCI.html#0                           paso 4  Biblioteca de devociones de EWTN en español
+  Filius/OBoneIesu.html#0                        paso 4  Nuevo devocionario del cristiano (Valencia, Im
+  Filius/OIneffabilis.html#0                     paso 2  Liturgia de las Horas, edición en uso en Méxic
+  Filius/OSacratissimum.html#0                   paso 4  El Caballero Cristiano, devocionario (1923), p
+  Filius/OratioAdSCI.html#0                      paso 4  El Caballero Cristiano, devocionario (1923), O
+  Filius/PerSignum.html#0                        paso 4  El Caballero Cristiano, devocionario (1923), O
   Filius/SanctiNominis.html#0                    paso 2  Misal Romano, traducción litúrgica aprobada pa
+  Filius/TuEsDeus.html#0                         paso 2  Liturgia de las Horas, edición en uso en Méxic
   Hymni/CorpusChristi/AdoroTe.html#0             paso 4  Biblioteca de devociones de EWTN en español
+  Hymni/CorpusChristi/LaudaSion.html#0           paso 2  Leccionario en uso en México
+  Hymni/OmnesSancti/DiesIrae.html#0              paso 4  El Caballero Cristiano, devocionario (1923), D
+  Hymni/Paschale/VictimaePaschali.html#0         paso 2  Liturgia de las Horas, edición en uso en Méxic
   Hymni/Pentecoste/VSS-2.html#0                  paso 3  Compendio del Catecismo de la Iglesia Católica
   Hymni/Pentecoste/VeniCreator.html#0            paso 3  Compendio del Catecismo de la Iglesia Católica
+  Hymni/Quadragesimae/AudiBC.html#0              paso 2  Liturgia de las Horas, edición en uso en Méxic
+  Hymni/Quadragesimae/GloriaLaus.html#0          paso 4  Oficio de la Semana Santa, traducido al castel
+  Hymni/Quadragesimae/PangeF.html#0              paso 4  Oficio de la Semana Santa, traducido al castel
+  Hymni/Quadragesimae/Vexilla.html#0             paso 2  Liturgia de las Horas, edición en uso en Méxic
+  Hymni/Triduum/Pange.html#0                     paso 2  Liturgia de las Horas, edición en uso en Méxic
+  Hymni/Triduum/UbiCaritas.html#0                paso 4  Oficio de la Semana Santa, traducido al castel
   Ioseph/AdTe.html#0                             paso 4  Biblioteca de devociones de EWTN en español
   PostMissam/AnimaChristi.html#0                 paso 3  Compendio del Catecismo de la Iglesia Católica
+  PostMissam/DNIC.html#0                         paso 2  Misal Romano, traducción litúrgica aprobada pa
+  PostMissam/EnEgo.html#0                        paso 4  Colección de oraciones y obras piadosas con in
   PostMissam/Thomae.html#0                       paso 4  Biblioteca de devociones de EWTN en español
   Psalmi/NovaVulgata/PsalmCI.html#0              paso 2  Liturgia de las Horas, edición en uso en Méxic
   Psalmi/NovaVulgata/PsalmCL.html#0              paso 2  Liturgia de las Horas, edición en uso en Méxic
@@ -68,13 +117,18 @@ con castellano
   Psalmi/SixtoClementine/PsalmVI.html#0          paso 2  Liturgia de las Horas, edición en uso en Méxic
   Psalmi/SixtoClementine/PsalmXXXI.html#0        paso 2  Liturgia de las Horas, edición en uso en Méxic
   Psalmi/SixtoClementine/PsalmXXXVII.html#0      paso 2  Liturgia de las Horas, edición en uso en Méxic
+  Spiritus/VSS-3.html#0                          paso 3  Liturgia de las Horas, edición española
   Symbola/Nicaenum.html#0                        paso 2  Misal Romano, traducción litúrgica aprobada pa
+  Trinitas/Benedicite.html#0                     paso 2  Liturgia de las Horas, edición en uso en Méxic
   Trinitas/Gloria.html#0                         paso 2  Misal Romano, traducción litúrgica aprobada pa
+  Trinitas/GratiarumActio.html#0                 paso 2  Liturgia de las Horas, edición en uso en Méxic
   Trinitas/Sanctus.html#0                        paso 2  Misal Romano, traducción litúrgica aprobada pa
   Trinitas/TeDeum.html#0                         paso 3  Compendio del Catecismo de la Iglesia Católica
+  Varia/CreatorIneff.html#0                      paso 4  El Caballero Cristiano, devocionario (1923), O
+  Varia/DICRex.html#0                            paso 4  El Caballero Cristiano, devocionario (1923), D
   Varia/Requiem.html#0                           paso 3  Compendio del Catecismo de la Iglesia Católica
 
-pendientes de castellano (403)
+pendientes de castellano (353)
   Angeli/AliaOratioDeAngeleProprio.html#0        Ália Orátio de Ángelo Próprio
   Angeli/AngeleQuiMeusEsCustos.html#0            Ángele, qui meus es custos pietáte supér
   Angeli/ChristeSDA.html#0                       Christe, sanctórum decus Angelórum
@@ -112,7 +166,6 @@ pendientes de castellano (403)
   AnteMissam/AdSanctum.html#0                    Orátio ad Sanctum in cujus Honórem Missa
   AnteMissam/AdStIoseph.html#0                   Preces Ad Sanctum Joseph Ante Missam
   AnteMissam/Ambrose.html#0                      Orátio Sancti Ambrósii Ante Missam
-  AnteMissam/Aquinas.html#0                      Orátio Sancti Thomæ Aquinátis Ante Missa
   AnteMissam/Euch.html#0                         Orátio ante perceptiónem Eucharístiæ
   AnteMissam/Formula.html#0                      Fórmula Intensiónis Ante Missam
   AnteMissam/OmnAngSanc.html#0                   Orátio Ad Omnes Ángelos et Sanctos Ante 
@@ -127,7 +180,6 @@ pendientes de castellano (403)
   BVM/Adiuvet.html#0                             Ádjuvet nos
   BVM/AngelusAdVirg.html#0                       Ángelus ad Vírginem
   BVM/AveAugustissima.html#0                     Ave, augustíssima Regína pacis
-  BVM/AveMarisStella.html#0                      Ave Maris Stella
   BVM/CaelestisAulae.html#0                      Cæléstis aulæ Núntius
   BVM/CommemBVM.html#0                           Commemorátio Beátæ Vírginis Maríæ
   BVM/DaNobis.html#0                             Da nobis fámulis tuis
@@ -140,15 +192,11 @@ pendientes de castellano (403)
   BVM/InMonteOlivis.html#0                       In monte olívis cónsito
   BVM/Inviolata.html#0                           Invioláta
   BVM/LitConImmaculatae.html#0                   Litaníæ Conceptiónis Immaculátæ B. V. Ma
-  BVM/MariaGratia.html#0                         María, Mater Grátiæ
   BVM/MemODNS.html#0                             Memoráre, o Dómina Nostra a Sacro Corde
   BVM/MementoSA.html#0                           Meménto, salútis Auctor
   BVM/Memorare.html#1                            Memoráre, O piíssima Virgo María
   BVM/Novena.html#0                              Novéna ad Beátam Maríam Vírginem
-  BVM/OBeataVM.html#0                            O Beáta Virgo María
   BVM/OBeatissima.html#0                         O Beatíssima
-  BVM/ODomMeaMater.html#0                        O Dómina Mea
-  BVM/ODominaMea.html#0                          O Dómina mea, Sancta María
   BVM/OExcellentissima.html#0                    O Excellentíssima
   BVM/OGloriosa.html#0                           O Gloriósa Dómina
   BVM/OIntemerata.html#0                         O Intemeráta
@@ -161,42 +209,25 @@ pendientes de castellano (403)
   BVM/OratioSBern.html#0                         Orátio Sancti Bernárdi ad Deíparam Vírgi
   BVM/QuemTerra.html#0                           Quem terra, pontus, ǽthera
   BVM/Rosarium.html#0                            Rosárium
-  BVM/SMDolorosa.html#0                          Stabat Mater dolorósa
   BVM/SMSpeciosa.html#0                          Stabat Mater speciósa
   BVM/SMSuccurre.html#0                          Sancta María, Succúrre Míseris
-  BVM/SalveANobis.html#0                         Salve a nobis, Deípara María
   BVM/SanctissimaVirgo.html#0                    Sanctíssima Virgo de Cenáculo
   BVM/TeGestientem.html#0                        Te gestiéntem gáudiis
   BVM/TotaPulchra.html#0                         Tota pulchra es, María
-  Basics/Confiteor.html#0                        Confíteor
-  Basics/Mensae.html#0                           Benedíctio Ante Mensam
-  Basics/Mensae.html#1                           Benedíctio Post Mensam
-  Basics/VSS.html#0                              Veni, Sancte Spíritus
   Basics/Virtutes.html#0                         Actus Fídei
   Basics/Virtutes.html#2                         Actus Spei
   Basics/Virtutes.html#4                         Actus Caritátis
   Confessio/Attende.html#0                       Atténde Dómine
   Confessio/LiberaMe.html#0                      Líbera me
   Confessio/Manasse.html#0                       Prex Manásse
-  Confessio/OACS.html#0                          Orátio Ante Confessiónem Sacramentálem
-  Confessio/OPACS.html#0                         Orátio Præparatória ad Confessiónem Sacr
   Confessio/PsalterJerome.html#0                 Psaltérium Sancti Hierónymi
   Confessio/Septem.html#0                        Septem Psalmi Pænitentiáles
-  Confessio/SitTibi.html#0                       Orátio Post Confessiónem
-  Cotidiana/ActionesNostras.html#0               Actiónes Nostras
-  Cotidiana/DDO.html#0                           Dómine Deus omnípotens
-  Cotidiana/DeusO.html#0                         Deus omnípotens
-  Cotidiana/Dirigere.html#0                      Dirígere et sanctificáre
   Cotidiana/IntoThy.html#0                       Into Thy hands
   Cotidiana/JesusCMG.html#0                      Jesus Christ, My God
   Euch/AveVerum.html#0                           Ave Verum Corpus natum
   Euch/BonePastor.html#0                         Bone pastor, panis vere
-  Euch/Caietani.html#0                           Orátio Sancti Cajetáni
-  Euch/Laudes.html#0                             Laudes Divínæ
-  Euch/LitDeSS.html#0                            Litaníæ de Sanctíssimo Sacraménto
   Euch/OPSSSac.html#0                            Parvum Offícium Sanctíssimi Sacraménti
   Euch/OSalutaris.html#0                         O Salutáris Hóstia
-  Euch/SacrumConv.html#0                         O Sacrum Convívium
   Euch/Salutatio.html#0                          Salutátio ad Dóminum Jesum Christum
   Euch/SalveSV.html#0                            Salve, salutáris Víctima
   Euch/TeIesum.html#0                            Te, Jesu, verum Deum et Hóminem
@@ -205,14 +236,11 @@ pendientes de castellano (403)
   Filius/AdiutorLaborantium.html#0               Adjútor Laborántium
   Filius/Adoramus.html#0                         Adorámus te
   Filius/AliaVC.html#0                           Fórmula peragéndi viam crucis
-  Filius/Aufer.html#0                            Aufer a me cor lapídeum
   Filius/AveCrux.html#0                          Ave, crux sancta, virtus nostra
   Filius/CommCrucis.html#0                       Commemorátio Crucis
   Filius/CommPSI.html#0                          Commemorátio Pretiosíssimi Sánguinis
   Filius/CommSCI.html#0                          Commemorátio Sacratíssimi Cordis Jesu
   Filius/CommSNI.html#0                          Commemorátio Sanctíssimi Nóminis Jesu
-  Filius/DIC.html#0                              Dómine Jesu Christe
-  Filius/DeusQPN.html#0                          Deus, qui pro nobis
   Filius/DeusQUF.html#0                          Deus, qui unigéniti Fílii
   Filius/DeusQUFTP.html#0                        Deus, qui Unigéniti Fílii tui passióne
   Filius/DivinaMiser.html#0                      Coróna Divínæ Misericórdiæ
@@ -221,8 +249,6 @@ pendientes de castellano (403)
   Filius/ExercitumVCSF.html#0                    Exercítium Sanctæ Viæ Crucis
   Filius/FormulaOblat.html#0                     Fórmula Oblatiónis Cotidiánæ ad SS. Cor 
   Filius/HoraeCrucis.html#0                      Horæ Sanctæ Crucis
-  Filius/IesuDRedempt.html#0                     Jesu dulcíssime, Redémptor
-  Filius/IesuInfans.html#0                       Jesu Infans Dulcíssime
   Filius/LitDNIC.html#0                          Litaníæ Jesu Christi Salvatóris Nostri
   Filius/LitICDM.html#0                          Litaníæ Jesu Christi Divíni Magístri
   Filius/LitPSDNIC.html#0                        Litaníæ pretiosíssimi Sánguinis Dómini N
@@ -231,16 +257,11 @@ pendientes de castellano (403)
   Filius/NovenaSCI.html#0                        Novéna ad Sacratíssimum Cor Jesu
   Filius/NoverimMe.html#0                        Dómine Jesu, nóverim me
   Filius/OBona.html#0                            O Bona Crux
-  Filius/OBoneIesu.html#0                        O bone Jesu
   Filius/ODivinumCor.html#0                      O divínum Cor Jesu
-  Filius/OIneffabilis.html#0                     O ineffábilis decor Dei excélsi
   Filius/OPSCI.html#0                            Offícium Parvum Sacratíssimi Cordis Jesu
   Filius/OPaterMiser.html#0                      O Pater misericordiárum
-  Filius/OSacratissimum.html#0                   O Sacratíssimum Cor Jesu
   Filius/Oratio.html#0                           Orátio ante crucifíxum
-  Filius/OratioAdSCI.html#0                      Orátio ad Sacratíssimum Cor Jesu
   Filius/OratioSGenesii.html#0                   Orátio Sancti Genésii
-  Filius/PerSignum.html#0                        Per signum Crucis
   Filius/PrecesStationum.html#0                  Preces Statiónum
   Filius/PsalterIesu.html#0                      Psalter of Jesus
   Filius/SalvaMe.html#0                          Salva me, sancta crux
@@ -248,7 +269,6 @@ pendientes de castellano (403)
   Filius/SeptemSGAlia.html#0                     S Gregórii oratiónes de Passióne Dómini.
   Filius/StBrigid.html#0                         Práyers of St. Bridget
   Filius/TibiOfferimus.html#0                    Tibi offérimus
-  Filius/TuEsDeus.html#0                         Tu es, Deus, ómnia nostra
   Hymni/Adventus/Conditor.html#0                 Cónditor alme síderum
   Hymni/Adventus/CreatorAlme.html#0              Creátor alme síderum
   Hymni/Adventus/MagnisProphetae.html#0          Magnis prophétæ vócibus
@@ -258,7 +278,6 @@ pendientes de castellano (403)
   Hymni/Adventus/VerbumSalutis.html#0            Verbum salútis ómnium
   Hymni/Adventus/VoxClara.html#0                 Vox clara ecce íntonat
   Hymni/Alii/AltusProsator.html#0                Altus Prosátor
-  Hymni/CorpusChristi/LaudaSion.html#0           Lauda Sion
   Hymni/CorpusChristi/SacrisSol.html#0           Sacris Solémniis
   Hymni/CorpusChristi/VerbumSup.html#0           Verbum Supérnum
   Hymni/Epiphania/HostisHerodes.html#0           Hostis Heródes ímpie
@@ -272,20 +291,14 @@ pendientes de castellano (403)
   Hymni/Nativitatis/IesuDulcis.html#0            Jesu, Dulcis Memória
   Hymni/Nativitatis/IesuRex.html#0               Jesu Rex admirábilis
   Hymni/OmnesSancti/ChristeRO.html#0             Christe, Redémptor ómnium
-  Hymni/OmnesSancti/DiesIrae.html#0              Dies Iræ
   Hymni/OmnesSancti/IesuSalvator.html#0          Jesu, salvátor sǽculi
   Hymni/OmnesSancti/Placare.html#0               Placáre, Christe, sérvulis
   Hymni/OmnesSancti/Salutis.html#0               Salútis ætérnæ dator
   Hymni/Paschale/AdCenamAgni.html#0              Ad cenam Agni provídi
   Hymni/Paschale/AuroraLucis.html#0              Auróra lucis rútilat
   Hymni/Paschale/OFilii.html#0                   O fílii et fíliæ
-  Hymni/Paschale/VictimaePaschali.html#0         Víctimæ Pascháli
-  Hymni/Quadragesimae/AudiBC.html#0              Audi, benígne Cónditor
   Hymni/Quadragesimae/Exmore.html#0              Ex more docti mýstico
-  Hymni/Quadragesimae/GloriaLaus.html#0          Glória, laus et honor
   Hymni/Quadragesimae/IamChriste.html#0          Jam, Christe, sol justítiæ
-  Hymni/Quadragesimae/PangeF.html#0              Pange Lingua (Fortunátus)
-  Hymni/Quadragesimae/Vexilla.html#0             Vexílla Regis
   Hymni/TempusPerAnnum/AeternaCaeli.html#0       Ætérna cæli glória
   Hymni/TempusPerAnnum/AeternaLux.html#0         Ætérna Lux, divínitas
   Hymni/TempusPerAnnum/AeterneRerum.html#0       Ætérne rerum cónditor
@@ -320,8 +333,6 @@ pendientes de castellano (403)
   Hymni/TempusPerAnnum/TuTrinitas.html#0         Tu, Trinitátis Únitas
   Hymni/Triduum/Exsultet.html#0                  Exsúltet
   Hymni/Triduum/OMemoriale.html#0                O memoriále mortis Dómini
-  Hymni/Triduum/Pange.html#0                     Pange Lingua
-  Hymni/Triduum/UbiCaritas.html#0                Ubi cáritas
   InTemporibus/Adventus/LitaniaeAdventu.html#0   Litaníæ ad Christum ex Scriptúra Sacra i
   InTemporibus/Quadragesimae/LitaniaeCruce.html#0 Litaníæ de Sancta Cruce, ex Sanctis Pátr
   InTemporibus/Quadragesimae/LitaniaeQuad.html#0 Litaníæ in Quadragésima
@@ -367,9 +378,7 @@ pendientes de castellano (403)
   Pater/Perenne.html#0                           Perénne Lumen in Templo Ætérni
   PostMissam/Bonaventurae.html#0                 Orátio Sancti Bonaventúræ
   PostMissam/Chrysostomi.html#0                  Orátio Sancti Joánnis Chrysóstomi
-  PostMissam/DNIC.html#0                         Dómine Jesu Christe
   PostMissam/Didache.html#0                      E Doctrína Duódecim Apostolórum
-  PostMissam/EnEgo.html#0                        En ego, o bone et dulcíssime Jesu
   PostMissam/Ligouri.html#0                      ORATIONES S. ALFONSI MARIÆ DE LIGORIO sí
   PostMissam/OMaria.html#0                       Orátio ad Maríam Vírginem Post Missam
   PostMissam/Oblatio.html#0                      Oblátio Sui
@@ -437,13 +446,10 @@ pendientes de castellano (403)
   Spiritus/LitDeSanctoSpiritu.html#0             Litaníæ de Sancto Spíritu
   Spiritus/OCreatorSS.html#0                     O Creátor Sancte Spíritus
   Spiritus/OSS.html#0                            O Sancte Spíritus
-  Spiritus/VSS-3.html#0                          Veni, Sancte Spíritus
   Symbola/Quicumque.html#0                       Quicúmque
   Symbola/Tridentinae.html#0                     Proféssio fídei Tridentína
-  Trinitas/Benedicite.html#0                     Benedícite Dóminum
   Trinitas/CommemoratioST.html#0                 Commemorátio Sanctæ Trinitátis
   Trinitas/Gratiarum.html#0                      Gratiárum áctio pro suscépto Baptísmi Sa
-  Trinitas/GratiarumActio.html#0                 Gratiárum áctio ad Trinitátem
   Trinitas/InTeCredo.html#0                      In te credo
   Trinitas/LitaniaeDeST.html#0                   Litaníæ De Sanctíssima Trinitáte
   Trinitas/Omnipotentia.html#0                   Omnipoténtia Patris
@@ -456,8 +462,6 @@ pendientes de castellano (403)
   Varia/CommendatioAnimae.html#0                 Ordo Commendatiónis Ánimæ
   Varia/Concede.html#0                           Concéde mihi, miséricors Deus
   Varia/ConcedeMihi.html#0                       Concéde mihi
-  Varia/CreatorIneff.html#0                      Orátio S. Thomæ Aquinátis ante stúdium
-  Varia/DICRex.html#0                            Dómine Jesu Christe, Rex glóriæ
   Varia/DIClemenSalvator.html#0                  Dómine Jesu, clementíssime Salvátor
   Varia/DICqui.html#0                            Dómine Jesu Christe
   Varia/DaDomine.html#0                          Da, Dómine, propítius pacem

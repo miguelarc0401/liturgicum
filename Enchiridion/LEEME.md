@@ -166,14 +166,20 @@ cuatro pasos llegó:
 4. una versión tradicional castellana de fuente eclesiástica verificable,
    marcada como no oficial.
 
-De momento, **55 de 461**:
+De momento, **114 de 467**. De las 169 que la app enseña, 91 tienen
+castellano y **78 siguen sólo en latín**:
 
 | de dónde | cuántas |
 |---|---|
+| libros antiguos de dominio público (`datos/castellano_libros.json`) | 28 |
 | el salterio de la Liturgia de las Horas (los 13 salmos, en sus dos ediciones latinas) | 26 |
+| dentro de otra pieza de la app: himnos, lecturas y colectas (tabla `DE_CASA`) | 21 |
 | el apéndice bilingüe del Compendio del Catecismo | 15 |
-| la Liturgia de las Horas: antífonas finales y cánticos evangélicos | 8 |
+| la Liturgia de las Horas: antífonas finales y cánticos evangélicos | 9 |
+| buscadas fuera, a mano (`datos/castellano_mano.json`) | 7 |
 | el Ordinario de la misa | 6 |
+| el Misal latino y el castellano, emparejados | 1 |
+| la secuencia de Corpus, de los misalitos mexicanos | 1 |
 
 Con el Ordinario y con el Compendio el emparejamiento no se supone: los dos
 libros imprimen el latín al lado del castellano, así que la pieza latina del
@@ -182,8 +188,28 @@ devocionario se busca **en el latín del libro** y la traducción viene con
 Miguel y a los apóstoles, se queda en 0,25 contra el del Misal y por eso no
 se empareja: no es la misma oración.
 
+Muchas traducciones aprobadas ya estaban en la app sin que nada las
+delatara: el *O ineffábilis* es la segunda lectura del Sagrado Corazón, el
+*Vexílla Regis* es el himno de Vísperas de Semana Santa, el *Actiónes
+nostras* es la colecta del jueves después de Ceniza. Ésas se dicen en la
+tabla `DE_CASA` de la fase 4, por su sitio exacto y por la frase en que
+empiezan y acaban, y se cotejaron una a una con su latín.
+
+Lo que no tiene traducción aprobada sale de devocionarios y oficios de 1792
+a 1923 que están en archive.org: Ribadeneyra, san Antonio María Claret, el
+P. Vilariño, la *Raccolta* de 1860. Van **marcadas como no oficiales**, con
+el libro, la página y el enlace, y el aviso dice lo que falta o lo que se
+quitó respecto del latín. Tres reglas:
+
+* **no se traduce nada aquí.** Lo que no está en un libro se queda en latín;
+* **no se copia de la web lo que tiene derechos** (el Manual de
+  indulgencias, el Áncora de salvación de 1949, las páginas de Vatican
+  News…), aunque la traducción sea buena;
+* **se toca la ortografía y no la palabra**: el libro dice «criastes» y aquí
+  se lee «criasteis», pero «salud» no se cambia por «salvación».
+
 `null` no significa que no exista traducción: significa que aquí no se ha
-verificado cuál es ni de dónde sale. Las 406 pendientes están listadas en
+verificado cuál es ni de dónde sale. Las 353 pendientes están listadas en
 `datos/castellano_qa.txt`.
 
 ### 4c. Qué es cada pieza
@@ -450,7 +476,7 @@ Después, `.\publicar.ps1` firma los datos y los sube.
 
 ## Lo que falta
 
-* **el castellano de 406 piezas.** Las que tienen traducción oficial
+* **el castellano de 353 piezas**, 78 de ellas de las que la app enseña. Las que tienen traducción oficial
   mexicana o de la Santa Sede se van resolviendo por fuentes bilingües, que
   es lo que permite emparejar sin suponer; las letanías medievales y los
   oficios parvos probablemente no la tengan, y ésas se quedarán en latín con
