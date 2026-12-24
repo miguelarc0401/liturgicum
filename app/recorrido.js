@@ -52,7 +52,7 @@ const rcInstalada = () => enElApk()
  *   si      el paso sólo sale si esto da verdadero
  *   empieza lo que se apunta en `memo` al entrar */
 const CAPITULOS = [
-  { id: 'libros', t: 'Los tres libros', p: 'La portada y la barra de abajo',
+  { id: 'libros', t: 'Los cuatro libros', p: 'La portada y la barra de abajo',
     pasos: [
       { ir: '#/menu', el: '.portada-elige .tarjeta[href^="#/d/"]',
         t: 'La misa de hoy',
@@ -67,6 +67,12 @@ const CAPITULOS = [
         x: 'Las oraciones de la Iglesia en latín, con su castellano donde lo '
           + 'hay. No va por fechas: se reza cuando se quiere, y las que '
           + 'marques con la estrella quedan entre tus favoritas.' },
+      { el: '.portada-elige .tarjeta[href="#/catena"]',
+        t: 'La Catena Aurea',
+        x: 'Lo que los Padres de la Iglesia dijeron de cada pasaje de los '
+          + 'evangelios, reunido por santo Tomás. Arriba tienes siempre el '
+          + 'evangelio de hoy; y en la misa se abre tocando «Catena Aurea», '
+          + 'junto al Evangelio.' },
       { el: '#barra', t: 'La barra de abajo',
         x: 'Desde cualquier página, a cualquiera de los libros. Si tocas el '
           + 'de la página en que ya estás, te sube al principio.' }
@@ -215,8 +221,9 @@ const CAPITULOS = [
           + 'después habla sin red.' },
       { t: 'Sin cobertura',
         x: 'La app guarda en el teléfono lo que necesita la primera vez que '
-          + 'tiene red: la misa, las horas y el devocionario. Déjala abierta '
-          + 'un rato con wifi el primer día, y después reza donde sea.' },
+          + 'tiene red: la misa, las horas, el devocionario y la Catena '
+          + 'Aurea. Déjala abierta un rato con wifi el primer día, y después '
+          + 'reza donde sea.' },
       { si: () => !rcInstalada(), t: 'Con su icono',
         x: 'Para tenerla en la pantalla de inicio como cualquier otra app: en '
           + 'Chrome, el menú ⋮ y «Instalar app» (o «Añadir a pantalla de '
@@ -342,8 +349,8 @@ function rcAbreIndice(como) {
     + '<p class="rc-intro">' + (o.fin
       ? 'Lo que falta lo irás encontrando rezando. Si se te olvida un gesto, '
         + 'aquí abajo están todos.'
-      : 'La app lleva dentro tres libros —la misa, la Liturgia de las Horas '
-        + 'y el devocionario— y se reza sin cobertura. En unos minutos te '
+      : 'La app lleva dentro cuatro libros —la misa, la Liturgia de las '
+        + 'Horas, el devocionario y la Catena Aurea— y se reza sin cobertura. En unos minutos te '
         + 'enseño dónde está cada cosa y los gestos que no se ven: ésos no te '
         + 'los cuento, te los pido.') + '</p>'
     + '<ol class="rc-caps">' + caps + '</ol>'

@@ -57,6 +57,11 @@ NOMBRES = {
     'devocionario.json': 'Devocionario',
     'parvo.json': 'Oficio Parvo de la Virgen',
     'novena.json': 'Novena de Aguinaldos',
+    'catena.json': 'Catena Aurea, índice',
+    'catena_mt.json': 'Catena Aurea, san Mateo',
+    'catena_mc.json': 'Catena Aurea, san Marcos',
+    'catena_lc.json': 'Catena Aurea, san Lucas',
+    'catena_jn.json': 'Catena Aurea, san Juan',
     'calendario.json': 'Calendario',
     'indice.json': 'Índice',
 }

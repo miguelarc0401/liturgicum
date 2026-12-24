@@ -1,0 +1,229 @@
+/* La Catena Aurea (catena.js). El pasaje se maqueta con las piezas de la
+   hora —.hora-sec, .sec-cab, .rotulo, .estrofa-h, .ln—, así que se lee, se
+   agranda y se dice en alto como las Horas; las listas, con las del
+   devocionario (.devo-h, .devo-destacada, .devo-pasa) y la vuelta con la del
+   Oficio Parvo (.pv-atras). Aquí va sólo lo que la Catena trae de suyo: la
+   rejilla de los capítulos, la entrada de un pasaje y quién dice cada cosa. */
+
+/* ------------------------------------------------- los capítulos
+   Una rejilla de números, que es como se busca en una Biblia: el prefacio
+   delante, ancho, y los capítulos en casillas que se aciertan con el dedo. */
+.cat-h { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 5rem); }
+.pv-atras + .cat-h { margin-top: .5rem; }
+.cat-caps {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(2.9rem, 1fr));
+  gap: .4rem; margin: .75rem 0 0;
+}
+.cat-cap {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 2.75rem; border-radius: 10px; text-decoration: none;
+  color: inherit; background: var(--papel-alto);
+  border: 1px solid var(--filete);
+  font-variant-numeric: tabular-nums lining-nums;
+  transition: background-color var(--rapido),
+              transform var(--rapido) var(--curva);
+}
+.cat-cap:active { background: var(--filete); transform: scale(.95); }
+.cat-cap-pref {
+  grid-column: span 2; font-family: var(--sans); font-size: .8rem;
+  color: var(--tinta-suave);
+}
+
+/* ------------------------------------------------- la lista de pasajes
+   La cita y cuántos comentarios trae, en un renglón; y debajo cómo empieza,
+   que es por lo que se reconoce. */
+.cat-lista { margin: 0 0 1.4rem; }
+.cat-entrada {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: .12rem .8rem; align-items: baseline;
+  padding: .8rem .15rem .85rem; text-decoration: none; color: inherit;
+  border-bottom: 1px solid var(--filete);
+  transition: background-color var(--medio) var(--curva);
+}
+.cat-entrada:active { background: var(--filete); }
+.cat-entrada-c {
+  color: var(--rubrica); font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+.cat-entrada-n {
+  font-family: var(--sans); font-size: .72rem; color: var(--tinta-suave);
+}
+.cat-entrada-i { grid-column: 1 / -1; line-height: 1.4; text-wrap: pretty; }
+/* la cita del día, en el rótulo: sin las mayúsculas del rótulo */
+.cat-cita { font-size: .86rem; letter-spacing: .02em; text-transform: none; }
+
+/* ------------------------------------------------- el pasaje
+   El evangelio va en su recuadro, que es lo comentado y a donde se vuelve
+   con los ojos; debajo, los comentarios seguidos, sin filete entre uno y
+   otro: la Catena se lee como un solo texto. */
+.cat-sec.cat-evangelio {
+  margin: 0 0 1.1rem; padding: .7rem 1rem .3rem;
+  background: var(--papel-alto); border: 1px solid var(--filete);
+  border-left: 4px solid var(--acento); border-radius: 14px;
+}
+.cat-evangelio .sec-cab { margin-top: 0; }
+.cat-evangelio .rotulo .llano { font-variant-numeric: lining-nums; }
+.cat-evangelio .estrofa-h { margin-bottom: .7rem; }
+
+.cat-cuenta {
+  margin: 0 0 1.2rem; text-align: center;
+  font-family: var(--sans); font-size: .72rem; letter-spacing: .04em;
+  color: var(--tinta-suave);
+}
+
+.cat-sec.cat-comentario, .cat-sec.cat-lema { margin: 0 0 1.25rem; }
+.cat-comentario .estrofa-h { margin-bottom: .5rem; }
+/* En ancho de teléfono, a bandera, como las lecturas de la misa: son párrafos
+   largos, y el justificado abre ríos de blanco donde no hay partición de
+   palabras. Lo que se diga en Ajustes manda, también aquí. */
+@media (max-width: 33.99rem) {
+  .cat-sec.prosa .ln { text-align: var(--alinea, left); }
+}
+/* quién lo dice, en rojo como los rótulos del libro, y dónde lo dice, al
+   lado y menudo: es para quien quiera ir a buscarlo */
+.cat-autor {
+  margin: 0 0 .15rem; font-size: 1rem; font-weight: 600; line-height: 1.35;
+  color: var(--rubrica); text-wrap: pretty;
+}
+.cat-autor small {
+  margin-left: .25rem; font-family: var(--sans); font-size: .7rem;
+  font-weight: 400; color: var(--tinta-suave);
+}
+/* el versículo que se comenta a continuación */
+.cat-lema { font-style: italic; color: var(--acento); }
+/* la cita de la Escritura entre paréntesis: es del aparato y no de la
+   frase, así que se apaga y se achica un punto */
+.cat-sec .rub.cat-ref { color: var(--tinta-suave); font-size: .86em; }
+
+/* lo que la fuente no trae, y las notas suyas, al pie */
+.cat-aviso {
+  margin: 0 0 1.1rem; font-size: .92rem; font-style: italic;
+  color: var(--tinta-suave); text-wrap: pretty;
+}
+.cat-notas {
+  margin: 1.6rem 0 0; padding-top: .8rem; border-top: 1px solid var(--filete);
+  font-size: .86rem; line-height: 1.5; color: var(--tinta-suave);
+}
+.cat-notas p { margin: 0 0 .5rem; }
+.cat-pie {
+  margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--filete);
+  font-family: var(--sans); font-size: .74rem; color: var(--tinta-suave);
+  text-align: center; text-wrap: pretty;
+}
+
+/* ------------------------------------------ la puerta, en la misa
+   Junto al rótulo del Evangelio y en su renglón: menuda, apagada, con el
+   eslabón. No es un botón con caja, que entre las lecturas pesaría; lo que
+   se toca es mayor que lo que se ve. */
+.cat-puerta {
+  float: right; display: inline-flex; align-items: center; gap: .35rem;
+  min-height: 2.75rem; margin: -1rem -.5rem -.9rem .6rem; padding: 0 .5rem;
+  border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font-family: var(--sans); font-size: .74rem; letter-spacing: .02em;
+  color: var(--tinta-suave);
+  transition: background-color var(--rapido), color var(--rapido),
+              transform var(--rapido) var(--curva);
+}
+.cat-puerta svg { width: 1.1rem; height: 1.1rem; color: var(--acento); }
+.cat-puerta:active {
+  background: var(--filete); color: var(--acento); transform: scale(.96);
+}
+@media (hover: hover) {
+  .cat-puerta:hover { color: var(--acento); }
+}
+
+/* ------------------------------------------ la hoja, sobre la misa
+   Sube desde abajo y deja ver arriba un canto de la misa, que es a donde se
+   vuelve. Dentro, papel limpio y la misma letra que lo demás: la cabecera
+   se queda quieta con la cita, las dos aes y la tira de los versículos, y
+   debajo se desliza el texto. */
+.cat-hoja { position: fixed; inset: 0; z-index: 42; }
+.cat-hoja-velo {
+  position: absolute; inset: 0; background: rgb(20 14 8 / .42);
+  animation: cat-vela var(--medio) ease-out;
+  transition: opacity var(--medio) ease-out;
+}
+.cat-hoja-caja {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto;
+  top: calc(env(safe-area-inset-top, 0px) + 2.6rem);
+  max-width: calc(var(--medida) + 2rem);
+  display: flex; flex-direction: column; outline: none;
+  background: var(--papel); border-radius: 20px 20px 0 0;
+  box-shadow: 0 -8px 40px rgb(20 14 8 / .28);
+  animation: cat-sube var(--lento) var(--curva);
+  transition: transform var(--medio) var(--curva);
+}
+@keyframes cat-vela { from { opacity: 0; } }
+@keyframes cat-sube { from { transform: translateY(100%); } }
+.cat-hoja.sale { pointer-events: none; }
+.cat-hoja.sale .cat-hoja-velo { opacity: 0; }
+.cat-hoja.sale .cat-hoja-caja { transform: translateY(100%); }
+
+.cat-hoja-cab {
+  flex: none; padding: .5rem 1rem .6rem; touch-action: none;
+  border-bottom: 1px solid var(--filete);
+}
+.cat-hoja-asa {
+  display: block; width: 2.4rem; height: 4px; margin: 0 auto .45rem;
+  border-radius: 4px; background: var(--filete-fuerte);
+}
+.cat-hoja-fila { display: flex; align-items: center; gap: .5rem; }
+.cat-hoja-tit { flex: 1; min-width: 0; }
+.cat-hoja-tit h2 {
+  margin: 0; font-size: 1.2rem; font-weight: 600; line-height: 1.25;
+  font-variant-numeric: lining-nums;
+}
+.cat-hoja-tit p {
+  margin: 0; font-family: var(--sans); font-size: .72rem;
+  color: var(--tinta-suave);
+}
+.cat-hoja .zoom { margin: 0; }
+.cat-hoja .zoom button { width: 2.4rem; height: 2.5rem; }
+.cat-hoja-x {
+  flex: none; width: 2.5rem; height: 2.5rem; margin-right: -.5rem;
+  display: grid; place-items: center; border: 0; border-radius: 999px;
+  background: none; color: var(--tinta-suave); cursor: pointer;
+}
+.cat-hoja-x:active { background: var(--filete); color: var(--acento); }
+.cat-hoja-tira.chips {
+  position: relative; display: flex; gap: .35rem; margin: .5rem -1rem 0;
+  padding: 0 1rem; overflow-x: auto; scrollbar-width: none;
+  overscroll-behavior-x: contain; touch-action: pan-x;
+}
+.cat-hoja-tira.chips[hidden] { display: none; }
+.cat-hoja-tira::-webkit-scrollbar { display: none; }
+.cat-hoja-tira button { font-variant-numeric: tabular-nums lining-nums; }
+.cat-hoja-tira button.sel {
+  background: var(--acento); border-color: var(--acento);
+  color: var(--papel-alto);
+}
+
+/* el que se desliza es el texto y siempre se desliza algo —de ahí el punto
+   de más—: así el dedo que llega al final no se lleva la misa de debajo */
+.cat-hoja-texto {
+  flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: var(--filete-fuerte) transparent;
+}
+.cat-hoja-dentro {
+  min-height: calc(100% + 1px);
+  padding: 1rem 1rem calc(1.6rem + env(safe-area-inset-bottom, 0px));
+}
+.cat-hoja-dentro.entra-izq { animation: entra-izq var(--medio) var(--curva); }
+.cat-hoja-dentro.entra-der { animation: entra-der var(--medio) var(--curva); }
+.cat-hoja-mas { margin: 1.4rem 0 0; text-align: center; }
+.cat-hoja-mas a {
+  display: inline-block; padding: .6rem .2rem .1rem;
+  font-family: var(--sans); font-size: .78rem; color: var(--tinta-suave);
+  text-decoration: none; border-bottom: 1px solid var(--filete-fuerte);
+}
+
+/* tumbado hay poco alto: la hoja lo coge casi todo, y la cabecera va en lo
+   justo */
+@media (max-height: 30rem) {
+  .cat-hoja-caja { top: calc(env(safe-area-inset-top, 0px) + .5rem); }
+  .cat-hoja-cab { padding: .35rem 1rem .4rem; }
+  .cat-hoja-asa { margin-bottom: .1rem; }
+  .cat-hoja-tit { display: flex; align-items: baseline; gap: .6rem; }
+  .cat-hoja-tira.chips { margin-top: .15rem; }
+}

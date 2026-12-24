@@ -1291,7 +1291,7 @@ def refresca_version():
         for f in ('index.html', 'app.js', 'piper.js', 'estilos.css',
                   'devo-vistas.js', 'devo-vistas.css', 'recorrido.js',
                   'recorrido.css', 'parvo.js', 'parvo.css', 'novena.js',
-                  'novena.css', 'erratas.js',
+                  'novena.css', 'catena.js', 'catena.css', 'erratas.js',
                   'erratas.css', 'editor-texto.js', 'editor-texto.css',
                   'manifest.webmanifest')
         if os.path.exists(os.path.join(raiz_app, f)))) & 0xffffffff

@@ -1,0 +1,124 @@
+# La Catena Aurea — informe de la fase
+
+fuente: 173 páginas de clerus.org
+perícopas: 822 (Mt 283, Mc 106, Lc 246, Jn 187)
+comentarios: 12826, de 66 autores
+bytes: 2424427 + 714196 + 1750580 + 1515450 + 98866
+
+## Versículos que la fuente no comenta (1)
+Lc 4,38-39
+
+## Autores
+ 2180  San Juan Crisóstomo
+ 2108  San Agustín
+ 1273  Beda
+ 1009  Teofilacto
+  932  San Jerónimo
+  652  Orígenes
+  591  San Ambrosio
+  500  Pseudo-Crisóstomo
+  426  Glosa
+  419  San Hilario
+  399  Remigio
+  386  San Cirilo
+  315  San Gregorio
+  313  Rábano
+  220  San Gregorio Magno
+  183  Pseudo-Jerónimo
+  173  Alcuino
+  123  San Basilio
+   91  Expositor griego
+   88  San Gregorio Niseno
+   82  Tito Bostrense
+   48  San Eusebio
+   45  San Atanasio
+   34  San León Magno
+   26  Eusebio
+   24  San Gregorio Nacianceno
+   19  San Cipriano
+   17  Pseudo-Orígenes
+   15  Crisólogo
+   14  San Juan Damasceno
+   11  Severiano
+   10  Dídimo
+    9  Ambrosiaster
+    8  Haymo
+    8  San Máximo
+    7  Eusebio de Cesarea
+    7  San Isidoro
+    6  Casiano
+    6  San Epifanio
+    4  Pseudo-Agustín
+    4  San Cirilo de Alejandría
+    4  Juan Epíscopo
+    3  Glosa interlineal
+    3  Glosa ordinaria
+    3  Dionisio
+    3  San Severo
+    2  Genadio
+    2  Teodoreto
+    2  Víctor Antioqueno
+    2  San Cirilo de Jerusalén
+    2  San Dionisio
+    1  San Anselmo
+    1  Pedro Alfonso
+    1  San Máximo de Turín
+    1  San Isidoro de Sevilla
+    1  Fulgencio de Ruspe
+    1  Teodoto
+    1  Próspero
+    1  Ex sententiis Constantin. Concilii
+    1  Eutimio
+    1  Severo de Antioquía
+    1  San Maximino
+    1  Isidoro
+    1  San Dionisio Alejandrino
+    1  Actas del Concilio de Éfeso
+    1  Alcuino y Beda
+
+## Citas pasadas a la numeración de hoy (9)
+4614 → 15,39 a 16,4
+4714 → 17,14 a 17,21
+4721 → 17,22 a 17,23
+4723 → 17,24 a 17,27
+6834 → 8,34 a 9,1
+6901 → 9,2 a 9,8
+6908 → 9,9 a 9,13
+6938 → 9,38 a 9,42
+13154 → 11,54 a 11,57
+
+## Reparaciones (24)
+« 102 Subió Jesús» → « Subió Jesús»  (un número que se coló delante del evangelio)
+«<b>Alcuino</b> y <b>Beda</b>.» → «<b>Alcuino y Beda</b>.»  (los dos nombres son de un solo comentario)
+«lib. 13. n sus palabras» → «lib. 13. En sus palabras»  (la fuente perdió dos letras)
+«cuando erusalén» → «cuando Jerusalén»  (la fuente perdió la jota)
+«Ephesino Si hubiera» → «Ephesino. Si hubiera»  (falta el punto que separa la obra de lo que dice)
+«Epiphania Si llama» → «Epiphania. Si llama»  (lo mismo)
+«in Matthaeum San Mateo, representado» → «in Matthaeum. San Mateo, representado»  (lo mismo)
+«hom. non. occLlama» → «hom. non. occ. Llama»  (lo mismo)
+«</b>,O con la palabra heno» → «</b>. O con la palabra heno»  (no hay obra: va punto y no coma)
+«</b>, O bien dice esto, porque no merecía» → «</b>. O bien dice esto, porque no merecía»  (lo mismo)
+«sermones, 71. por consiguiente» → «sermones, 71. Por consiguiente»  (empieza el comentario: mayúscula)
+«contra Faustum, 18,7. el maniqueo» → «contra Faustum, 18,7. El maniqueo»  (lo mismo)
+«</b>. la hermana de Lázaro» → «</b>. La hermana de Lázaro»  (lo mismo)
+«San Hilario</b>in Matthaeum» → «San Hilario</b>, in Matthaeum»  (venía pegado)
+«San Jerónimo</b>No dijo» → «San Jerónimo</b>. No dijo»  (lo mismo)
+«San Agustín</b>de sermone» → «San Agustín</b>, de sermone»  (lo mismo)
+«hom. 75, 1Se aproximaron» → «hom. 75,1. Se aproximaron»  (lo mismo)
+«hom. 10. , impone» → «hom. 10. Impone»  (empieza el comentario: mayúscula)
+«<br> seudo-Jerónimo.» → «<br> Pseudo-Jerónimo.»  (la fuente perdió la primera letra)
+«<br> eda, in Marcum» → «<br> Beda, in Marcum»  (lo mismo)
+«Jerónimo</b> La tribulación» → «Jerónimo</b>. La tribulación»  (falta el punto tras el nombre)
+«Pseudo - Dionisio» → «Pseudo-Dionisio»  (como los demás)
+«paraklhto(1 quiere» → «parákletos quiere»  (la palabra griega, en letras que la fuente no sabía escribir)
+«</b>. hom 65, in Matth.» → «</b>, hom. 65, in Matth.»  (es la obra, y venía tras el punto)
+
+## Siglas que no se conocen
+Tim 1
+Sam 1
+Mac 1
+
+## Avisos (3)
+4521: la fuente no imprime el evangelio
+10835: el evangelio no dice sus versículos
+13427: la fuente no imprime el evangelio

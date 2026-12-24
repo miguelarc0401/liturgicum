@@ -42,6 +42,9 @@ const FICHEROS = [
   // la Novena de Aguinaldos, en el devocionario: lo carga index.html
   'novena.css',
   'novena.js',
+  // la Catena Aurea: lo carga index.html
+  'catena.css',
+  'catena.js',
   'datos/indice.json',
   'datos/calendario.json',
   'datos/lecturas_clementina.json'
@@ -78,6 +81,13 @@ const DESPUES = [
   'datos/parvo.json',
   // la Novena de Aguinaldos: 22 kB, que se piden al abrirla
   'datos/novena.json',
+  // la Catena Aurea: el índice, que se pide al entrar, y los textos de cada
+  // evangelio, al abrirlo. Son 6,5 MB entre los cinco
+  'datos/catena.json',
+  'datos/catena_mt.json',
+  'datos/catena_mc.json',
+  'datos/catena_lc.json',
+  'datos/catena_jn.json',
   // el corrector de erratas y el cuadro con formato del devocionario: sólo
   // los carga el teléfono de quien edita el libro (con su llave), y han de
   // funcionarle también sin red

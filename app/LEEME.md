@@ -185,6 +185,15 @@ corrige un versículo en el corpus, se regenera y la app lo trae.
   para quitar, «Quitar del libro» y «Devolver» en la oración, la lista de
   las quitadas y la página para agregar una oración, en latín, en
   castellano o en las dos. Publicada, la app ni lo pregunta.
+* **La Catena Aurea**, también en Inicio: los cuatro evangelios comentados por
+  los Padres, como los reunió santo Tomás. Se entra por el evangelio de hoy o
+  por el capítulo, y cada pasaje trae el evangelio en un recuadro y debajo los
+  comentarios, cada uno con su autor y su obra. Se dice en alta voz como las
+  horas —de quién es cada comentario, y sin leer las citas entre paréntesis—,
+  y deslizando el dedo se pasa al pasaje siguiente. Son 822 pasajes; de dónde
+  salen y qué les falta, en [`Catena/LEEME.md`](../Catena/LEEME.md).
+  Y en la Misa, junto a cada Evangelio, «Catena Aurea» sube los comentarios de
+  ese pasaje en una hoja, sin perder el renglón por el que se iba.
 * **Las erratas, corregidas donde se leen.** Cualquier texto se corrige en
   la página: se selecciona, sale «Corregir» al lado, y se escribe como
   debe quedar. La pastilla «Erratas», con las ya corregidas, sale también
@@ -215,7 +224,7 @@ corrige un versículo en el corpus, se regenera y la app lo trae.
   con su tinta y su rúbrica —aunque la app esté puesta en otro—, y cada
   color, su pastilla. La pista va debajo del nombre y a todo lo ancho, no
   apretada al lado del mando, y al final, como en un libro, el colofón.
-* **Un recorrido para quien acaba de instalarla.** Seis capítulos —los tres
+* **Un recorrido para quien acaba de instalarla.** Seis capítulos —los cuatro
   libros, de un día a otro, leer a gusto, las horas, Ajustes, sin cobertura
   y en voz alta— hechos sobre la app de verdad: se oscurece todo menos lo
   que se señala, y la tarjeta dice qué es. Los gestos, que no se ven, no se
@@ -633,6 +642,7 @@ index.html              la página
 estilos.css             la hoja de estilo (colores litúrgicos, temas)
 app.js                  toda la app: rutas, calendario, maquetación, buscador
 recorrido.js, .css      el recorrido de la primera vez, encima de app.js
+catena.js, .css         la Catena Aurea, encima de app.js
 sw.js                   el service worker: lo que la hace funcionar sin conexión
 manifest.webmanifest    nombre, iconos y modo pantalla completa
 icono-*.png             los saca src/19_iconos.py de src/icono-fuente.webp
@@ -648,6 +658,9 @@ datos/ordinario.json    el Ordo Missæ bilingüe, por número de rúbrica
                         (los cuatro los hace Missale/src/6_app.py)
 datos/devocionario.json el devocionario latino, con su castellano y la
                         procedencia de cada pieza (Enchiridion/src/5_app.py)
+datos/catena.json       la Catena Aurea: qué pasajes hay y cómo empiezan
+datos/catena_*.json     sus textos, un fichero por evangelio (los cinco los
+                        hace Catena/src/2_extraer.py)
 ```
 
 Los cuatro ficheros de la misa son 3,8 MB y no se guardan *al instalar* la

@@ -89,9 +89,10 @@
     clearTimeout(reloj);
     reloj = setTimeout(coloca, 150);
   });
+  // en la captura, que la hoja de la Catena Aurea se desplaza por dentro
   window.addEventListener('scroll', () => {
     if (!boton.hidden) coloca();
-  }, { passive: true });
+  }, { passive: true, capture: true });
   window.addEventListener('resize', () => {
     if (!boton.hidden) coloca();
   });
@@ -129,7 +130,9 @@
     }
     if (!nodo || !nodo.data.trim()) return null;
     const el = nodo.parentElement;
-    if (!el || !(vista.contains(el) || $('#cabecera').contains(el))) return null;
+    // la página, su cabecera, y la hoja de la Catena Aurea sobre la misa
+    if (!el || !(vista.contains(el) || $('#cabecera').contains(el)
+      || el.closest('.cat-hoja-texto'))) return null;
     if (el.closest(NO_ES_TEXTO)) return null;
     const fin = r.endContainer === nodo ? r.endOffset : nodo.data.length;
     return { nodo: nodo, ini: ini, fin: Math.max(ini, fin),
@@ -823,11 +826,14 @@
   /** El fichero de datos tal como está cargado en memoria, si lo está. */
   function cargado(f) {
     const lect = (x) => (x && 'lecturas_' + x.fuente + '.json' === f ? x : null);
+    const cat = E.catenaEv || {};
     return { 'horas.json': E.horas, 'horas_dias.json': E.horasDias,
       'misa.json': E.misa, 'misal_latino.json': E.latino,
       'prefacios.json': E.prefacios, 'ordinario.json': E.ordinario,
       'devocionario.json': E.devoTodo, 'parvo.json': E.parvoDatos,
       'novena.json': E.novenaDatos,
+      'catena_mt.json': cat.mt, 'catena_mc.json': cat.mc,
+      'catena_lc.json': cat.lc, 'catena_jn.json': cat.jn,
       'indice.json': E.indice,
       'calendario.json': E.cal }[f] || lect(E.lecturas) || lect(E.lecturasEs);
   }
@@ -836,10 +842,12 @@
     const xs = [];
     // el Oficio Parvo va en su fichero (parvo.js lo carga aparte): sin él
     // aquí, lo que se selecciona en el Parvo no se encontraba nunca; y la
-    // Novena de Aguinaldos, igual (novena.js)
+    // Novena de Aguinaldos, igual (novena.js), y los cuatro evangelios de
+    // la Catena Aurea (catena.js), los que se hayan abierto
     for (const f of ['horas.json', 'horas_dias.json', 'misa.json',
       'misal_latino.json', 'prefacios.json', 'ordinario.json',
-      'devocionario.json', 'parvo.json', 'novena.json', 'indice.json',
+      'devocionario.json', 'parvo.json', 'novena.json', 'catena_mt.json',
+      'catena_mc.json', 'catena_lc.json', 'catena_jn.json', 'indice.json',
       'calendario.json']) {
       const o = cargado(f);
       if (o) xs.push([f, o]);
@@ -950,6 +958,10 @@
     'prefacios.json': 'Prefacios', 'devocionario.json': 'Devocionario',
     'parvo.json': 'Oficio Parvo de la Virgen',
     'novena.json': 'Novena de Aguinaldos',
+    'catena_mt.json': 'Catena Aurea, san Mateo',
+    'catena_mc.json': 'Catena Aurea, san Marcos',
+    'catena_lc.json': 'Catena Aurea, san Lucas',
+    'catena_jn.json': 'Catena Aurea, san Juan',
     'calendario.json': 'Calendario', 'indice.json': 'Índice' };
 
   function donde(h) {

@@ -11,6 +11,7 @@
 #   4. rehace la liturgia de las horas para la app  (Breviarium/src/4_app.py)
 #      y el Oficio Parvo de la Virgen, del epub     (Enchiridion/src/parvo.py)
 #      y la Novena de Aguinaldos, de su texto      (Enchiridion/src/novena.py)
+#      y la Catena Aurea, de sus paginas bajadas  (Catena/src/2_extraer.py)
 #   5. rehace los datos de la app y los firma                (15_app_data.py)
 #   6. los sube a GitHub, que republica GitHub Pages
 #   7. el telefono se entera solo: la app pregunta si hay version nueva al
@@ -108,6 +109,16 @@ if ($LASTEXITCODE -ne 0) { throw "parvo.py fallo" }
 Paso "Novena de Aguinaldos"
 python Enchiridion/src/novena.py
 if ($LASTEXITCODE -ne 0) { throw "novena.py fallo" }
+
+# La Catena Aurea sale de las paginas de clerus.org que baja
+# Catena/src/1_bajar.py a cache/catena/, que no va al repositorio. Si este
+# ordenador no las tiene, se queda como esta en app/datos/: publicar no ha de
+# depender de que un sitio ajeno conteste.
+if (Test-Path "cache/catena/mz.htm") {
+    Paso "Catena Aurea"
+    python Catena/src/2_extraer.py
+    if ($LASTEXITCODE -ne 0) { throw "Catena/src/2_extraer.py fallo" }
+}
 
 Paso "Datos de la app"
 python src/15_app_data.py

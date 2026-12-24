@@ -16,7 +16,10 @@ Dos libros litúrgicos, hechos con el mismo método y servidos por la misma app:
 * el **devocionario**: 461 oraciones latinas del *Thesaurus Precum
   Latinarum*, puestas en la ortografía de los libros litúrgicos —con su
   jota, su ligadura y su acento— por [`Enchiridion/`](Enchiridion/LEEME.md),
-  con el castellano de cada una donde se ha podido verificar de dónde sale.
+  con el castellano de cada una donde se ha podido verificar de dónde sale;
+* la **Catena Aurea** de santo Tomás en castellano: los cuatro evangelios
+  comentados por los Padres, 822 pasajes traídos de la Biblia Clerus por
+  [`Catena/`](Catena/LEEME.md).
 
 Cómo está hecho y por qué, paso a paso, en [Vision.md](Vision.md); lo del
 oficio divino, en [Breviarium/LEEME.md](Breviarium/LEEME.md).
@@ -225,6 +228,7 @@ vieja y la vuelve a llenar. Al terminar, la página se recarga una sola vez.
 | `app/` | la PWA: lo único que se publica |
 | `Breviarium/` | la Liturgia de las Horas: su proceso y el libro ya ordenado |
 | `Enchiridion/` | el devocionario latino: su proceso, sus tablas y su castellano |
+| `Catena/` | la Catena Aurea: su proceso y su informe |
 | `out/` | los documentos compuestos (no va al repositorio: son 500 MB) |
 | `cache/` | las páginas descargadas (tampoco va: se vuelven a bajar) |
 
