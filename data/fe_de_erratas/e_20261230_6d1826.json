@@ -1,0 +1,26 @@
+{
+ "id": "e_20261230_6d1826",
+ "fecha": "2026-12-30",
+ "creada": "2026-12-30T18:43:54",
+ "cambio": "y puso → Y puso",
+ "cambios": [
+  {
+   "antes": "y puso sobre su cabeza la corona de vencedor.",
+   "despues": "Y puso sobre su cabeza la corona de vencedor.",
+   "sitios": [
+    {
+     "f": "horas.json",
+     "r": [
+      "santoral",
+      "12-28/los santos inocentes martires/tercia/lectura_breve",
+      "l",
+      4,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "desde": "el libro de México"
+}

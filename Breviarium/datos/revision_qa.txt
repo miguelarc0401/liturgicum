@@ -1,13 +1,13 @@
-Revisión de las horas del 2026-10-22 al 2027-10-21, contra la fuente
+Revisión de las horas del 2026-12-30 al 2027-12-29, contra la fuente
 ============================================================
 
 días de la fuente que rezan lo que la app pone ese día: 2555 de 2728
 secciones (celebración por omisión):
-    12585  igual
-     1809  sin_testigo
-      423  otra_opcion
-      265  parecido
-       95  distinto
+    11929  igual
+     1830  sin_testigo
+      825  parecido
+      472  otra_opcion
+      123  distinto
 
 Horas con secciones de menos o repetidas
 ----------------------------------------
@@ -49,77 +49,11 @@ Secciones que no dicen lo que su nombre dice
 
 Distintas de la fuente en un día igual
 ----------------------------------------
-  2026-11-22 completas himno [Domingo XXXIV del Tiempo Ordinario: Jesu] parecido 0.09 
-      app : Se inclina ya mi frente, sellado está el trabajo; Señor, tu pecho sea la gracia del descan
-      2019-11-24: Cristo, Señor de la noche, que disipas las tinieblas: mientras los cuerpos reposan, se tú nuestro centinela. D
-  2026-12-07 completas oracion [San Ambrosio, obispo y doctor de la Igle] parecido 0.30 primeras vísperas
-      app : OREMOS, Guárdanos, Señor, durante esta noche y haz que mañana, ya al clarear el nuevo día,
-      2020-12-07: OREMOS, Visita, Señor, esta habitación: aleja de ella las insidias del enemigo; que tus santos ángeles habiten
-  2026-12-11 visperas himno [San Dámaso I, papa] parecido 0.10 primeras vísperas
-      app : Como a Belén llegaste a dar a luz al Hijo, del Padre la sustancia, de tu carne vestido, al
-      2020-12-11: Éste es el tiempo en que llegas, Esposo, tan de repente, que invitas a los que velan y olvidas a los que duerm
-  2026-12-11 visperas salmodia [San Dámaso I, papa] parecido 0.24 primeras vísperas
-      app : ¿Qué es eso que sube del desierto, como nube de incienso y de mirra, y de perfumes precios
-      2020-12-11: Arranca, Señor, mi vida de la muerte, mis pies de la caída. Amo al Señor, porque escucha mi voz suplicante, po
-  2026-12-11 visperas lectura_breve [San Dámaso I, papa] parecido 0.09 primeras vísperas
-      app : Se abrió el santuario de Dios en el cielo, y apareció el arca de su alianza en el santuari
-      2020-12-11: Para el Señor un día es como mil años, y mil años como un día. No es tardo el Señor en el cumplimiento de sus 
-  2026-12-11 visperas responsorio_breve [San Dámaso I, papa] parecido 0.26 primeras vísperas
-      app : Transformará el desierto en un jardín, y hará brotar fuentes de la roca. Transformará el d
-      2020-12-11: Ven a salvarnos, Señor Dios de los ejércitos. Ven a salvarnos, Señor Dios de los ejércitos. Que brille tu rost
-  2026-12-11 visperas cantico_evangelico [San Dámaso I, papa] parecido 0.86 primeras vísperas
-      app : Soy morena pero hermosa, como las tiendas del desierto, como los pabellones de Salomón, pu
-      2020-12-11: Sacaréis agua con gozo de las fuentes del Salvador. Proclama mi alma la grandeza del Señor, se alegra mi espír
-  2026-12-11 visperas preces [San Dámaso I, papa] parecido 0.12 primeras vísperas
-      app : Elevemos nuestras súplicas a Dios, que quiso enviarnos a la Santísima Virgen María para da
-      2020-12-11: Roguemos a nuestro Redentor, que viene a dar la Buena Noticia a los pobres, y digámosle: Manifiesta, Señor, tu
-  2026-12-11 visperas oracion [San Dámaso I, papa] parecido 0.56 primeras vísperas
-      app : Señor, Dios nuestro, que has concedido a tu pueblo la protección maternal de la siempre Vi
-      2020-12-11: Dios todopoderoso, concede a tu pueblo permanecer siempre en vela aguardando la venida de tu Hijo, para que cu
-  2026-12-11 completas salmodia [San Dámaso I, papa] parecido 0.18 primeras vísperas
-      app : Ten piedad de mí, Señor, y escucha mi oración. Escúchame cuando te invoco, Dios, defensor 
-      2020-12-11: Señor, Dios mío, de día te pido auxilio, de noche grito en tu presencia. Señor, Dios mío, de día te pido auxil
-  2026-12-11 completas lectura_breve [San Dámaso I, papa] parecido 0.05 primeras vísperas
-      app : Escucha, Israel: El Señor, nuestro Dios, es solamente uno. Amarás al Señor, tu Dios, con t
-      2020-12-11: Tú estás en medio de nosotros, Señor, tu nombre ha sido invocado sobre nosotros: no nos abandones, Señor Dios 
-  2026-12-11 completas oracion [San Dámaso I, papa] parecido 0.12 primeras vísperas
-      app : OREMOS, Guárdanos, Señor, durante esta noche y haz que mañana, ya al clarear el nuevo día,
-      2020-12-11: OREMOS, Señor, Dios todopoderoso: ya que con nuestro descanso vamos a imitar a tu Hijo que reposó en el sepulc
-  2026-12-20 oficio lectura2 [Domingo IV de Adviento] parecido 0.05 
-      app : De la Carta a Diogneto (Cap. 8, 5—9, 6: Funk 1, 325-327) Nadie jamás ha visto ni ha conoci
-      2020-12-20: De las Homilías de san Bernardo, abad, Sobre las excelencias de la Virgen Madre (Homilía 4, 8-9: Opera omnia, 
-  2026-12-20 oficio responsorio2 [Domingo IV de Adviento] parecido 0.09 
-      app : Desde ahora me felicitarán todas las generaciones, porque el Poderoso ha hecho obras grand
-      2020-12-20: Recibe la palabra, Virgen María, que el Señor te anuncia por medio del ángel: concebirás y darás a luz al Dios
-  2026-12-20 laudes cantico_evangelico [Domingo IV de Adviento] parecido 0.89 
-      app : A María le llegó el tiempo de su alumbramiento, y dio a luz a su Hijo primogénito. Bendito
-      2020-12-20: El ángel Gabriel fue enviado a María Virgen, desposada con José. Bendito sea el Señor, Dios de Israel, porque 
-  2026-12-24 sexta salmodia [24 de diciembre] parecido 0.36 
-      app : El Ángel Gabriel saludó a María, diciendo: «Alégrate, llena de gracia, el Señor está conti
-      2020-12-24: El Ángel Gabriel saludó a María, diciendo: «Alégrate, llena de gracia, el Señor está contigo, bendita tú entre
-  2026-12-24 completas oracion [24 de diciembre] parecido 0.25 
-      app : OREMOS, Humildemente te pedimos, Señor, que después de haber celebrado en este día los mis
-      2020-12-24: OREMOS, Visita, Señor, esta habitación: aleja de ella las insidias del enemigo; que tus santos ángeles habiten
-  2026-12-26 sexta salmodia [San Esteban, protomártir] parecido 0.32 
-      app : María conservaba todas estas cosas, meditándolas en su corazón. Dichoso el que, con vida i
-      2019-12-26: María conservaba todas estas cosas, meditándolas en su corazón. A ti levanto mis ojos, a ti que habitas en el 
-  2026-12-26 nona salmodia [San Esteban, protomártir] parecido 0.46 
-      app : Mis ojos han visto a tu Salvador, a quien has presentado ante todos los pueblos. Cuando el
-      2019-12-26: Mis ojos han visto a tu Salvador, a quien has presentado ante todos los pueblos. Mira mi abatimiento y líbrame
-  2026-12-28 nona salmodia [Los Santos Inocentes, mártires] parecido 0.31 
-      app : Mis ojos han visto a tu Salvador, a quien has presentado ante todos los pueblos. Cuando el
-      2019-12-28: Mis ojos han visto a tu Salvador, a quien has presentado ante todos los pueblos. Que llegue mi clamor a tu Pre
-  2026-12-29 nona salmodia [29 de diciembre: 5º día de la octava de ] parecido 0.33 
-      app : Mis ojos han visto a tu Salvador, a quien has presentado ante todos los pueblos. Cuando el
-      2020-12-29: Mis ojos han visto a tu Salvador, a quien has presentado ante todos los pueblos. Dichoso el que, con vida inta
-  2026-12-30 laudes preces [30 de diciembre: 6º día de la octava de ] parecido 0.88 
-      app : Oremos a Cristo, el Señor, en quien el Padre ha querido renovar todas las cosas, y digámos
-      2019-12-30: Oremos a Cristo, el Señor, en quien el Padre ha querido renovar todas las cosas, y digámosle: Hijo amado de Di
   2026-12-30 tercia salmodia [30 de diciembre: 6º día de la octava de ] parecido 0.32 
       app : José y María, la madre de Jesús, estaban maravillados de lo que se decía de él. En mi afli
       2019-12-30: José y María, la madre de Jesús, estaban maravillados de lo que se decía de él. La ley del Señor es perfecta y
-  2026-12-31 sexta salmodia [31 de diciembre: 7º día de la octava de ] parecido 0.31 
-      app : María conservaba todas estas cosas, meditándolas en su corazón. A ti levanto mis ojos, a t
+  2026-12-31 sexta salmodia [31 de diciembre: 7º día de la octava de ] parecido 0.29 
+      app : María conservaba todas estas cosas, meditándolas en su corazón. Haz bien a tu siervo: vivi
       2019-12-31: María conservaba todas estas cosas, meditándolas en su corazón. Dichoso el que, con vida intachable, camina en
   2027-01-02 oficio apertura [Santos Basilio Magno y Gregorio de Nacia] parecido 0.11 
       app : Dios mío, ven en mi auxilio Señor, date prisa en socorrerme. Gloria al Padre, y al Hijo, y
@@ -134,7 +68,7 @@ Distintas de la fuente en un día igual
       app : Será la bendición de todos los pueblos. Será la bendición de todos los pueblos. Lo proclam
   2027-01-02 visperas cantico_evangelico [Santos Basilio Magno y Gregorio de Nacia] parecido 0.80 primeras vísperas
       app : Los magos, al ver la estrella, se dijeron: «Éste es el signo del gran Rey; vayamos a busca
-  2027-01-02 visperas preces [Santos Basilio Magno y Gregorio de Nacia] parecido 0.21 primeras vísperas
+  2027-01-02 visperas preces [Santos Basilio Magno y Gregorio de Nacia] parecido 0.20 primeras vísperas
       app : Veneremos a nuestro Salvador, adorado hoy por los magos, y digámosle suplicantes: Salva, S
   2027-01-02 visperas oracion [Santos Basilio Magno y Gregorio de Nacia] parecido 0.49 primeras vísperas
       app : Señor, tú que manifestaste a tu Hijo en este día a todas las naciones por medio de una est
@@ -144,6 +78,9 @@ Distintas de la fuente en un día igual
   2027-02-05 tercia salmodia [San Felipe de Jesús, protomártir mexican] parecido 0.24 
       app : El Señor le dio la victoria en la dura batalla, para que supiera que la sabiduría es más f
       2021-02-05: Mucha paz tienen, Señor, los que aman tus leyes. Los nobles me perseguían sin motivo, pero mi corazón respetab
+  2027-02-05 sexta salmodia [San Felipe de Jesús, protomártir mexican] parecido 0.35 
+      app : Los que confian en el Señor son como el monte Sión: no tiembla. está asentado para siempre
+      2021-02-05: Tú que habitas en el cielo, ten misericordia de nosotros. A ti levanto mis ojos, a ti que habitas en el cielo.
   2027-02-05 sexta lectura_breve [San Felipe de Jesús, protomártir mexican] parecido 0.13 
       app : Dichoso el hombre que soporta la prueba, porque, una vez aquilatado, recibirá la corona de
       2021-02-05: En esto hemos conocido el amor: en que él dio su vida por nosotros. También nosotros debemos dar nuestra vida 
@@ -179,6 +116,9 @@ Distintas de la fuente en un día igual
       app : Verán el rostro del Señor, y tendrán su nombre en la frente. Y no habrá más noche, y no ne
   2027-03-19 completas oracion [San José, esposo de santa María Virgen] parecido 0.24 
       app : OREMOS, Visita, Señor, esta habitación: aleja de ella las insidias del enemigo; que tus sa
+  2027-04-04 tercia salmodia [Domingo II de Pascua] parecido 0.32 
+      app : Cristo, una vez resucitado de entre los muertos, ya no muere. Aleluya. En mi aflicción lla
+      2019-04-28: Cristo, una vez resucitado de entre los muertos, ya no muere. Aleluya. Dad gracias al Señor porque es bueno, p
   2027-05-26 oficio resena [San Felipe Neri, presbítero] parecido 0.00 
       app : Nació en Florencia el año 1515; marchó a Roma y allí empezó a dedicarse al apostolado de l
   2027-05-26 visperas himno [San Felipe Neri, presbítero] parecido 0.10 primeras vísperas
@@ -293,3 +233,147 @@ Distintas de la fuente en un día igual
   2027-09-08 nona salmodia [La Natividad de la Santísima Virgen Marí] parecido 0.80 
       app : Cantemos con todo el corazón y con toda nuestra mente las glorias de Cristo, en esta sagra
       2021-09-08: Cantemos con todo el corazón y con toda nuestra mente las glorias de Cristo, en esta sagrada festividad de Mar
+  2027-09-15 laudes preces [Nuestra Señora de los Dolores] parecido 0.36 
+      app : Elevemos nuestras súplicas al Salvador, que quiso nacer de María Virgen, y digámosle: Que 
+      2021-09-15: Elevemos nuestras súplicas al Salvador, que quiso nacer de María Virgen, y digámosle: Que tu santa Madre, Seño
+  2027-10-30 visperas cantico_evangelico [Sábado de la 30ª semana de Tiempo Ordina] parecido 0.75 primeras vísperas
+      app : Amas a todos los seres, Señor, y nada de lo que hiciste aborreces; para que todos se apart
+      2021-10-30: El Señor, Dios nuestro, es el único. Ama al Señor, tu Dios, con todo tu corazón, con toda tu alma, con toda tu
+  2027-10-31 visperas himno [Domingo XXXI del Tiempo Ordinario] parecido 0.07 primeras vísperas
+      app : Patriarcas que fuisteis la semilla del árbol de la fe en siglos remotos, al vencedor divin
+      2021-10-31: Santa unidad y Trinidad beata: con los destellos de tu brillo eterno, infunde amor en nuestros corazones, mien
+  2027-10-31 visperas salmodia [Domingo XXXI del Tiempo Ordinario] parecido 0.45 primeras vísperas
+      app : Una luz sin ocaso iluminará a tus santos, Señor, y un júbilo eterno será su parte. Aleluya
+      2021-10-31: Oráculo del Señor a mi Señor: «Siéntate a mi derecha.» Aleluya. Oráculo del Señor a mi Señor: «Siéntate a mi d
+  2027-10-31 visperas lectura_breve [Domingo XXXI del Tiempo Ordinario] parecido 0.06 primeras vísperas
+      app : Vosotros os habéis acercado al monte de Sión, ciudad del Dios vivo, Jerusalén del cielo, a
+      2021-10-31: Bendito sea Dios, Padre de nuestro Señor Jesucristo, que en su gran misericordia, por la resurrección de Jesuc
+  2027-10-31 visperas responsorio_breve [Domingo XXXI del Tiempo Ordinario] parecido 0.46 primeras vísperas
+      app : Los justos se alegran en la presencia de Dios. Los justos se alegran en la presencia de Di
+      2021-10-31: Bendito eres, Señor, en la bóveda del cielo. Bendito eres, Señor, en la bóveda del cielo. Digno de gloria y al
+  2027-10-31 visperas cantico_evangelico [Domingo XXXI del Tiempo Ordinario] parecido 0.72 primeras vísperas
+      app : A ti, Señor, te alaba el coro celestial de los apóstoles, la multitud de los profetas te e
+      2021-10-31: Ama al Señor, tu Dios, con todo tu corazón, ama a tu prójimo como a ti mismo. No existe otro mandamiento mayor
+  2027-10-31 visperas preces [Domingo XXXI del Tiempo Ordinario] parecido 0.19 primeras vísperas
+      app : Acudamos, alegres, a nuestro Dios, corona de todos los santos, y digámosle: Por intercesió
+      2021-10-31: Invoquemos a Dios, nuestro Padre, que maravillosamente creó el mundo, lo redimió de forma más admirable aún y 
+  2027-10-31 visperas oracion [Domingo XXXI del Tiempo Ordinario] parecido 0.51 primeras vísperas
+      app : Dios todopoderoso y eterno, que nos concedes celebrar los méritos de todos los santos en u
+      2021-10-31: Señor de poder y de misericordia, cuyo favor hace digno y agradable el servicio de tus fieles, concédenos cami
+  2027-10-31 completas salmodia [Domingo XXXI del Tiempo Ordinario] parecido 0.14 primeras vísperas
+      app : Ten piedad de mí, Señor, y escucha mi oración. Escúchame cuando te invoco, Dios, defensor 
+      2021-10-31: Al amparo del Altísimo no temo el espanto nocturno. Tú que habitas al amparo del Altísimo, que vives a la somb
+  2027-10-31 completas lectura_breve [Domingo XXXI del Tiempo Ordinario] parecido 0.08 primeras vísperas
+      app : Escucha, Israel: El Señor, nuestro Dios, es solamente uno. Amarás al Señor, tu Dios, con t
+      2021-10-31: Verán el rostro del Señor, y tendrán su nombre en la frente. Y no habrá más noche, y no necesitarán luz de lám
+  2027-10-31 completas oracion [Domingo XXXI del Tiempo Ordinario] parecido 0.24 primeras vísperas
+      app : OREMOS, Guárdanos, Señor, durante esta noche y haz que mañana, ya al clarear el nuevo día,
+      2021-10-31: OREMOS, Humildemente te pedimos, Señor, que después de haber celebrado en este día los misterios de la resurre
+  2027-11-01 completas salmodia [Todos los Santos] parecido 0.81 
+      app : Al amparo del Altísimo no temo el espanto nocturno. Tú que habitas al amparo del Altísimo,
+      2021-11-01: Al amparo del Altísimo no temo el espanto nocturno. Tú que habitas al amparo del Altísimo, que vives a la somb
+  2027-11-02 visperas himno [Conmemoración de todos los fieles difunt] parecido 0.07 
+      app : Si morir no es despertar, si es simplemente morir, ¿para qué, muerte, vivir?, ¿para qué, m
+      2021-11-02: Como el niño que no sabe dormirse sin cogerse a la mano de su madre, así mi corazón viene a ponerse sobre tus 
+  2027-11-02 visperas salmodia [Conmemoración de todos los fieles difunt] parecido 0.20 
+      app : El Señor te guarda de todo mal, él guarda tu alma. Levanto mis ojos a los montes: ¿de dónd
+      2021-11-02: El Señor rodea a su pueblo. Los que confían en el Señor son como el monte Sión: no tiembla, está asentado para
+  2027-11-02 visperas lectura_breve [Conmemoración de todos los fieles difunt] parecido 0.08 
+      app : ¿Dónde está, muerte, tu victoria? ¿Dónde está, muerte, tu aguijón? El aguijón de la muerte
+      2021-11-02: Que vuestra caridad sea sincera. Aborreced el mal y aplicaos al bien. En punto a caridad fraterna, amaos entra
+  2027-11-02 visperas responsorio_breve [Conmemoración de todos los fieles difunt] parecido 0.41 
+      app : Por tu misericordia, Señor, dales el descanso eterno. Por tu misericordia, Señor, dales el
+      2021-11-02: Tu palabra, Señor, es eterna, más estable que el cielo. Tu palabra, Señor, es eterna, más estable que el cielo
+  2027-11-02 visperas cantico_evangelico [Conmemoración de todos los fieles difunt] parecido 0.84 
+      app : Todos los que el Padre me ha entregado vendrán a mí, y al que venga a mí no lo echaré fuer
+      2021-11-02: Se alegra mi espíritu en Dios mi salvador. Proclama mi alma la grandeza del Señor, se alegra mi espíritu en Di
+  2027-11-02 visperas preces [Conmemoración de todos los fieles difunt] parecido 0.15 
+      app : Oremos al Señor Jesús, que transformará nuestro cuerpo frágil en cuerpo glorioso como el s
+      2021-11-02: Invoquemos a Dios, esperanza de su pueblo, diciendo: Escúchanos, Señor. Te damos gracias, Señor, porque hemos 
+  2027-11-02 visperas oracion [Conmemoración de todos los fieles difunt] parecido 0.52 
+      app : Escucha, Señor, nuestras súplicas y haz que, al proclamar nuestra fe en la resurrección de
+      2021-11-02: Nuestra oración vespertina suba hasta ti, Padre de clemencia, y descienda sobre nosotros tu bendición; así, co
+  2027-11-11 laudes salmodia [San Martín, obispo] parecido 0.13 
+      app : Martín, sacerdote de Dios, el cielo, el reino de mi Padre, te ha sido abierto. ¡Oh Dios!, 
+      2021-11-11: En la mañana, Señor, hazme escuchar tu gracia. Señor, escucha mi oración; tú que eres fiel, atiende a mi súpli
+  2027-11-11 visperas salmodia [San Martín, obispo] parecido 0.21 
+      app : ¡Oh varón digno de toda alabanza, nunca derrotado por las fatigas ni vencido por la tumba,
+      2021-11-11: Tú eres, Señor, mi bienhechor, y mi refugio donde me pongo a salvo. Bendito el Señor, mi Roca, que adiestra mi
+  2027-11-21 completas himno [Domingo XXXIV del Tiempo Ordinario: Jesu] parecido 0.09 
+      app : Se inclina ya mi frente, sellado está el trabajo; Señor, tu pecho sea la gracia del descan
+      2019-11-24: Cristo, Señor de la noche, que disipas las tinieblas: mientras los cuerpos reposan, se tú nuestro centinela. D
+  2027-12-07 completas salmodia [San Ambrosio, obispo y doctor de la Igle] parecido 0.17 primeras vísperas
+      app : Ten piedad de mí, Señor, y escucha mi oración. Escúchame cuando te invoco, Dios, defensor 
+      2021-12-07: No me escondas tu rostro, ya que confío en ti. Señor, escucha mi oración; tú que eres fiel, atiende a mi súpli
+  2027-12-07 completas lectura_breve [San Ambrosio, obispo y doctor de la Igle] parecido 0.05 primeras vísperas
+      app : Escucha, Israel: El Señor, nuestro Dios, es solamente uno. Amarás al Señor, tu Dios, con t
+      2021-12-07: Sed sobrios, estad despiertos: vuestro enemigo, el diablo, como león rugiente, ronda buscando a quien devorar;
+  2027-12-07 completas oracion [San Ambrosio, obispo y doctor de la Igle] parecido 0.21 primeras vísperas
+      app : OREMOS, Guárdanos, Señor, durante esta noche y haz que mañana, ya al clarear el nuevo día,
+      2021-12-07: OREMOS, Ilumina, Señor, nuestra noche y concédenos un descanso tranquilo; que mañana nos levantemos en tu nomb
+  2027-12-13 completas salmodia [Nuestra Señora de Guadalupe] parecido 0.15 
+      app : Al amparo del Altísimo no temo el espanto nocturno. Tú que habitas al amparo del Altísimo,
+      2022-12-12: Ten piedad de mí, Señor, y escucha mi oración. Escúchame cuando te invoco, Dios, defensor mío; tú que en el ap
+  2027-12-13 completas lectura_breve [Nuestra Señora de Guadalupe] parecido 0.12 
+      app : Verán el rostro del Señor, y tendrán su nombre en la frente. Y no habrá más noche, y no ne
+      2022-12-12: Escucha, Israel: El Señor, nuestro Dios, es solamente uno. Amarás al Señor, tu Dios, con todo el corazón, con 
+  2027-12-13 completas oracion [Nuestra Señora de Guadalupe] parecido 0.21 
+      app : OREMOS, Visita, Señor, esta habitación: aleja de ella las insidias del enemigo; que tus sa
+      2022-12-12: OREMOS, Guárdanos, Señor, durante esta noche y haz que mañana, ya al clarear el nuevo día, la celebración del 
+  2027-12-16 laudes salmodia [Jueves de la 3ª semana de Adviento] parecido 0.89 
+      app : A ti, Señor, levanto mi alma; ven y líbrame, Señor, que en ti confío. Él la ha cimentado s
+      2021-12-16: ¡Qué pregón tan glorioso para ti, ciudad de Dios! Él la ha cimentado sobre el monte santo; y el Señor prefiere
+  2027-12-16 visperas salmodia [Jueves de la 3ª semana de Adviento] parecido 0.88 
+      app : A ti, Señor, levanto mi alma; ven y líbrame, Señor, que en ti confío. Señor, tenle en cuen
+      2021-12-16: Que tus fieles, Señor, te aclamen al entrar en tu morada. Señor, tenle en cuenta a David todos sus afanes: cóm
+  2027-12-19 oficio lectura1 [Domingo IV de Adviento] parecido 0.07 
+      app : Del libro del profeta Isaías 49, 14—50, 1 Dice Sión: «El Señor me ha abandonado, el Señor 
+      2021-12-19: Del libro del profeta Isaías 47, 1. 3b-15 Baja, siéntate en el polvo, joven Babilonia; siéntate en tierra, sin
+  2027-12-19 oficio responsorio [Domingo IV de Adviento] parecido 0.11 
+      app : ¿Puede una madre olvidarse de su criatura, dejar de querer al hijo de sus entrañas? Pues, 
+      2021-12-19: Exulta, cielo, goce la tierra, romped a cantar, montañas, porque el Señor se compadecerá de los desamparados. 
+  2027-12-19 oficio lectura2 [Domingo IV de Adviento] parecido 0.06 
+      app : De la Carta a Diogneto (Cap. 8, 5—9, 6: Funk 1, 325-327) Nadie jamás ha visto ni ha conoci
+      2021-12-19: Del Tratado de san Ireneo, obispo, Contra las herejías (Libro 3, 20, 2-3: SC 34, 342-344) La gloria del hombre
+  2027-12-19 oficio responsorio2 [Domingo IV de Adviento] parecido 0.06 
+      app : Desde ahora me felicitarán todas las generaciones, porque el Poderoso ha hecho obras grand
+      2021-12-19: Escuchad, pueblos, la palabra del Señor, anunciadla hasta los confines de la tierra, y decid a las islas remot
+  2027-12-19 oficio oracion [Domingo IV de Adviento] parecido 0.46 
+      app : OREMOS, Señor, derrama tu gracia sobre nosotros, que hemos conocido por el anuncio del áng
+      2021-12-19: OREMOS, Dios nuestro, que te has dignado revelar al mundo el esplendor de tu gloria por medio del parto de la 
+  2027-12-19 laudes cantico_evangelico [Domingo IV de Adviento] parecido 0.85 
+      app : A María le llegó el tiempo de su alumbramiento, y dio a luz a su Hijo primogénito. Bendito
+      2021-12-19: El Salvador del mundo aparecerá como el sol naciente y descenderá al seno de la Virgen como la lluvia desciend
+  2027-12-22 completas salmodia [22 de diciembre] parecido 0.20 
+      app : Sé tú, Señor, la roca de mi refugio, un baluarte donde me salve. A ti, Señor, me acojo: no
+      2021-12-22: No me escondas tu rostro, ya que confío en ti. Señor, escucha mi oración; tú que eres fiel, atiende a mi súpli
+  2027-12-22 completas lectura_breve [22 de diciembre] parecido 0.10 
+      app : No lleguéis a pecar; que la puesta del sol no os sorprenda en vuestro enojo. No dejéis lug
+      2021-12-22: Sed sobrios, estad despiertos: vuestro enemigo, el diablo, como león rugiente, ronda buscando a quien devorar;
+  2027-12-22 completas oracion [22 de diciembre] parecido 0.12 
+      app : OREMOS, Señor Jesucristo, tú que eres manso y humilde de corazón ofreces a los que vienen 
+      2021-12-22: OREMOS, Ilumina, Señor, nuestra noche y concédenos un descanso tranquilo; que mañana nos levantemos en tu nomb
+  2027-12-24 completas salmodia [24 de diciembre] parecido 0.18 
+      app : Ten piedad de mí, Señor, y escucha mi oración. Escúchame cuando te invoco, Dios, defensor 
+      2021-12-24: Señor, Dios mío, de día te pido auxilio, de noche grito en tu presencia. Señor, Dios mío, de día te pido auxil
+  2027-12-24 completas lectura_breve [24 de diciembre] parecido 0.05 
+      app : Escucha, Israel: El Señor, nuestro Dios, es solamente uno. Amarás al Señor, tu Dios, con t
+      2021-12-24: Tú estás en medio de nosotros, Señor, tu nombre ha sido invocado sobre nosotros: no nos abandones, Señor Dios 
+  2027-12-24 completas oracion [24 de diciembre] parecido 0.17 
+      app : OREMOS, Humildemente te pedimos, Señor, que después de haber celebrado en este día los mis
+      2021-12-24: OREMOS, Señor, Dios todopoderoso: ya que con nuestro descanso vamos a imitar a tu Hijo que reposó en el sepulc
+  2027-12-27 sexta salmodia [San Juan, apóstol y evangelista] parecido 0.26 
+      app : María conservaba todas estas cosas, meditándolas en su corazón. La ley del Señor es perfec
+      2019-12-27: María conservaba todas estas cosas, meditándolas en su corazón. Los nobles me perseguían sin motivo, pero mi c
+  2027-12-27 completas lectura_breve [San Juan, apóstol y evangelista] parecido 0.08 
+      app : Escucha, Israel: El Señor, nuestro Dios, es solamente uno. Amarás al Señor, tu Dios, con t
+      2019-12-27: Verán el rostro del Señor, y tendrán su nombre en la frente. Y no habrá más noche, y no necesitarán luz de lám
+  2027-12-27 completas oracion [San Juan, apóstol y evangelista] parecido 0.18 
+      app : OREMOS, Guárdanos, Señor, durante esta noche y haz que mañana, ya al clarear el nuevo día,
+      2019-12-27: OREMOS, Visita, Señor, esta habitación: aleja de ella las insidias del enemigo; que tus santos ángeles habiten
+  2027-12-28 nona salmodia [Los Santos Inocentes, mártires] parecido 0.31 
+      app : Mis ojos han visto a tu Salvador, a quien has presentado ante todos los pueblos. Cuando el
+      2019-12-28: Mis ojos han visto a tu Salvador, a quien has presentado ante todos los pueblos. Que llegue mi clamor a tu Pre
+  2027-12-29 nona salmodia [29 de diciembre: 5º día de la octava de ] parecido 0.33 
+      app : Mis ojos han visto a tu Salvador, a quien has presentado ante todos los pueblos. Cuando el
+      2020-12-29: Mis ojos han visto a tu Salvador, a quien has presentado ante todos los pueblos. Dichoso el que, con vida inta

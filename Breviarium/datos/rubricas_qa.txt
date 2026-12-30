@@ -1,12 +1,13 @@
-Las horas del 2026-12-11 al 2027-12-10, contra las rúbricas
+Las horas del 2026-12-30 al 2027-12-29, contra las rúbricas
 ============================================================
 
    362  vísperas revisadas
    365  completas revisadas
    362  oficio revisadas
-   351  secciones de memoria libre revisadas
+    21  intermedia de la octava de Navidad revisadas
     30  intermedia de solemnidad revisadas
-   399  secciones de solemnidad revisadas
+   406  secciones de solemnidad revisadas
    249  secciones de memoria revisadas
-   711  secciones de fiesta revisadas
+   351  secciones de memoria libre revisadas
+   718  secciones de fiesta revisadas
 

@@ -22,6 +22,10 @@ argentino, no el de México. Esto mira cada día con las normas, sin la fuente:
     la octava de Navidad) son conmemoración (PNLH 238-239);
   · la Hora intermedia de las solemnidades entre semana, con la salmodia
     complementaria (Ordinario);
+  · la Hora intermedia de la octava de Navidad, fiestas incluidas: a elegir
+    entre los salmos de la feria —de la semana I desde el domingo de la
+    octava, de la IV antes— y la complementaria, con la antífona de Navidad
+    de cada hora (Propio del tiempo, 26-31 de diciembre);
   · la semana del salterio, y Santa María en sábado;
   · el grado: que una fiesta no tome «del día» lo que es del propio o del
     común, y que una memoria tenga su lectura hagiográfica y su oración
@@ -46,6 +50,21 @@ HASTA = sys.argv[2] if len(sys.argv) > 2 else (
 FUERTES = ('Adviento', 'Cuaresma', 'Pascua')
 COMPLEMENTARIA = {'tercia': {119, 120, 121}, 'sexta': {122, 123, 124},
                   'nona': {125, 126, 127}}
+# los salmos de la feria en la Hora intermedia, de lunes a sábado, en las dos
+# semanas del salterio que tocan a la octava de Navidad
+FERIA_INTERMEDIA = {
+    (1, 1): [18, 7, 7], (1, 2): [118, 12, 13], (1, 3): [118, 16, 16],
+    (1, 4): [118, 24, 24], (1, 5): [118, 25, 27], (1, 6): [118, 33, 33],
+    (4, 1): [118, 81, 119], (4, 2): [118, 87, 87], (4, 3): [118, 93, 93],
+    (4, 4): [118, 127, 128], (4, 5): [118, 132, 139], (4, 6): [118, 44, 44]}
+# y qué trozo del 118: cada feria reza una octava de versículos
+TROZO_118 = {(1, 2): '1-8', (1, 3): '9-16', (1, 4): '17-24', (1, 5): '25-32',
+             (1, 6): '33-40', (4, 1): '129-136', (4, 2): '137-144',
+             (4, 3): '145-152', (4, 4): '153-160', (4, 5): '161-168',
+             (4, 6): '169-176'}
+ANT_NAVIDAD = {'tercia': 'José y María, la madre de Jesús, estaban',
+               'sexta': 'María conservaba todas estas cosas',
+               'nona': 'Mis ojos han visto a tu Salvador'}
 # el primer salmo de las Completas de cada día (domingo I, el del sábado)
 COMPLETAS = {0: 90, 1: 85, 2: 142, 3: 30, 4: 15, 5: 87, 6: 4}
 
@@ -319,6 +338,40 @@ while d0 <= date.fromisoformat(HASTA):
         if ss and not ss <= COMPLEMENTARIA[h] and ss & {117, 118}:
             hallazgos['intermedia de solemnidad entre semana sin la complementaria'].append(
                 f'{iso} {h} {op["t"][:45]} — salmos {sorted(ss)}')
+
+    # --- la Hora intermedia de la octava de Navidad ------------------------
+    if '12-26' <= iso[5:] <= '12-31' and e.get('d') != 0:
+        dia_sem = date.fromisoformat(iso).isoweekday() % 7
+        domingo = suma(iso, -dia_sem)
+        casilla = (1 if domingo[5:] >= '12-25' else 4, dia_sem)
+        for h in ('tercia', 'sexta', 'nona'):
+            for op in dia['horas'].get(h) or []:
+                cuenta['intermedia de la octava de Navidad'] += 1
+                s = next((s for s in op['secs'] if s['cl'] == 'salmodia'), None)
+                alts = {a[0]: TEXTOS[a[2]] for a in s['alts']} if s else {}
+                if set(alts) != {'sal-dia', 'sal-comp'}:
+                    hallazgos['octava de Navidad: sin elegir la salmodia'].append(
+                        f'{iso} {h} {op["t"][:45]} — {sorted(alts)}')
+                    continue
+                tits = [ln[0][1] for ln in alts['sal-dia']['l']
+                        if ln and ln[0][0] and re.match(r'\s*salmo', ln[0][1], re.I)]
+                nums = [int(re.search(r'\d+', t)[0]) for t in tits]
+                trozo = TROZO_118.get(casilla)
+                if nums != FERIA_INTERMEDIA[casilla] or (trozo and not re.search(
+                        r'118, ' + trozo + r'(?!\d)', tits[0])):
+                    hallazgos['octava de Navidad: salmos que no son de la feria'].append(
+                        f'{iso} {h} {op["t"][:45]} — {tits}, toca {casilla}')
+                for c in alts.values():
+                    ants = [''.join(t[1] for t in ln if not t[0]).strip()
+                            for ln in c['l'] if ln and ln[0][0]
+                            and re.match(r'\s*Ant', ln[0][1])]
+                    if len(ants) != 2 or not all(
+                            a.startswith(ANT_NAVIDAD[h]) for a in ants):
+                        hallazgos['octava de Navidad: antífona'].append(
+                            f'{iso} {h} {op["t"][:45]} — {ants}')
+                if s['alts'][s['i']][0] != ('sal-dia' if h == 'sexta' else 'sal-comp'):
+                    hallazgos['octava de Navidad: la que sale marcada'].append(
+                        f'{iso} {h} {op["t"][:45]}')
 
     # --- semana del salterio --------------------------------------------
     m = re.fullmatch(r'(Ordinario|Adviento|Cuaresma|Pascua)/(\d+)/\d', e.get('k') or '')

@@ -1,0 +1,26 @@
+{
+ "id": "e_20261230_10c40c",
+ "fecha": "2026-12-30",
+ "creada": "2026-12-30T18:43:54",
+ "cambio": "y que una paz → Y que una paz",
+ "cambios": [
+  {
+   "antes": "y que una paz abundante reine entre ellos.",
+   "despues": "Y que una paz abundante reine entre ellos.",
+   "sitios": [
+    {
+     "f": "horas.json",
+     "r": [
+      "tiempo",
+      "Navidad/@/la sagrada familia de jesus maria y jose fiesta/nona/lectura_breve",
+      "l",
+      4,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "desde": "el libro de México"
+}

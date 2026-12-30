@@ -1,0 +1,26 @@
+{
+ "id": "e_20261230_45f5fa",
+ "fecha": "2026-12-30",
+ "creada": "2026-12-30T18:44:07",
+ "cambio": "Con el deseo de que la luz… → Gracias a Jesucristo somos hijos de Dios",
+ "cambios": [
+  {
+   "antes": "Con el deseo de que la luz de Cristo ilumine a todos los hombres y que su amor se extienda por toda la tierra, pidamos al Padre que su reino venga a nosotros:",
+   "despues": "Gracias a Jesucristo somos hijos de Dios; por eso nos atrevemos a decir:",
+   "sitios": [
+    {
+     "f": "horas.json",
+     "r": [
+      "tiempo",
+      "Navidad/@/30 de diciembre/laudes/preces",
+      "l",
+      19,
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "desde": "el libro de México"
+}

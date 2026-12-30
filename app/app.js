@@ -7201,7 +7201,10 @@ function opcionesSeccion(d, op, hora, cl) {
   if (cl === 'salmodia' && INTERMEDIAS.includes(hora) && op.g === 'FIESTA'
       && alts.length && i < 0) {
     const ants = despieza(alts[0].c.l).ants;
-    const sal = ants.length && salmodiaIntermedia(d, hora, delDia(d, hora, cl));
+    // (las de la octava de Navidad no tienen otra salmodia debajo que la
+    // suya: la antífona es la de Navidad y los salmos, los de la feria)
+    const sal = ants.length && salmodiaIntermedia(d, hora,
+      delDia(d, hora, cl) || (d.pi ? alts[0].c : null));
     if (sal) {
       return sal.map((o) => ({ id: o.id, rot: o.rot,
         tit: o.tit + ', con la antífona de la fiesta',
@@ -7501,8 +7504,12 @@ const sonGraduales = (salmos) => salmos.length > 0
  *     Semana Santa, la octava de Pascua, la Natividad, la Sagrada Familia—:
  *     la fuente reza las tres horas y pone los del día en una sola, la que
  *     le parece (el domingo I de Adviento, en Tercia; el III, en Nona). Son
- *     los que no son graduales. Si las tres traen graduales, como en la
- *     octava de Navidad, no hay del día que ofrecer.
+ *     los que no son graduales. Si las tres traen graduales, no hay del
+ *     día que ofrecer;
+ *   · de la octava de Navidad, sus fiestas incluidas: «los salmos se toman
+ *     de la feria correspondiente», con la antífona de Navidad de cada
+ *     hora. La semana la dice `d.pi` (`salterio_de_la_octava`, en la fase
+ *     4), y los que la fuente guardó son los de otro año, que no valen.
  *  Devuelve también las vísperas del día, que deciden la complementaria. */
 function salmosIntermediaDelDia(d, hora, dia) {
   const L = E.horas, I = L.intermedia;
@@ -7511,6 +7518,15 @@ function salmosIntermediaDelDia(d, hora, dia) {
     const c = I.dia[base];
     return typeof c === 'string' ? L.salterio[base + '/' + c] : c;
   };
+  if (d.pi) {
+    // Del salterio del tiempo ordinario, que tiene las cuatro semanas: los
+    // días de Navidad no tienen el lunes I ni la semana IV, y su martes I y
+    // su miércoles I son los del único año que la fuente los publicó, 2024,
+    // cuando puso «Salterio I» y rezó la II (118, 49-56 por 118, 1-8).
+    const b = 'Ordinario/' + d.pi + '/' + d.d, c = I.dia[b];
+    return c ? { dia: typeof c === 'string' ? L.salterio[b + '/' + c] : c,
+      visperas: pieza(L.tiempo, d.k + '/', 'visperas', 'salmodia') } : null;
+  }
   if (base && dia === L.salterio[base + '/' + hora]) return { dia: medida() };
   if (base && vaPorFecha(d, hora, 'salmodia')
       && pieza(L.tiempo, d.kf + '/', hora, 'salmodia')) {
@@ -7580,8 +7596,10 @@ function salmodiaIntermedia(d, hora, dia) {
   const comp = () => unica ? compone(aqui.ants, complementariaDe(hora, de.visperas))
     : compC.l;
   return [
-    { id: 'sal-dia', rot: 'Del día', tit: 'Salmodia del día',
-      c: { r: 'SALMODIA', l: esComp ? rehecha(delDiaC) : dia.l } },
+    { id: 'sal-dia', rot: 'Del día',
+      tit: d.pi ? 'Salmos del ' + DIAS_SEM[d.d] + ' ' + ROMANOS[d.pi - 1]
+        : 'Salmodia del día',
+      c: { r: 'SALMODIA', l: esComp || d.pi ? rehecha(delDiaC) : dia.l } },
     { id: 'sal-comp', rot: 'Complementaria', tit: 'Salmodia complementaria',
       c: { r: 'SALMODIA COMPLEMENTARIA', l: esComp ? dia.l : comp() } }
   ];
@@ -8934,7 +8952,11 @@ async function verHoras(iso, hora, idCel) {
     // «Domingo XXXI · Domingo» no dice nada: el grado sólo cuando añade
     if (entra.g !== 'Domingo') partes.push(entra.g);
   } else if (o.op.g && !conm) partes.push(bonito(o.op.g));
-  if (d.p) partes.push('Salterio ' + ['', 'I', 'II', 'III', 'IV'][d.p]);
+  // en la octava de Navidad la semana sólo cuenta en la Hora intermedia
+  const salterio = d.p || (INTERMEDIAS.includes(hora) && d.pi);
+  if (salterio) {
+    partes.push('Salterio ' + ['', 'I', 'II', 'III', 'IV'][salterio]);
+  }
   $('#subtitulo-dia').textContent = partes.join(' · ');
   // el tamaño de la letra, en la cabecera: es la que se queda arriba al
   // bajar, así que las dos aes están a mano a media hora y no sólo al

@@ -1,0 +1,26 @@
+{
+ "id": "e_20261230_d85620",
+ "fecha": "2026-12-30",
+ "creada": "2026-12-30T18:43:54",
+ "cambio": "y de su fidelidad → Y de su fidelidad",
+ "cambios": [
+  {
+   "antes": "y de su fidelidad en favor de la casa de Israel.",
+   "despues": "Y de su fidelidad en favor de la casa de Israel.",
+   "sitios": [
+    {
+     "f": "horas.json",
+     "r": [
+      "tiempo",
+      "Navidad/@/31 de diciembre/tercia/lectura_breve",
+      "l",
+      4,
+      1,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "desde": "el libro de México"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "e_20261230_88d302",
+ "fecha": "2026-12-30",
+ "creada": "2026-12-30T18:43:54",
+ "cambio": "« ¡Qué grande → «¡Qué grande",
+ "cambios": [
+  {
+   "antes": "habitantes de Sión: « ¡Qué grande es",
+   "despues": "habitantes de Sión: «¡Qué grande es",
+   "sitios": [
+    {
+     "f": "horas.json",
+     "r": [
+      "tiempo",
+      "Navidad/@/30 de diciembre/sexta/lectura_breve",
+      "l",
+      1,
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "desde": "el libro de México"
+}

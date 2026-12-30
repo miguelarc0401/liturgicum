@@ -44,7 +44,7 @@ horas_dias.json     2.8 MB  15701 fechas
           Dedicación de las basílicas de San Pedro y de San Pablo, apóstoles  ->  oficio/resena, oficio/lectura2, oficio/responsorio2, laudes/cantico_evangelico, visperas/cantico_evangelico, oficio/oracion, laudes/oracion, visperas/oracion
           San Dámaso I, papa  ->  oficio/resena, oficio/lectura2, oficio/responsorio2, oficio/oracion, laudes/oracion, visperas/oracion
      109  antífonas evangélicas del domingo con texto propio de otro ciclo (A, B, C)
-     871  fechas que van por fecha (17-24 de diciembre, octava de Navidad, 2 de enero al Bautismo)
+     846  fechas que van por fecha (17-24 de diciembre, octava de Navidad, 2 de enero al Bautismo)
      127  piezas del santoral con su forma de Pascua: 41 con aleluya todo el año, que es el de Pascua, 3 forma pascual medida en la fuente, 67 forma pascual por la regla del libro, 48 sólo pascual: forma de todo el año sin el aleluya
      245  piezas de los comunes con su forma de Pascua: 2 con aleluya todo el año, que es el de Pascua, 19 forma pascual medida en la fuente, 224 forma pascual por la regla del libro, 2 sólo pascual: forma de todo el año sin el aleluya
        0  salmodias con antífonas propias en su forma de Pascua
@@ -152,11 +152,12 @@ horas_dias.json     2.8 MB  15701 fechas
 Cómo se resolvió cada fecha
 --------------------------------------------
    12965  aprendido del volcado
-     871  con casilla por fecha
+     846  con casilla por fecha
      564  con conmemoración posible
     7242  con santo
       16  del calendario del leccionario
     2720  del volcado
+     220  octava de Navidad, con la feria de la Hora intermedia
       49  semana de Adviento contada por la fecha
        9  sin textos del tiempo
 

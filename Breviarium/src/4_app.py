@@ -1273,6 +1273,22 @@ def semana_de_adviento(d):
     return (d - ini).days // 7 + 1
 
 
+def salterio_de_la_octava(d):
+    """La semana del salterio de un día de la octava de Navidad, del 26 al
+    31 de diciembre.
+
+    «Los salmos se toman de la feria correspondiente», dice el libro en la
+    Hora intermedia de esos días —las fiestas incluidas—, y no dice de qué
+    semana. La semana I empieza el domingo de la octava (el tomo I pone
+    «Semana I del Salterio» en la Sagrada Familia); si la Navidad es domingo
+    empieza ese mismo día, que entonces la Sagrada Familia va al 30 y dice
+    los salmos «del viernes de la I semana». Antes de ese domingo sigue la
+    IV, la de Adviento. Medido en la fuente, de 2019 a 2025: del domingo en
+    adelante, la I siempre; antes, la IV en ocho días de once."""
+    domingo = d - dt.timedelta(days=(d.weekday() + 1) % 7)
+    return 1 if domingo >= dt.date(d.year, 12, 25) else 4
+
+
 def refresca_version():
     """Vuelve a firmar `app/datos/`, con la fórmula de `15_app_data.py`."""
     ruta = os.path.join(APP, 'version.js')
@@ -2268,6 +2284,13 @@ def main():
         reg = {'t': ti, 'k': clave_dia, 'd': ds, 'tt': temporal[2]['t']}
         if salt:
             reg['p'] = salt
+        elif (ti == 'Navidad' and ds != 0
+                and '12-26' <= fecha[5:] <= '12-31'):
+            # la octava no lleva semana, y sus laudes y vísperas tienen los
+            # salmos de Navidad; pero la Hora intermedia los toma de la feria
+            reg['pi'] = salterio_de_la_octava(d)
+            cuentas['octava de Navidad, con la feria de la Hora '
+                    'intermedia'] += 1
         # del 17 al 24 de diciembre, la octava de Navidad y del 2 de enero al
         # Bautismo, el propio va por fecha; la app busca ahí primero, y lo
         # que no esté (la salmodia, las Completas) en la casilla de la semana
@@ -2278,6 +2301,11 @@ def main():
         fecha_kf = (f'{fecha[:5]}{1 if m[2] == "enero" else 12:02d}-'
                     f'{int(m[1]):02d}') if m else fecha
         kf = clave_por_fecha(ti, fecha_kf)
+        # la Sagrada Familia, el año que va al viernes 30 porque la Navidad
+        # es domingo, es la fiesta y no el día VI de la octava: sus textos
+        # son los suyos, no los de la fecha
+        if kf and ti == 'Navidad' and 'sagrada familia' in clave_dia:
+            kf = None
         # el «7 de enero» a secas es el de antes de una Epifanía en domingo
         # 8, que tiene otros textos que el del lunes después de la Epifanía
         if kf and m and m[2] == 'enero' and int(m[1]) == 7 \
