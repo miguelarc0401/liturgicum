@@ -7580,6 +7580,19 @@ function complementariaDe(hora, visperas) {
   });
 }
 
+/** La antífona de la Hora intermedia en las ferias de enero, del 2 al
+ *  Bautismo del Señor: el Ordinario da una «hasta la Epifanía» y otra
+ *  «desde la Epifanía», y la casilla del salterio va por semana y no sabe
+ *  si la Epifanía ha pasado (el lunes II de 2027 es de después; el de 2023,
+ *  de antes). Lo dice la casilla por fecha: las del 7 al 12 de enero son
+ *  las de después, y la del 7 de antes lleva otro nombre. */
+function antifonaDeEnero(d, hora) {
+  const m = d.d !== 0 && /^Navidad\/@\/(antes de la Epifanía, )?(\d+) de enero$/
+    .exec(d.kf || '');
+  const A = m && E.horas.intermedia.ant;
+  return (A && A[!m[1] && +m[2] >= 7 ? 'epifania' : 'navidad'][hora]) || null;
+}
+
 function salmodiaIntermedia(d, hora, dia) {
   const L = E.horas, I = L.intermedia;
   if (!I || !dia || !INTERMEDIAS.includes(hora)) return null;
@@ -7590,6 +7603,10 @@ function salmodiaIntermedia(d, hora, dia) {
   const aqui = despieza(dia.l);
   if (!aqui.ants.length || !aqui.salmos.length) return null;
   const esComp = sonGraduales(aqui.salmos);
+  // la de antes o la de después de la Epifanía, si la casilla trae la otra
+  const suya = antifonaDeEnero(d, hora);
+  const otra = !!suya && (aqui.ants.length > 1 || aqui.ants[0] !== suya);
+  if (otra) aqui.ants = [suya];
   // una antífona para toda la salmodia: la de esta hora, con cualquier salmo
   const unica = aqui.ants.length === 1 && aqui.salmos.length > 1;
   const rehecha = (c) => unica ? compone(aqui.ants, despieza(c.l).salmos) : c.l;
@@ -7599,9 +7616,9 @@ function salmodiaIntermedia(d, hora, dia) {
     { id: 'sal-dia', rot: 'Del día',
       tit: d.pi ? 'Salmos del ' + DIAS_SEM[d.d] + ' ' + ROMANOS[d.pi - 1]
         : 'Salmodia del día',
-      c: { r: 'SALMODIA', l: esComp || d.pi ? rehecha(delDiaC) : dia.l } },
+      c: { r: 'SALMODIA', l: esComp || d.pi || otra ? rehecha(delDiaC) : dia.l } },
     { id: 'sal-comp', rot: 'Complementaria', tit: 'Salmodia complementaria',
-      c: { r: 'SALMODIA COMPLEMENTARIA', l: esComp ? dia.l : comp() } }
+      c: { r: 'SALMODIA COMPLEMENTARIA', l: esComp && !otra ? dia.l : comp() } }
   ];
 }
 

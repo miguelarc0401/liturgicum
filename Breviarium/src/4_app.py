@@ -1082,6 +1082,49 @@ def intermedia(salterio):
             'salmos': {h: list(n) for h, n in COMPLEMENTARIOS.items()}}, raros
 
 
+# Las antífonas de la Hora intermedia en el tiempo de Navidad, por cómo
+# empiezan: el Ordinario da unas «hasta la Epifanía» y otras «desde la
+# Epifanía» (tomo I). El salterio las guarda por semana y día, y la Epifanía
+# cae cada año en otro —en México, el domingo del 2 al 8 de enero; en la
+# fuente, el 6—: el lunes II es unos años de antes y otros de después. Así
+# que aquí van las dos, con el texto de la fuente, y la app pone la que toca.
+ANT_NAVIDAD = {
+    'navidad': {'tercia': 'José y María, la madre de Jesús',
+                'sexta': 'María conservaba todas estas cosas',
+                'nona': 'Mis ojos han visto a tu Salvador'},
+    'epifania': {'tercia': 'El misterio, escondido desde el comienzo',
+                 'sexta': 'Cristo, cuando vino, anunció la buena nueva',
+                 'nona': 'Te hago luz de las naciones'}}
+
+
+def antifonas_de_navidad(salterio):
+    """Esas seis antífonas, como las escribe la fuente: de cada una, el
+    texto que más días atestiguan."""
+    votos = defaultdict(Counter)
+    for k, v in salterio.items():
+        t, _, _, hora = k.split('/')
+        if t != 'Navidad' or hora not in COMPLEMENTARIOS:
+            continue
+        for ls, n in [(v['lineas'], v['testigos'])] + [
+                (x['lineas'], x['testigos']) for x in v.get('variantes', [])]:
+            for ln in ls:
+                if ln and ln[0][0] and re.match(r'\s*Ant', ln[0][1]):
+                    a = ''.join(tx for rojo, tx in ln if not rojo).strip()
+                    votos[hora][a] += n
+                    break
+    salida = {}
+    for tramo, horas in ANT_NAVIDAD.items():
+        salida[tramo] = {}
+        for hora, empieza in horas.items():
+            suyas = [(n, a) for a, n in votos[hora].items()
+                     if a.startswith(empieza)]
+            if not suyas:
+                raise SystemExit(f'Hora intermedia de Navidad: la fuente no '
+                                 f'trae «{empieza}…» ({hora})')
+            salida[tramo][hora] = max(suyas)[1]
+    return salida
+
+
 # La fuente publica el oficio del día y, donde el libro dice «nuestro papa
 # N.», escribe el nombre del que reinaba ese año. El libro no: pone la inicial
 # para que valga siempre, igual que ya hace con «nuestro obispo N.». Se
@@ -2402,6 +2445,7 @@ def main():
                       if k.rsplit('/', 1)[-1] in ('lectura1', 'responsorio')
                       and k.count('/') == 3)
     hora_intermedia, raros_intermedia = intermedia(salterio)
+    hora_intermedia['ant'] = antifonas_de_navidad(salterio)
     pools_intermedia = himnos_intermedia(tiempo)
 
     # --- la salmodia propia de una celebración -----------------------------

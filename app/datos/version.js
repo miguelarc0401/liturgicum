@@ -1,3 +1,4 @@
-// lo escribe src/15_app_data.py; cambia con los datos, y al
+// lo escribe src/15_app_data.py (y lo refresca
+// Breviarium/src/4_app.py); cambia con los datos, y al
 // cambiar obliga al service worker a rehacer su cache
-self.VERSION_DATOS = "clementina+lect1977+nova-3593107457";
+self.VERSION_DATOS = "clementina+lect1977+nova-1741246813";

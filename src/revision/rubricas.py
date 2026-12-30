@@ -26,6 +26,8 @@ argentino, no el de México. Esto mira cada día con las normas, sin la fuente:
     entre los salmos de la feria —de la semana I desde el domingo de la
     octava, de la IV antes— y la complementaria, con la antífona de Navidad
     de cada hora (Propio del tiempo, 26-31 de diciembre);
+  · las antífonas de la Hora intermedia de enero, hasta la Epifanía unas y
+    desde la Epifanía otras (Ordinario);
   · la semana del salterio, y Santa María en sábado;
   · el grado: que una fiesta no tome «del día» lo que es del propio o del
     común, y que una memoria tenga su lectura hagiográfica y su oración
@@ -65,6 +67,9 @@ TROZO_118 = {(1, 2): '1-8', (1, 3): '9-16', (1, 4): '17-24', (1, 5): '25-32',
 ANT_NAVIDAD = {'tercia': 'José y María, la madre de Jesús, estaban',
                'sexta': 'María conservaba todas estas cosas',
                'nona': 'Mis ojos han visto a tu Salvador'}
+ANT_EPIFANIA = {'tercia': 'El misterio, escondido desde el comienzo',
+                'sexta': 'Cristo, cuando vino, anunció la buena nueva',
+                'nona': 'Te hago luz de las naciones'}
 # el primer salmo de las Completas de cada día (domingo I, el del sábado)
 COMPLETAS = {0: 90, 1: 85, 2: 142, 3: 30, 4: 15, 5: 87, 6: 4}
 
@@ -372,6 +377,33 @@ while d0 <= date.fromisoformat(HASTA):
                 if s['alts'][s['i']][0] != ('sal-dia' if h == 'sexta' else 'sal-comp'):
                     hallazgos['octava de Navidad: la que sale marcada'].append(
                         f'{iso} {h} {op["t"][:45]}')
+
+    # --- la Hora intermedia antes y después de la Epifanía -----------------
+    # en México, el domingo del 2 al 8 de enero; y el Bautismo, el domingo
+    # siguiente, o el lunes si la Epifanía es el 7 o el 8
+    if '01-02' <= iso[5:] <= '01-13':
+        dos = date(int(iso[:4]), 1, 2)
+        epifania = dos + timedelta(days=(6 - dos.weekday()) % 7)
+        bautismo = epifania + timedelta(days=1 if epifania.day >= 7 else 7)
+        hoy = date.fromisoformat(iso)
+        if hoy < bautismo:
+            toca = ANT_NAVIDAD if hoy < epifania else ANT_EPIFANIA
+            for h in ('tercia', 'sexta', 'nona'):
+                for op in dia['horas'].get(h) or []:
+                    cuenta['intermedia de enero, hasta el Bautismo'] += 1
+                    s = next((s for s in op['secs'] if s['cl'] == 'salmodia'), None)
+                    if not s or len(s['alts']) != 2:
+                        hallazgos['enero: sin elegir la salmodia'].append(
+                            f'{iso} {h} {op["t"][:45]}')
+                    for a in s['alts'] if s else []:
+                        ants = [''.join(t[1] for t in ln if not t[0]).strip()
+                                for ln in TEXTOS[a[2]]['l'] if ln and ln[0][0]
+                                and re.match(r'\s*Ant', ln[0][1])]
+                        if len(ants) != 2 or not all(
+                                x.startswith(toca[h]) for x in ants):
+                            hallazgos['enero: la antífona no es la de antes o '
+                                      'después de la Epifanía'].append(
+                                f'{iso} {h} {op["t"][:45]} — {ants}')
 
     # --- semana del salterio --------------------------------------------
     m = re.fullmatch(r'(Ordinario|Adviento|Cuaresma|Pascua)/(\d+)/\d', e.get('k') or '')
